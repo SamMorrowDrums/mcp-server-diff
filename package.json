@@ -48,7 +48,7 @@
     "@actions/exec": "^3.0.0",
     "@actions/io": "^3.0.2",
     "@modelcontextprotocol/sdk": "^1.32.2",
-    "undici": "^8.12.4",
+    "undici": "^8.14.1",
     "zod": "^4.6.7"
   },
   "devDependencies": {
@@ -67,6 +67,6 @@
   "overrides": {
     "glob": "^14.0.7",
     "minimatch": "^11.0.13",
-    "undici": "^8.12.4"
+    "undici": "$undici"
   }
 }
