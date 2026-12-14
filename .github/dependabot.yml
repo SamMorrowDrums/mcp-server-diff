@@ -8,7 +8,7 @@ updates:
       prefix: "ci"
     labels:
       - "dependencies"
-      - "github-actions"
+      - "github actions"
 
   - package-ecosystem: "npm"
     directory: "/"
@@ -19,3 +19,10 @@ updates:
     labels:
       - "dependencies"
       - "javascript"
+    ignore:
+      # engines.node is >=22 and CI tests Node 22/24; keep @types/node on a supported major.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
+      # TypeScript 7 is not yet supported by ts-jest (<7) or typescript-eslint (<6.1.0).
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
