@@ -1,8 +1,24 @@
 import { createRequire as __WEBPACK_EXTERNAL_createRequire } from "module";
+const __WEBPACK_EXTERNAL_createRequire_require = __WEBPACK_EXTERNAL_createRequire(import.meta.url);
+import { EOL as __WEBPACK_EXTERNAL_MODULE_os_EOL__, default as __WEBPACK_EXTERNAL_MODULE_os_default__ } from "os";
+import { randomUUID as __WEBPACK_EXTERNAL_MODULE_crypto_randomUUID__ } from "crypto";
+import { appendFileSync as __WEBPACK_EXTERNAL_MODULE_fs_appendFileSync__, constants as __WEBPACK_EXTERNAL_MODULE_fs_constants__, existsSync as __WEBPACK_EXTERNAL_MODULE_fs_existsSync__, mkdirSync as __WEBPACK_EXTERNAL_MODULE_fs_mkdirSync__, promises as __WEBPACK_EXTERNAL_MODULE_fs_promises__, writeFileSync as __WEBPACK_EXTERNAL_MODULE_fs_writeFileSync__ } from "fs";
+import { basename as __WEBPACK_EXTERNAL_MODULE_path_basename__, delimiter as __WEBPACK_EXTERNAL_MODULE_path_delimiter__, dirname as __WEBPACK_EXTERNAL_MODULE_path_dirname__, extname as __WEBPACK_EXTERNAL_MODULE_path_extname__, join as __WEBPACK_EXTERNAL_MODULE_path_join__, resolve as __WEBPACK_EXTERNAL_MODULE_path_resolve__, sep as __WEBPACK_EXTERNAL_MODULE_path_sep__ } from "path";
+import "http";
+import "https";
+import "string_decoder";
+import { EventEmitter as __WEBPACK_EXTERNAL_MODULE_events_EventEmitter__ } from "events";
+import { spawn as __WEBPACK_EXTERNAL_MODULE_child_process_spawn__ } from "child_process";
+import "assert";
+import { setTimeout as __WEBPACK_EXTERNAL_MODULE_timers_setTimeout__ } from "timers";
+import { default as __WEBPACK_EXTERNAL_MODULE_node_process_8d178d73_default__ } from "node:process";
+import { PassThrough as __WEBPACK_EXTERNAL_MODULE_node_stream_62980834_PassThrough__ } from "node:stream";
+import { spawn as __WEBPACK_EXTERNAL_MODULE_node_child_process_7aa195c7_spawn__ } from "node:child_process";
+import { createInterface as __WEBPACK_EXTERNAL_MODULE_node_readline_153c82ca_createInterface__ } from "node:readline";
 /******/ var __webpack_modules__ = ({
 
-/***/ 779:
-/***/ ((__unused_webpack_module, exports) => {
+/***/ 779
+(__unused_webpack_module, exports) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
@@ -213,10 +229,10 @@ function regex(str) {
 }
 //# sourceMappingURL=formats.js.map
 
-/***/ }),
+/***/ },
 
-/***/ 2815:
-/***/ ((module, exports, __nccwpck_require__) => {
+/***/ 2815
+(module, exports, __nccwpck_require__) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
@@ -256,10 +272,10 @@ Object.defineProperty(exports, "__esModule", ({ value: true }));
 exports["default"] = formatsPlugin;
 //# sourceMappingURL=index.js.map
 
-/***/ }),
+/***/ },
 
-/***/ 1284:
-/***/ ((__unused_webpack_module, exports, __nccwpck_require__) => {
+/***/ 1284
+(__unused_webpack_module, exports, __nccwpck_require__) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
@@ -331,10 +347,10 @@ const formatLimitPlugin = (ajv) => {
 exports["default"] = formatLimitPlugin;
 //# sourceMappingURL=limit.js.map
 
-/***/ }),
+/***/ },
 
-/***/ 2463:
-/***/ ((module, exports, __nccwpck_require__) => {
+/***/ 2463
+(module, exports, __nccwpck_require__) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
@@ -387,10 +403,10 @@ var ref_error_1 = __nccwpck_require__(3162);
 Object.defineProperty(exports, "MissingRefError", ({ enumerable: true, get: function () { return ref_error_1.default; } }));
 //# sourceMappingURL=ajv.js.map
 
-/***/ }),
+/***/ },
 
-/***/ 567:
-/***/ ((__unused_webpack_module, exports) => {
+/***/ 567
+(__unused_webpack_module, exports) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
@@ -549,10 +565,10 @@ function regexpCode(rx) {
 exports.regexpCode = regexpCode;
 //# sourceMappingURL=code.js.map
 
-/***/ }),
+/***/ },
 
-/***/ 1436:
-/***/ ((__unused_webpack_module, exports, __nccwpck_require__) => {
+/***/ 1436
+(__unused_webpack_module, exports, __nccwpck_require__) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
@@ -1252,10 +1268,10 @@ function par(x) {
 }
 //# sourceMappingURL=index.js.map
 
-/***/ }),
+/***/ },
 
-/***/ 7788:
-/***/ ((__unused_webpack_module, exports, __nccwpck_require__) => {
+/***/ 7788
+(__unused_webpack_module, exports, __nccwpck_require__) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
@@ -1401,10 +1417,10 @@ class ValueScope extends Scope {
 exports.ValueScope = ValueScope;
 //# sourceMappingURL=scope.js.map
 
-/***/ }),
+/***/ },
 
-/***/ 1283:
-/***/ ((__unused_webpack_module, exports, __nccwpck_require__) => {
+/***/ 1283
+(__unused_webpack_module, exports, __nccwpck_require__) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
@@ -1530,10 +1546,10 @@ function extraErrorProps(cxt, { params, message }, keyValues) {
 }
 //# sourceMappingURL=errors.js.map
 
-/***/ }),
+/***/ },
 
-/***/ 2718:
-/***/ ((__unused_webpack_module, exports, __nccwpck_require__) => {
+/***/ 2718
+(__unused_webpack_module, exports, __nccwpck_require__) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
@@ -1778,10 +1794,10 @@ function getJsonPointer(parsedRef, { baseId, schema, root }) {
 }
 //# sourceMappingURL=index.js.map
 
-/***/ }),
+/***/ },
 
-/***/ 630:
-/***/ ((__unused_webpack_module, exports, __nccwpck_require__) => {
+/***/ 630
+(__unused_webpack_module, exports, __nccwpck_require__) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
@@ -1812,10 +1828,10 @@ const names = {
 exports["default"] = names;
 //# sourceMappingURL=names.js.map
 
-/***/ }),
+/***/ },
 
-/***/ 3162:
-/***/ ((__unused_webpack_module, exports, __nccwpck_require__) => {
+/***/ 3162
+(__unused_webpack_module, exports, __nccwpck_require__) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
@@ -1830,10 +1846,10 @@ class MissingRefError extends Error {
 exports["default"] = MissingRefError;
 //# sourceMappingURL=ref_error.js.map
 
-/***/ }),
+/***/ },
 
-/***/ 4090:
-/***/ ((__unused_webpack_module, exports, __nccwpck_require__) => {
+/***/ 4090
+(__unused_webpack_module, exports, __nccwpck_require__) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
@@ -1991,10 +2007,10 @@ function getSchemaRefs(schema, baseId) {
 exports.getSchemaRefs = getSchemaRefs;
 //# sourceMappingURL=resolve.js.map
 
-/***/ }),
+/***/ },
 
-/***/ 7353:
-/***/ ((__unused_webpack_module, exports) => {
+/***/ 7353
+(__unused_webpack_module, exports) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
@@ -2023,10 +2039,10 @@ function getRules() {
 exports.getRules = getRules;
 //# sourceMappingURL=rules.js.map
 
-/***/ }),
+/***/ },
 
-/***/ 4464:
-/***/ ((__unused_webpack_module, exports, __nccwpck_require__) => {
+/***/ 4464
+(__unused_webpack_module, exports, __nccwpck_require__) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
@@ -2207,10 +2223,10 @@ function checkStrictMode(it, msg, mode = it.opts.strictSchema) {
 exports.checkStrictMode = checkStrictMode;
 //# sourceMappingURL=util.js.map
 
-/***/ }),
+/***/ },
 
-/***/ 7692:
-/***/ ((__unused_webpack_module, exports) => {
+/***/ 7692
+(__unused_webpack_module, exports) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
@@ -2232,10 +2248,10 @@ function shouldUseRule(schema, rule) {
 exports.shouldUseRule = shouldUseRule;
 //# sourceMappingURL=applicability.js.map
 
-/***/ }),
+/***/ },
 
-/***/ 5346:
-/***/ ((__unused_webpack_module, exports, __nccwpck_require__) => {
+/***/ 5346
+(__unused_webpack_module, exports, __nccwpck_require__) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
@@ -2288,10 +2304,10 @@ function falseSchemaError(it, overrideAllErrors) {
 }
 //# sourceMappingURL=boolSchema.js.map
 
-/***/ }),
+/***/ },
 
-/***/ 6685:
-/***/ ((__unused_webpack_module, exports, __nccwpck_require__) => {
+/***/ 6685
+(__unused_webpack_module, exports, __nccwpck_require__) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
@@ -2497,10 +2513,10 @@ function getTypeErrorContext(it) {
 }
 //# sourceMappingURL=dataType.js.map
 
-/***/ }),
+/***/ },
 
-/***/ 1699:
-/***/ ((__unused_webpack_module, exports, __nccwpck_require__) => {
+/***/ 1699
+(__unused_webpack_module, exports, __nccwpck_require__) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
@@ -2538,10 +2554,10 @@ function assignDefault(it, prop, defaultValue) {
 }
 //# sourceMappingURL=defaults.js.map
 
-/***/ }),
+/***/ },
 
-/***/ 7881:
-/***/ ((__unused_webpack_module, exports, __nccwpck_require__) => {
+/***/ 7881
+(__unused_webpack_module, exports, __nccwpck_require__) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
@@ -3064,10 +3080,10 @@ function getData($data, { dataLevel, dataNames, dataPathArr }) {
 exports.getData = getData;
 //# sourceMappingURL=index.js.map
 
-/***/ }),
+/***/ },
 
-/***/ 5202:
-/***/ ((__unused_webpack_module, exports, __nccwpck_require__) => {
+/***/ 5202
+(__unused_webpack_module, exports, __nccwpck_require__) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
@@ -3194,10 +3210,10 @@ function validateKeywordUsage({ schema, opts, self, errSchemaPath }, def, keywor
 exports.validateKeywordUsage = validateKeywordUsage;
 //# sourceMappingURL=keyword.js.map
 
-/***/ }),
+/***/ },
 
-/***/ 6200:
-/***/ ((__unused_webpack_module, exports, __nccwpck_require__) => {
+/***/ 6200
+(__unused_webpack_module, exports, __nccwpck_require__) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
@@ -3281,10 +3297,10 @@ function extendSubschemaMode(subschema, { jtdDiscriminator, jtdMetadata, composi
 exports.extendSubschemaMode = extendSubschemaMode;
 //# sourceMappingURL=subschema.js.map
 
-/***/ }),
+/***/ },
 
-/***/ 3893:
-/***/ ((__unused_webpack_module, exports, __nccwpck_require__) => {
+/***/ 3893
+(__unused_webpack_module, exports, __nccwpck_require__) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
@@ -3905,10 +3921,10 @@ function schemaOrData(schema) {
 }
 //# sourceMappingURL=core.js.map
 
-/***/ }),
+/***/ },
 
-/***/ 4951:
-/***/ ((__unused_webpack_module, exports, __nccwpck_require__) => {
+/***/ 4951
+(__unused_webpack_module, exports, __nccwpck_require__) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
@@ -3918,10 +3934,10 @@ equal.code = 'require("ajv/dist/runtime/equal").default';
 exports["default"] = equal;
 //# sourceMappingURL=equal.js.map
 
-/***/ }),
+/***/ },
 
-/***/ 6214:
-/***/ ((__unused_webpack_module, exports) => {
+/***/ 6214
+(__unused_webpack_module, exports) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
@@ -3948,10 +3964,10 @@ exports["default"] = ucs2length;
 ucs2length.code = 'require("ajv/dist/runtime/ucs2length").default';
 //# sourceMappingURL=ucs2length.js.map
 
-/***/ }),
+/***/ },
 
-/***/ 6285:
-/***/ ((__unused_webpack_module, exports, __nccwpck_require__) => {
+/***/ 6285
+(__unused_webpack_module, exports, __nccwpck_require__) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
@@ -3960,10 +3976,10 @@ uri.code = 'require("ajv/dist/runtime/uri").default';
 exports["default"] = uri;
 //# sourceMappingURL=uri.js.map
 
-/***/ }),
+/***/ },
 
-/***/ 3021:
-/***/ ((__unused_webpack_module, exports) => {
+/***/ 3021
+(__unused_webpack_module, exports) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
@@ -3977,10 +3993,10 @@ class ValidationError extends Error {
 exports["default"] = ValidationError;
 //# sourceMappingURL=validation_error.js.map
 
-/***/ }),
+/***/ },
 
-/***/ 3448:
-/***/ ((__unused_webpack_module, exports, __nccwpck_require__) => {
+/***/ 3448
+(__unused_webpack_module, exports, __nccwpck_require__) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
@@ -4032,10 +4048,10 @@ exports.validateAdditionalItems = validateAdditionalItems;
 exports["default"] = def;
 //# sourceMappingURL=additionalItems.js.map
 
-/***/ }),
+/***/ },
 
-/***/ 2431:
-/***/ ((__unused_webpack_module, exports, __nccwpck_require__) => {
+/***/ 2431
+(__unused_webpack_module, exports, __nccwpck_require__) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
@@ -4144,10 +4160,10 @@ const def = {
 exports["default"] = def;
 //# sourceMappingURL=additionalProperties.js.map
 
-/***/ }),
+/***/ },
 
-/***/ 9205:
-/***/ ((__unused_webpack_module, exports, __nccwpck_require__) => {
+/***/ 9205
+(__unused_webpack_module, exports, __nccwpck_require__) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
@@ -4173,10 +4189,10 @@ const def = {
 exports["default"] = def;
 //# sourceMappingURL=allOf.js.map
 
-/***/ }),
+/***/ },
 
-/***/ 9380:
-/***/ ((__unused_webpack_module, exports, __nccwpck_require__) => {
+/***/ 9380
+(__unused_webpack_module, exports, __nccwpck_require__) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
@@ -4191,10 +4207,10 @@ const def = {
 exports["default"] = def;
 //# sourceMappingURL=anyOf.js.map
 
-/***/ }),
+/***/ },
 
-/***/ 6182:
-/***/ ((__unused_webpack_module, exports, __nccwpck_require__) => {
+/***/ 6182
+(__unused_webpack_module, exports, __nccwpck_require__) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
@@ -4292,10 +4308,10 @@ const def = {
 exports["default"] = def;
 //# sourceMappingURL=contains.js.map
 
-/***/ }),
+/***/ },
 
-/***/ 5826:
-/***/ ((__unused_webpack_module, exports, __nccwpck_require__) => {
+/***/ 5826
+(__unused_webpack_module, exports, __nccwpck_require__) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
@@ -4383,10 +4399,10 @@ exports.validateSchemaDeps = validateSchemaDeps;
 exports["default"] = def;
 //# sourceMappingURL=dependencies.js.map
 
-/***/ }),
+/***/ },
 
-/***/ 8584:
-/***/ ((__unused_webpack_module, exports, __nccwpck_require__) => {
+/***/ 8584
+(__unused_webpack_module, exports, __nccwpck_require__) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
@@ -4455,10 +4471,10 @@ function hasSchema(it, keyword) {
 exports["default"] = def;
 //# sourceMappingURL=if.js.map
 
-/***/ }),
+/***/ },
 
-/***/ 8775:
-/***/ ((__unused_webpack_module, exports, __nccwpck_require__) => {
+/***/ 8775
+(__unused_webpack_module, exports, __nccwpck_require__) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
@@ -4505,10 +4521,10 @@ function getApplicator(draft2020 = false) {
 exports["default"] = getApplicator;
 //# sourceMappingURL=index.js.map
 
-/***/ }),
+/***/ },
 
-/***/ 5791:
-/***/ ((__unused_webpack_module, exports, __nccwpck_require__) => {
+/***/ 5791
+(__unused_webpack_module, exports, __nccwpck_require__) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
@@ -4563,10 +4579,10 @@ exports.validateTuple = validateTuple;
 exports["default"] = def;
 //# sourceMappingURL=items.js.map
 
-/***/ }),
+/***/ },
 
-/***/ 2959:
-/***/ ((__unused_webpack_module, exports, __nccwpck_require__) => {
+/***/ 2959
+(__unused_webpack_module, exports, __nccwpck_require__) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
@@ -4599,10 +4615,10 @@ const def = {
 exports["default"] = def;
 //# sourceMappingURL=items2020.js.map
 
-/***/ }),
+/***/ },
 
-/***/ 8350:
-/***/ ((__unused_webpack_module, exports, __nccwpck_require__) => {
+/***/ 8350
+(__unused_webpack_module, exports, __nccwpck_require__) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
@@ -4631,10 +4647,10 @@ const def = {
 exports["default"] = def;
 //# sourceMappingURL=not.js.map
 
-/***/ }),
+/***/ },
 
-/***/ 2490:
-/***/ ((__unused_webpack_module, exports, __nccwpck_require__) => {
+/***/ 2490
+(__unused_webpack_module, exports, __nccwpck_require__) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
@@ -4697,10 +4713,10 @@ const def = {
 exports["default"] = def;
 //# sourceMappingURL=oneOf.js.map
 
-/***/ }),
+/***/ },
 
-/***/ 664:
-/***/ ((__unused_webpack_module, exports, __nccwpck_require__) => {
+/***/ 664
+(__unused_webpack_module, exports, __nccwpck_require__) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
@@ -4778,10 +4794,10 @@ const def = {
 exports["default"] = def;
 //# sourceMappingURL=patternProperties.js.map
 
-/***/ }),
+/***/ },
 
-/***/ 6467:
-/***/ ((__unused_webpack_module, exports, __nccwpck_require__) => {
+/***/ 6467
+(__unused_webpack_module, exports, __nccwpck_require__) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
@@ -4796,10 +4812,10 @@ const def = {
 exports["default"] = def;
 //# sourceMappingURL=prefixItems.js.map
 
-/***/ }),
+/***/ },
 
-/***/ 8778:
-/***/ ((__unused_webpack_module, exports, __nccwpck_require__) => {
+/***/ 8778
+(__unused_webpack_module, exports, __nccwpck_require__) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
@@ -4856,10 +4872,10 @@ const def = {
 exports["default"] = def;
 //# sourceMappingURL=properties.js.map
 
-/***/ }),
+/***/ },
 
-/***/ 1372:
-/***/ ((__unused_webpack_module, exports, __nccwpck_require__) => {
+/***/ 1372
+(__unused_webpack_module, exports, __nccwpck_require__) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
@@ -4900,10 +4916,10 @@ const def = {
 exports["default"] = def;
 //# sourceMappingURL=propertyNames.js.map
 
-/***/ }),
+/***/ },
 
-/***/ 6829:
-/***/ ((__unused_webpack_module, exports, __nccwpck_require__) => {
+/***/ 6829
+(__unused_webpack_module, exports, __nccwpck_require__) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
@@ -4919,10 +4935,10 @@ const def = {
 exports["default"] = def;
 //# sourceMappingURL=thenElse.js.map
 
-/***/ }),
+/***/ },
 
-/***/ 8484:
-/***/ ((__unused_webpack_module, exports, __nccwpck_require__) => {
+/***/ 8484
+(__unused_webpack_module, exports, __nccwpck_require__) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
@@ -5056,10 +5072,10 @@ function validateUnion(cxt) {
 exports.validateUnion = validateUnion;
 //# sourceMappingURL=code.js.map
 
-/***/ }),
+/***/ },
 
-/***/ 9872:
-/***/ ((__unused_webpack_module, exports) => {
+/***/ 9872
+(__unused_webpack_module, exports) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
@@ -5072,10 +5088,10 @@ const def = {
 exports["default"] = def;
 //# sourceMappingURL=id.js.map
 
-/***/ }),
+/***/ },
 
-/***/ 7397:
-/***/ ((__unused_webpack_module, exports, __nccwpck_require__) => {
+/***/ 7397
+(__unused_webpack_module, exports, __nccwpck_require__) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
@@ -5094,10 +5110,10 @@ const core = [
 exports["default"] = core;
 //# sourceMappingURL=index.js.map
 
-/***/ }),
+/***/ },
 
-/***/ 2996:
-/***/ ((__unused_webpack_module, exports, __nccwpck_require__) => {
+/***/ 2996
+(__unused_webpack_module, exports, __nccwpck_require__) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
@@ -5222,10 +5238,10 @@ exports.callRef = callRef;
 exports["default"] = def;
 //# sourceMappingURL=ref.js.map
 
-/***/ }),
+/***/ },
 
-/***/ 8886:
-/***/ ((__unused_webpack_module, exports, __nccwpck_require__) => {
+/***/ 8886
+(__unused_webpack_module, exports, __nccwpck_require__) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
@@ -5332,10 +5348,10 @@ const def = {
 exports["default"] = def;
 //# sourceMappingURL=index.js.map
 
-/***/ }),
+/***/ },
 
-/***/ 7115:
-/***/ ((__unused_webpack_module, exports) => {
+/***/ 7115
+(__unused_webpack_module, exports) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
@@ -5347,10 +5363,10 @@ var DiscrError;
 })(DiscrError || (exports.DiscrError = DiscrError = {}));
 //# sourceMappingURL=types.js.map
 
-/***/ }),
+/***/ },
 
-/***/ 9941:
-/***/ ((__unused_webpack_module, exports, __nccwpck_require__) => {
+/***/ 9941
+(__unused_webpack_module, exports, __nccwpck_require__) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
@@ -5370,10 +5386,10 @@ const draft7Vocabularies = [
 exports["default"] = draft7Vocabularies;
 //# sourceMappingURL=draft7.js.map
 
-/***/ }),
+/***/ },
 
-/***/ 6402:
-/***/ ((__unused_webpack_module, exports, __nccwpck_require__) => {
+/***/ 6402
+(__unused_webpack_module, exports, __nccwpck_require__) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
@@ -5468,10 +5484,10 @@ const def = {
 exports["default"] = def;
 //# sourceMappingURL=format.js.map
 
-/***/ }),
+/***/ },
 
-/***/ 2601:
-/***/ ((__unused_webpack_module, exports, __nccwpck_require__) => {
+/***/ 2601
+(__unused_webpack_module, exports, __nccwpck_require__) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
@@ -5480,10 +5496,10 @@ const format = [format_1.default];
 exports["default"] = format;
 //# sourceMappingURL=index.js.map
 
-/***/ }),
+/***/ },
 
-/***/ 6620:
-/***/ ((__unused_webpack_module, exports) => {
+/***/ 6620
+(__unused_webpack_module, exports) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
@@ -5504,10 +5520,10 @@ exports.contentVocabulary = [
 ];
 //# sourceMappingURL=metadata.js.map
 
-/***/ }),
+/***/ },
 
-/***/ 8026:
-/***/ ((__unused_webpack_module, exports, __nccwpck_require__) => {
+/***/ 8026
+(__unused_webpack_module, exports, __nccwpck_require__) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
@@ -5535,10 +5551,10 @@ const def = {
 exports["default"] = def;
 //# sourceMappingURL=const.js.map
 
-/***/ }),
+/***/ },
 
-/***/ 3200:
-/***/ ((__unused_webpack_module, exports, __nccwpck_require__) => {
+/***/ 3200
+(__unused_webpack_module, exports, __nccwpck_require__) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
@@ -5589,10 +5605,10 @@ const def = {
 exports["default"] = def;
 //# sourceMappingURL=enum.js.map
 
-/***/ }),
+/***/ },
 
-/***/ 5481:
-/***/ ((__unused_webpack_module, exports, __nccwpck_require__) => {
+/***/ 5481
+(__unused_webpack_module, exports, __nccwpck_require__) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
@@ -5628,10 +5644,10 @@ const validation = [
 exports["default"] = validation;
 //# sourceMappingURL=index.js.map
 
-/***/ }),
+/***/ },
 
-/***/ 6296:
-/***/ ((__unused_webpack_module, exports, __nccwpck_require__) => {
+/***/ 6296
+(__unused_webpack_module, exports, __nccwpck_require__) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
@@ -5658,10 +5674,10 @@ const def = {
 exports["default"] = def;
 //# sourceMappingURL=limitItems.js.map
 
-/***/ }),
+/***/ },
 
-/***/ 6962:
-/***/ ((__unused_webpack_module, exports, __nccwpck_require__) => {
+/***/ 6962
+(__unused_webpack_module, exports, __nccwpck_require__) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
@@ -5691,10 +5707,10 @@ const def = {
 exports["default"] = def;
 //# sourceMappingURL=limitLength.js.map
 
-/***/ }),
+/***/ },
 
-/***/ 3723:
-/***/ ((__unused_webpack_module, exports, __nccwpck_require__) => {
+/***/ 3723
+(__unused_webpack_module, exports, __nccwpck_require__) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
@@ -5724,10 +5740,10 @@ const def = {
 exports["default"] = def;
 //# sourceMappingURL=limitNumber.js.map
 
-/***/ }),
+/***/ },
 
-/***/ 895:
-/***/ ((__unused_webpack_module, exports, __nccwpck_require__) => {
+/***/ 895
+(__unused_webpack_module, exports, __nccwpck_require__) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
@@ -5754,10 +5770,10 @@ const def = {
 exports["default"] = def;
 //# sourceMappingURL=limitProperties.js.map
 
-/***/ }),
+/***/ },
 
-/***/ 8132:
-/***/ ((__unused_webpack_module, exports, __nccwpck_require__) => {
+/***/ 8132
+(__unused_webpack_module, exports, __nccwpck_require__) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
@@ -5786,10 +5802,10 @@ const def = {
 exports["default"] = def;
 //# sourceMappingURL=multipleOf.js.map
 
-/***/ }),
+/***/ },
 
-/***/ 6023:
-/***/ ((__unused_webpack_module, exports, __nccwpck_require__) => {
+/***/ 6023
+(__unused_webpack_module, exports, __nccwpck_require__) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
@@ -5825,10 +5841,10 @@ const def = {
 exports["default"] = def;
 //# sourceMappingURL=pattern.js.map
 
-/***/ }),
+/***/ },
 
-/***/ 4504:
-/***/ ((__unused_webpack_module, exports, __nccwpck_require__) => {
+/***/ 4504
+(__unused_webpack_module, exports, __nccwpck_require__) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
@@ -5910,10 +5926,10 @@ const def = {
 exports["default"] = def;
 //# sourceMappingURL=required.js.map
 
-/***/ }),
+/***/ },
 
-/***/ 5132:
-/***/ ((__unused_webpack_module, exports, __nccwpck_require__) => {
+/***/ 5132
+(__unused_webpack_module, exports, __nccwpck_require__) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
@@ -5980,10 +5996,10 @@ const def = {
 exports["default"] = def;
 //# sourceMappingURL=uniqueItems.js.map
 
-/***/ }),
+/***/ },
 
-/***/ 756:
-/***/ ((__unused_webpack_module, exports) => {
+/***/ 756
+(__unused_webpack_module, exports) {
 
 /*!
  * content-type
@@ -6212,10 +6228,10 @@ function ContentType (type) {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 546:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 546
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -6258,10 +6274,10 @@ module.exports._parse = parse;
 module.exports._enoent = enoent;
 
 
-/***/ }),
+/***/ },
 
-/***/ 6469:
-/***/ ((module) => {
+/***/ 6469
+(module) {
 
 
 
@@ -6324,10 +6340,10 @@ module.exports = {
 };
 
 
-/***/ }),
+/***/ },
 
-/***/ 7877:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 7877
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -6338,7 +6354,11 @@ const readShebang = __nccwpck_require__(599);
 
 const isWin = process.platform === 'win32';
 const isExecutableRegExp = /\.(?:com|exe)$/i;
-const isCmdShimRegExp = /node_modules[\\/].bin[\\/][^\\/]+\.cmd$/i;
+const isBatchFileRegExp = /\.(?:bat|cmd)$/i;
+// Windows strips trailing dots and spaces from file names, so `cmd.exe` runs `foo.bat ` as `foo.bat`
+// Other trailing whitespace, such as tabs, is treated the same way to be safe
+// See CVE-2024-36138 for the equivalent Node.js vulnerability
+const trailingDotsAndSpacesRegExp = /[.\s]+$/;
 
 function detectShebang(parsed) {
     parsed.file = resolveCommand(parsed);
@@ -6355,10 +6375,28 @@ function detectShebang(parsed) {
     return parsed.file;
 }
 
+function isBatchFile(parsed, commandFile) {
+    if (commandFile) {
+        return isBatchFileRegExp.test(commandFile.replace(trailingDotsAndSpacesRegExp, ''));
+    }
+
+    // The command couldn't be resolved, but cmd.exe might still find a batch file after stripping
+    // trailing dots and spaces, e.g.: `foo ` might run `foo.bat`
+    const command = parsed.command.replace(trailingDotsAndSpacesRegExp, '');
+    const file = command !== parsed.command ? resolveCommand(Object.assign({}, parsed, { command })) : null;
+
+    return isBatchFileRegExp.test(file || command);
+}
+
 function parseNonShell(parsed) {
     if (!isWin) {
         return parsed;
     }
+
+    // Windows file names can't contain double quotes, and cmd.exe ignores them in command names, so remove them
+    // Otherwise a quoted command, e.g. `"foo.bat"`, wouldn't be found and could be run as a batch file without
+    // being detected as one
+    parsed.command = parsed.command.replace(/"/g, '');
 
     // Detect & add support for shebangs
     const commandFile = detectShebang(parsed);
@@ -6369,23 +6407,29 @@ function parseNonShell(parsed) {
     // If a shell is required, use cmd.exe and take care of escaping everything correctly
     // Note that `forceShell` is an hidden option used only in tests
     if (parsed.options.forceShell || needsShell) {
-        // Need to double escape meta chars if the command is a cmd-shim located in `node_modules/.bin/`
-        // The cmd-shim simply calls execute the package bin file with NodeJS, proxying any argument
-        // Because the escape of metachars with ^ gets interpreted when the cmd.exe is first called,
-        // we need to double escape them
-        const needsDoubleEscapeMetaChars = isCmdShimRegExp.test(commandFile);
-
         // Normalize posix paths into OS compatible paths (e.g.: foo/bar -> foo\bar)
         // This is necessary otherwise it will always fail with ENOENT in those cases
         parsed.command = path.normalize(parsed.command);
 
         // Escape command & arguments
-        parsed.command = escape.command(parsed.command);
-        parsed.args = parsed.args.map((arg) => escape.argument(arg, needsDoubleEscapeMetaChars));
+        // Batch files need a different escaping strategy, see `lib/util/escape.js` for more information
+        if (isBatchFile(parsed, commandFile)) {
+            // Run the batch file by its resolved path, if it was found, otherwise as written
+            // When a batch file is run through a quoted name found in PATH, e.g. `"gradle"`, cmd.exe sets `%~dp0` to
+            // the current directory instead of the batch file's directory, which breaks batch files that use it to
+            // find their own files, such as Gradle's
+            parsed.command = escape.batchCommand(commandFile ? path.normalize(commandFile) : parsed.command);
+            parsed.args = parsed.args.map((arg) => escape.batchArgument(arg));
+        } else {
+            parsed.command = escape.command(parsed.command);
+            parsed.args = parsed.args.map((arg) => escape.argument(arg));
+        }
 
         const shellCommand = [parsed.command].concat(parsed.args).join(' ');
 
-        parsed.args = ['/d', '/s', '/c', `"${shellCommand}"`];
+        // Enable command extensions with /e:on, needed by the %cd:~,% trick, as they might be disabled in the registry
+        // Disable delayed expansion with /v:off, otherwise !VAR! would be expanded if enabled in the registry
+        parsed.args = ['/d', '/e:on', '/v:off', '/s', '/c', `"${shellCommand}"`];
         parsed.command = process.env.comspec || 'cmd.exe';
         parsed.options.windowsVerbatimArguments = true; // Tell node's spawn that the arguments are already escaped
     }
@@ -6422,64 +6466,123 @@ function parse(command, args, options) {
 module.exports = parse;
 
 
-/***/ }),
+/***/ },
 
-/***/ 2164:
-/***/ ((module) => {
+/***/ 2164
+(module) {
 
 
 
 // See http://www.robvanderwoude.com/escapechars.php
-const metaCharsRegExp = /([()\][%!^"`<>&|;, *?])/g;
+// Note that % is not included because escaping it with ^ doesn't prevent %VAR% expansion if
+// a variable named `VAR^` exists, see `escapePercent()` below
+const metaCharsRegExp = /([()\][!^"`<>&|;, *?])/g;
+
+// cmd.exe treats CR and LF as command separators and there's no way to escape them
+// Allowing them would enable command injection, so we reject them instead
+const lineBreakRegExp = /[\r\n]/;
+
+function assertNoLineBreaks(arg) {
+    if (lineBreakRegExp.test(arg)) {
+        throw new TypeError('The command and its arguments cannot contain line breaks when executed through cmd.exe');
+    }
+}
+
+// %VAR% is expanded even inside double quotes or when escaped with ^, so we replace % with %%cd:~,%
+// The latter is an empty substring of the %cd% dynamic variable, which interrupts the expansion
+// This must be done after escaping meta chars, as the replacement must not be escaped itself
+function escapePercent(arg) {
+    return arg.replace(/%/g, '%%cd:~,%');
+}
+
+// Quotes an argument so that it's parsed back verbatim by programs following the Microsoft C runtime rules,
+// where backslashes are only special when they precede a double quote
+// Algorithm below is based on https://qntm.org/cmd, but implemented with a loop instead of regular expressions,
+// which runs in linear time and correctly handles any number of backslashes
+function quoteArgument(arg, escapedQuote) {
+    let quoted = '"';
+    let backslashes = 0;
+
+    for (const char of arg) {
+        if (char === '\\') {
+            backslashes += 1;
+            continue;
+        }
+
+        if (char === '"') {
+            // Sequence of backslashes followed by a double quote:
+            // double up all the backslashes and escape the double quote
+            quoted += '\\'.repeat(backslashes * 2) + escapedQuote;
+        } else {
+            // All other backslashes occur literally
+            quoted += '\\'.repeat(backslashes) + char;
+        }
+
+        backslashes = 0;
+    }
+
+    // Sequence of backslashes followed by the end of the string (which will become a double quote):
+    // double up all the backslashes
+    return `${quoted}${'\\'.repeat(backslashes * 2)}"`;
+}
 
 function escapeCommand(arg) {
-    // Escape meta chars
-    arg = arg.replace(metaCharsRegExp, '^$1');
+    assertNoLineBreaks(arg);
+
+    // Quote the command, so that cmd.exe treats it as a single name
+    // Otherwise cmd.exe would end the name at the first space, tab, `,`, `;` or `=`, even if escaped with ^,
+    // and run whatever it finds with that name, e.g. a batch file, with the rest as extra arguments
+    // Command names can't contain double quotes, see `parse.js`, and meta chars are literal inside quotes
+    return `"${escapePercent(arg)}"`;
+}
+
+function escapeArgument(arg) {
+    // Convert to string
+    arg = `${arg}`;
+
+    assertNoLineBreaks(arg);
+
+    // Quote the whole thing, escaping double quotes with a backslash
+    arg = quoteArgument(arg, '\\"');
+
+    // Escape meta chars and neutralize %VAR% expansion
+    arg = escapePercent(arg.replace(metaCharsRegExp, '^$1'));
 
     return arg;
 }
 
-function escapeArgument(arg, doubleEscapeMetaChars) {
+// Batch files (.bat and .cmd) usually proxy their arguments with %* or read them with "%~1",
+// which makes cmd.exe parse them a second time, after ^ escapes have already been consumed
+// Instead of escaping meta chars with ^, we rely on double quotes, which keep meta chars literal in both parses
+// This is the same approach taken by Rust after BatBadBut (CVE-2024-24576)
+
+function escapeBatchCommand(arg) {
+    assertNoLineBreaks(arg);
+
+    // Command names can't contain double quotes, so we just need to quote it
+    return `"${escapePercent(arg)}"`;
+}
+
+function escapeBatchArgument(arg) {
     // Convert to string
     arg = `${arg}`;
 
-    // Algorithm below is based on https://qntm.org/cmd
-    // It's slightly altered to disable JS backtracking to avoid hanging on specially crafted input
-    // Please see https://github.com/moxystudio/node-cross-spawn/pull/160 for more information
+    assertNoLineBreaks(arg);
 
-    // Sequence of backslashes followed by a double quote:
-    // double up all the backslashes and escape the double quote
-    arg = arg.replace(/(?=(\\+?)?)\1"/g, '$1$1\\"');
-
-    // Sequence of backslashes followed by the end of the string
-    // (which will become a double quote later):
-    // double up all the backslashes
-    arg = arg.replace(/(?=(\\+?)?)\1$/, '$1$1');
-
-    // All other backslashes occur literally
-
-    // Quote the whole thing:
-    arg = `"${arg}"`;
-
-    // Escape meta chars
-    arg = arg.replace(metaCharsRegExp, '^$1');
-
-    // Double escape meta chars if necessary
-    if (doubleEscapeMetaChars) {
-        arg = arg.replace(metaCharsRegExp, '^$1');
-    }
-
-    return arg;
+    // Quote the whole thing, escaping double quotes by doubling them, which keeps cmd.exe's quoting balanced
+    return escapePercent(quoteArgument(arg, '""'));
 }
 
 module.exports.command = escapeCommand;
 module.exports.argument = escapeArgument;
+module.exports.batchCommand = escapeBatchCommand;
+module.exports.batchArgument = escapeBatchArgument;
 
 
-/***/ }),
+/***/ },
 
-/***/ 599:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 599
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -6496,8 +6599,14 @@ function readShebang(command) {
     try {
         fd = fs.openSync(command, 'r');
         fs.readSync(fd, buffer, 0, size, 0);
-        fs.closeSync(fd);
-    } catch (e) { /* Empty */ }
+    } catch (e) { /* Empty */ } finally {
+        // Always close the file descriptor, even if reading failed
+        if (fd !== undefined) {
+            try {
+                fs.closeSync(fd);
+            } catch (e) { /* Empty */ }
+        }
+    }
 
     // Attempt to extract shebang (null is returned if not a shebang)
     return shebangCommand(buffer.toString());
@@ -6506,16 +6615,23 @@ function readShebang(command) {
 module.exports = readShebang;
 
 
-/***/ }),
+/***/ },
 
-/***/ 4866:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 4866
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
 const path = __nccwpck_require__(6928);
 const which = __nccwpck_require__(6848);
 const getPathKey = __nccwpck_require__(6689);
+
+// Returns the child's PATHEXT, which cmd.exe will use to find the command
+function getPathExt(env) {
+    const key = Object.keys(env).find((name) => name.toUpperCase() === 'PATHEXT');
+
+    return key ? env[key] : undefined;
+}
 
 function resolveCommandAttempt(parsed, withoutPathExt) {
     const env = parsed.options.env || process.env;
@@ -6539,7 +6655,7 @@ function resolveCommandAttempt(parsed, withoutPathExt) {
     try {
         resolved = which.sync(parsed.command, {
             path: env[getPathKey({ env })],
-            pathExt: withoutPathExt ? path.delimiter : undefined,
+            pathExt: withoutPathExt ? path.delimiter : getPathExt(env),
         });
     } catch (e) {
         /* Empty */
@@ -6565,10 +6681,10 @@ function resolveCommand(parsed) {
 module.exports = resolveCommand;
 
 
-/***/ }),
+/***/ },
 
-/***/ 3430:
-/***/ ((module) => {
+/***/ 3430
+(module) {
 
 
 
@@ -6618,10 +6734,10 @@ module.exports = function equal(a, b) {
 };
 
 
-/***/ }),
+/***/ },
 
-/***/ 2940:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 2940
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 var fs = __nccwpck_require__(9896)
 var core
@@ -6682,10 +6798,10 @@ function sync (path, options) {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 1025:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 1025
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 module.exports = isexe
 isexe.sync = sync
@@ -6730,10 +6846,10 @@ function checkMode (stat, options) {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 9225:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 9225
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 module.exports = isexe
 isexe.sync = sync
@@ -6779,10 +6895,10 @@ function sync (path, options) {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 1167:
-/***/ ((module) => {
+/***/ 1167
+(module) {
 
 
 
@@ -6879,10 +6995,10 @@ function escapeJsonPtr(str) {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 6689:
-/***/ ((module) => {
+/***/ 6689
+(module) {
 
 
 
@@ -6902,10 +7018,10 @@ module.exports = pathKey;
 module.exports["default"] = pathKey;
 
 
-/***/ }),
+/***/ },
 
-/***/ 9152:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 9152
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 const shebangRegex = __nccwpck_require__(7334);
@@ -6928,27 +7044,27 @@ module.exports = (string = '') => {
 };
 
 
-/***/ }),
+/***/ },
 
-/***/ 7334:
-/***/ ((module) => {
+/***/ 7334
+(module) {
 
 
 module.exports = /^#!(.*)/;
 
 
-/***/ }),
+/***/ },
 
-/***/ 770:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 770
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 /* unused reexport */ __nccwpck_require__(218);
 
 
-/***/ }),
+/***/ },
 
-/***/ 218:
-/***/ ((__unused_webpack_module, exports, __nccwpck_require__) => {
+/***/ 218
+(__unused_webpack_module, exports, __nccwpck_require__) {
 
 var __webpack_unused_export__;
 
@@ -7217,10 +7333,10 @@ if (process.env.NODE_DEBUG && /\btunnel\b/.test(process.env.NODE_DEBUG)) {
 __webpack_unused_export__ = debug; // for test
 
 
-/***/ }),
+/***/ },
 
-/***/ 6752:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 6752
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 var __webpack_unused_export__;
 
@@ -7461,24 +7577,26 @@ function install () {
 __webpack_unused_export__ = install
 
 
-/***/ }),
+/***/ },
 
-/***/ 158:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 158
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
 const { addAbortListener } = __nccwpck_require__(3440)
 const { RequestAbortedError } = __nccwpck_require__(8707)
+const { kQueuedAbort } = __nccwpck_require__(6443)
 
 const kListener = Symbol('kListener')
 const kSignal = Symbol('kSignal')
 
 function abort (self) {
+  // Keep the reason even when abort is set: a queued request that cannot be
+  // taken out of its queue is aborted once it starts.
+  self.reason = self[kSignal]?.reason ?? new RequestAbortedError()
   if (self.abort) {
-    self.abort(self[kSignal]?.reason)
-  } else {
-    self.reason = self[kSignal]?.reason ?? new RequestAbortedError()
+    self.abort(self.reason)
   }
   removeSignal(self)
 }
@@ -7494,7 +7612,7 @@ function addSignal (self, signal) {
   }
 
   if (signal.aborted) {
-    abort(self)
+    self.reason = signal.reason ?? new RequestAbortedError()
     return
   }
 
@@ -7521,16 +7639,64 @@ function removeSignal (self) {
   self[kListener] = null
 }
 
+// Dispatchers call the kQueuedAbort hook while a request waits for a
+// connection, with a function that takes it out of their queue. Until the
+// request starts, the handler's abort calls that function.
+//
+// A retry or a redirect dispatches the same handler again after an earlier
+// attempt started. The handler's abort then also calls the controller of that
+// attempt: it does nothing once the attempt is over, and still reaches a
+// response that a retry resumes.
+function queuedAbortHook (handler) {
+  // The abort set by onRequestStart, and the one this hook installed last.
+  let started = null
+  let installed = null
+  return (cancel) => {
+    if (handler.reason) {
+      cancel(handler.reason)
+      return
+    }
+
+    if (handler.abort !== installed) {
+      started = handler.abort
+    }
+
+    if (started === null) {
+      installed = cancel
+    } else {
+      const abortStarted = started
+      installed = (reason) => {
+        abortStarted(reason)
+        cancel(reason)
+      }
+    }
+    handler.abort = installed
+  }
+}
+
+// Dispatches a request whose options carry a signal. Requests without a signal
+// are dispatched directly and never reach this function.
+function dispatchWithSignal (dispatcher, opts, handler) {
+  if (handler.reason) {
+    // Already aborted: fail without dispatching, so no connection is opened.
+    handler.onResponseError(null, handler.reason)
+    return
+  }
+
+  dispatcher.dispatch({ ...opts, [kQueuedAbort]: queuedAbortHook(handler) }, handler)
+}
+
 module.exports = {
   addSignal,
-  removeSignal
+  removeSignal,
+  dispatchWithSignal
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 2279:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 2279
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -7538,7 +7704,7 @@ const assert = __nccwpck_require__(4589)
 const { AsyncResource } = __nccwpck_require__(6698)
 const { InvalidArgumentError, SocketError } = __nccwpck_require__(8707)
 const util = __nccwpck_require__(3440)
-const { addSignal, removeSignal } = __nccwpck_require__(158)
+const { addSignal, removeSignal, dispatchWithSignal } = __nccwpck_require__(158)
 
 class ConnectHandler extends AsyncResource {
   constructor (opts, callback) {
@@ -7633,7 +7799,11 @@ function connect (opts, callback) {
   try {
     const connectHandler = new ConnectHandler(opts, callback)
     const connectOptions = { ...opts, method: 'CONNECT' }
-    this.dispatch(connectOptions, connectHandler)
+    if (opts.signal == null) {
+      this.dispatch(connectOptions, connectHandler)
+    } else {
+      dispatchWithSignal(this, connectOptions, connectHandler)
+    }
   } catch (err) {
     if (typeof callback !== 'function') {
       throw err
@@ -7646,10 +7816,10 @@ function connect (opts, callback) {
 module.exports = connect
 
 
-/***/ }),
+/***/ },
 
-/***/ 6862:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 6862
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -7667,7 +7837,7 @@ const {
 } = __nccwpck_require__(8707)
 const util = __nccwpck_require__(3440)
 const { kBodyUsed } = __nccwpck_require__(6443)
-const { addSignal, removeSignal } = __nccwpck_require__(158)
+const { addSignal, removeSignal, dispatchWithSignal } = __nccwpck_require__(158)
 
 function noop () {}
 
@@ -7779,7 +7949,7 @@ class PipelineHandler extends AsyncResource {
           err = new RequestAbortedError()
         }
 
-        if (abort && err) {
+        if (abort && (err || !res?.readableEnded)) {
           abort()
         }
 
@@ -7908,7 +8078,12 @@ class PipelineHandler extends AsyncResource {
 function pipeline (opts, handler) {
   try {
     const pipelineHandler = new PipelineHandler(opts, handler)
-    this.dispatch({ ...opts, body: pipelineHandler.req }, pipelineHandler)
+    const pipelineOpts = { ...opts, body: pipelineHandler.req }
+    if (opts.signal == null) {
+      this.dispatch(pipelineOpts, pipelineHandler)
+    } else {
+      dispatchWithSignal(this, pipelineOpts, pipelineHandler)
+    }
     return pipelineHandler.ret
   } catch (err) {
     return new PassThrough().destroy(err)
@@ -7918,10 +8093,10 @@ function pipeline (opts, handler) {
 module.exports = pipeline
 
 
-/***/ }),
+/***/ },
 
-/***/ 4043:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 4043
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -7930,6 +8105,7 @@ const { AsyncResource } = __nccwpck_require__(6698)
 const { Readable } = __nccwpck_require__(9927)
 const { InvalidArgumentError, RequestAbortedError } = __nccwpck_require__(8707)
 const util = __nccwpck_require__(3440)
+const { dispatchWithSignal } = __nccwpck_require__(158)
 
 function noop () {}
 
@@ -7962,6 +8138,11 @@ class RequestHandler extends AsyncResource {
         throw new InvalidArgumentError('invalid onInfo callback')
       }
 
+      // Reject before dispatching: onRequestStart only runs once a connection is established.
+      if (signal?.aborted) {
+        throw signal.reason ?? new RequestAbortedError()
+      }
+
       super('UNDICI_REQUEST')
     } catch (err) {
       if (util.isStream(body)) {
@@ -7985,9 +8166,7 @@ class RequestHandler extends AsyncResource {
     this.reason = null
     this.removeAbortListener = null
 
-    if (signal?.aborted) {
-      this.reason = signal.reason ?? new RequestAbortedError()
-    } else if (signal) {
+    if (signal) {
       this.removeAbortListener = util.addAbortListener(signal, () => {
         this.reason = signal.reason ?? new RequestAbortedError()
         if (this.res) {
@@ -8028,7 +8207,7 @@ class RequestHandler extends AsyncResource {
 
     if (statusCode < 200) {
       if (this.onInfo) {
-        this.onInfo({ statusCode, headers: responseHeaderData })
+        this.runInAsyncScope(this.onInfo, null, { statusCode, headers: responseHeaderData })
       }
       return
     }
@@ -8085,7 +8264,7 @@ class RequestHandler extends AsyncResource {
       return
     }
 
-    if (this.res.push(chunk) === false) {
+    if (this.runInAsyncScope(() => this.res.push(chunk)) === false) {
       controller.pause()
     }
   }
@@ -8123,7 +8302,9 @@ class RequestHandler extends AsyncResource {
       this.res = null
       // Ensure all queued handlers are invoked before destroying res.
       queueMicrotask(() => {
-        util.destroy(res.on('error', noop), err)
+        if (!util.isDestroyed(res)) {
+          util.destroy(res.on('error', noop), err)
+        }
       })
     }
 
@@ -8155,7 +8336,11 @@ function request (opts, callback) {
   try {
     const handler = new RequestHandler(opts, callback)
 
-    this.dispatch(opts, handler)
+    if (opts.signal == null) {
+      this.dispatch(opts, handler)
+    } else {
+      dispatchWithSignal(this, opts, handler)
+    }
   } catch (err) {
     if (typeof callback !== 'function') {
       throw err
@@ -8169,10 +8354,10 @@ module.exports = request
 module.exports.RequestHandler = RequestHandler
 
 
-/***/ }),
+/***/ },
 
-/***/ 3560:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 3560
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -8180,7 +8365,7 @@ const assert = __nccwpck_require__(4589)
 const { AsyncResource } = __nccwpck_require__(6698)
 const { InvalidArgumentError, InvalidReturnValueError } = __nccwpck_require__(8707)
 const util = __nccwpck_require__(3440)
-const { addSignal, removeSignal } = __nccwpck_require__(158)
+const { addSignal, removeSignal, dispatchWithSignal } = __nccwpck_require__(158)
 
 function noop () {}
 
@@ -8280,6 +8465,9 @@ class StreamHandler extends AsyncResource {
     this.trailers = null
     this.body = body
     this.onInfo = onInfo || null
+    // Set once the factory's writable is tracked: from then on its lifecycle
+    // owns the callback, which must not be invoked from onResponseError.
+    this.responseStarted = false
 
     if (util.isStream(body)) {
       body.on('error', (err) => {
@@ -8349,12 +8537,16 @@ class StreamHandler extends AsyncResource {
       }
 
       this.callback = null
-      this.runInAsyncScope(callback, null, err || null, { opaque, trailers })
+      if (callback) {
+        this.runInAsyncScope(callback, null, err || null, { opaque, trailers })
+      }
 
       if (err) {
         abort(err)
       }
     })
+
+    this.responseStarted = true
 
     res.on('drain', () => controller.resume())
 
@@ -8407,7 +8599,7 @@ class StreamHandler extends AsyncResource {
     if (res) {
       this.res = null
       util.destroy(res, err)
-    } else if (callback) {
+    } else if (callback && !this.responseStarted) {
       this.callback = null
       queueMicrotask(() => {
         this.runInAsyncScope(callback, null, err, { opaque })
@@ -8433,7 +8625,11 @@ function stream (opts, factory, callback) {
   try {
     const handler = new StreamHandler(opts, factory, callback)
 
-    this.dispatch(opts, handler)
+    if (opts.signal == null) {
+      this.dispatch(opts, handler)
+    } else {
+      dispatchWithSignal(this, opts, handler)
+    }
   } catch (err) {
     if (typeof callback !== 'function') {
       throw err
@@ -8446,10 +8642,10 @@ function stream (opts, factory, callback) {
 module.exports = stream
 
 
-/***/ }),
+/***/ },
 
-/***/ 1882:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 1882
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -8458,7 +8654,7 @@ const { AsyncResource } = __nccwpck_require__(6698)
 const assert = __nccwpck_require__(4589)
 const util = __nccwpck_require__(3440)
 const { kHTTP2Stream } = __nccwpck_require__(6443)
-const { addSignal, removeSignal } = __nccwpck_require__(158)
+const { addSignal, removeSignal, dispatchWithSignal } = __nccwpck_require__(158)
 
 class UpgradeHandler extends AsyncResource {
   constructor (opts, callback) {
@@ -8561,7 +8757,11 @@ function upgrade (opts, callback) {
       method: opts.method || 'GET',
       upgrade: opts.protocol || 'Websocket'
     }
-    this.dispatch(upgradeOpts, upgradeHandler)
+    if (opts.signal == null) {
+      this.dispatch(upgradeOpts, upgradeHandler)
+    } else {
+      dispatchWithSignal(this, upgradeOpts, upgradeHandler)
+    }
   } catch (err) {
     if (typeof callback !== 'function') {
       throw err
@@ -8574,10 +8774,10 @@ function upgrade (opts, callback) {
 module.exports = upgrade
 
 
-/***/ }),
+/***/ },
 
-/***/ 6615:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 6615
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -8588,10 +8788,10 @@ module.exports.upgrade = __nccwpck_require__(1882)
 module.exports.connect = __nccwpck_require__(2279)
 
 
-/***/ }),
+/***/ },
 
-/***/ 9927:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 9927
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -8678,12 +8878,18 @@ class BodyReadable extends Readable {
    * @returns {void}
    */
   _destroy (err, callback) {
-    if (!err && !this._readableState.endEmitted) {
+    const synthesized = !err && !this._readableState.endEmitted
+    if (synthesized) {
       err = new RequestAbortedError()
     }
 
     if (err) {
-      this[kAbort]()
+      this[kAbort](err)
+    }
+
+    if (synthesized && this.listenerCount('error') === 0) {
+      // Errorless destroy() must not throw when no 'error' listener is attached.
+      this.once('error', noop)
     }
 
     // Workaround for Node "bug". If the stream is destroyed in same
@@ -8751,10 +8957,16 @@ class BodyReadable extends Readable {
   push (chunk) {
     if (chunk) {
       this[kBytesRead] += chunk.length
-      if (this[kConsume]) {
+      if (this[kConsume]?.started) {
         consumePush(this[kConsume], chunk)
         return this[kReading] ? super.push(chunk) : true
       }
+      // consume() was called but consumeStart() hasn't run yet: keep routing
+      // the chunk through the normal push path so it flows through the
+      // decoder and lands in the readable buffer in order; consumeStart()
+      // drains it from there. Bypassing super.push() here would deliver raw
+      // bytes ahead of already-buffered content and desynchronize the
+      // decoder (see the setEncoding() tests).
     }
 
     return super.push(chunk)
@@ -8974,6 +9186,7 @@ function isUnusable (bodyReadable) {
  * @property {((err: Error) => void)} reject
  * @property {number} length
  * @property {Buffer[]} body
+ * @property {boolean} started
  */
 
 /**
@@ -8983,8 +9196,6 @@ function isUnusable (bodyReadable) {
  * @returns {Promise<ConsumeReturnType<T>>}
  */
 function consume (stream, type) {
-  assert(!stream[kConsume])
-
   return new Promise((resolve, reject) => {
     if (isUnusable(stream)) {
       const rState = stream._readableState
@@ -8998,15 +9209,17 @@ function consume (stream, type) {
         reject(rState.errored ?? new TypeError('unusable'))
       }
     } else {
+      stream[kConsume] = {
+        type,
+        stream,
+        resolve,
+        reject,
+        length: 0,
+        body: [],
+        started: false
+      }
       queueMicrotask(() => {
-        stream[kConsume] = {
-          type,
-          stream,
-          resolve,
-          reject,
-          length: 0,
-          body: []
-        }
+        stream[kConsume].started = true
 
         stream
           .on('error', function (err) {
@@ -9210,16 +9423,16 @@ module.exports = {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 4889:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 4889
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
 const { Writable } = __nccwpck_require__(7075)
 const { EventEmitter } = __nccwpck_require__(8474)
-const { assertCacheKey, assertCacheValue } = __nccwpck_require__(7659)
+const { assertCacheKey, assertCacheValue, createBodyChunkCoalescer } = __nccwpck_require__(7659)
 
 /**
  * @typedef {import('../../types/cache-interceptor.d.ts').default.CacheKey} CacheKey
@@ -9351,6 +9564,7 @@ class MemoryCacheStore extends EventEmitter {
 
     const store = this
     const entry = { ...key, ...val, body: [], size: 0 }
+    const coalescer = createBodyChunkCoalescer(entry.body)
 
     return new Writable({
       write (chunk, encoding, callback) {
@@ -9363,12 +9577,14 @@ class MemoryCacheStore extends EventEmitter {
         if (entry.size > store.#maxEntrySize) {
           this.destroy()
         } else {
-          entry.body.push(chunk)
+          coalescer.push(chunk)
         }
 
         callback(null)
       },
       final (callback) {
+        coalescer.flush()
+
         let entries = store.#entries.get(topLevelKey)
         if (entries) {
           store.#entries.delete(topLevelKey)
@@ -9531,15 +9747,15 @@ function headerValueEquals (lhs, rhs) {
 module.exports = MemoryCacheStore
 
 
-/***/ }),
+/***/ },
 
-/***/ 1522:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 1522
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
 const { Writable } = __nccwpck_require__(7075)
-const { assertCacheKey, assertCacheValue } = __nccwpck_require__(7659)
+const { assertCacheKey, assertCacheValue, createBodyChunkCoalescer } = __nccwpck_require__(7659)
 const { zstdCompressSync, zstdDecompressSync } = __nccwpck_require__(8522)
 
 let DatabaseSync
@@ -9913,6 +10129,7 @@ module.exports = class SqliteCacheStore {
      * @type {Buffer[] | null}
      */
     const body = []
+    const coalescer = createBodyChunkCoalescer(body)
     const store = this
 
     return new Writable({
@@ -9921,7 +10138,7 @@ module.exports = class SqliteCacheStore {
         size += chunk.byteLength
 
         if (size <= store.#maxEntrySize) {
-          body.push(chunk)
+          coalescer.push(chunk)
         } else {
           this.destroy()
         }
@@ -9929,6 +10146,7 @@ module.exports = class SqliteCacheStore {
         callback()
       },
       final (callback) {
+        coalescer.flush()
         store.set(key, { ...value, body })
         callback()
       }
@@ -10131,10 +10349,10 @@ function isCompressibleContentType (contentType) {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 9136:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 9136
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -10336,10 +10554,10 @@ function maybeNormalizeConnectError (err, socket, opts) {
 module.exports = buildConnector
 
 
-/***/ }),
+/***/ },
 
-/***/ 735:
-/***/ ((module) => {
+/***/ 735
+(module) {
 
 
 
@@ -10474,10 +10692,10 @@ module.exports = {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 2414:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 2414
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -10708,10 +10926,10 @@ module.exports = {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 8707:
-/***/ ((module) => {
+/***/ 8707
+(module) {
 
 
 
@@ -11249,10 +11467,10 @@ module.exports = {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 4655:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 4655
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -11302,6 +11520,8 @@ function isValidContentLengthHeaderValue (val) {
 const kHandler = Symbol('handler')
 const kController = Symbol('controller')
 const kResume = Symbol('resume')
+
+function noop () {}
 
 class RequestController {
   #paused = false
@@ -11719,10 +11939,24 @@ class Request {
     }
   }
 
+  // Fails a request that was aborted before it reached a connection. The
+  // handler gets an aborted controller, so wrappers such as RetryHandler can
+  // tell a caller abort apart from a retryable connection failure.
+  onQueuedAbort (reason) {
+    this[kController] = createAbortedController(reason)
+    return this.onResponseError(reason)
+  }
+
   addHeader (key, value) {
     processHeader(this, key, value)
     return this
   }
+}
+
+function createAbortedController (reason) {
+  const controller = new RequestController(noop)
+  controller.abort(reason)
+  return controller
 }
 
 function processHeader (request, key, val) {
@@ -11836,12 +12070,13 @@ function isUndiciFormData (body) {
 }
 
 module.exports = Request
+module.exports.createAbortedController = createAbortedController
 
 
-/***/ }),
+/***/ },
 
-/***/ 8082:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 8082
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -12267,10 +12502,10 @@ module.exports = {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 1732:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 1732
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -12279,14 +12514,36 @@ const net = __nccwpck_require__(7030)
 const { InvalidArgumentError } = __nccwpck_require__(8707)
 
 /**
+ * Strip surrounding brackets from an IPv6 literal host (e.g. "[::1]" -> "::1").
+ * Non-IPv6 inputs are returned unchanged.
+ * @param {string} address
+ * @returns {string}
+ */
+function stripIPv6Brackets (address) {
+  if (
+    address.length >= 2 &&
+    address.charCodeAt(0) === 91 &&
+    address.charCodeAt(address.length - 1) === 93
+  ) {
+    const unbracketed = address.slice(1, -1)
+    if (net.isIPv6(unbracketed)) {
+      return unbracketed
+    }
+  }
+  return address
+}
+
+/**
  * Parse an address and determine its type
  * @param {string} address - The address to parse
  * @returns {{type: number, buffer: Buffer}} Address type and buffer
  */
 function parseAddress (address) {
+  const normalizedAddress = stripIPv6Brackets(address)
+
   // Check if it's an IPv4 address
-  if (net.isIPv4(address)) {
-    const parts = address.split('.').map(Number)
+  if (net.isIPv4(normalizedAddress)) {
+    const parts = normalizedAddress.split('.').map(Number)
     return {
       type: 0x01, // IPv4
       buffer: Buffer.from(parts)
@@ -12294,10 +12551,10 @@ function parseAddress (address) {
   }
 
   // Check if it's an IPv6 address
-  if (net.isIPv6(address)) {
+  if (net.isIPv6(normalizedAddress)) {
     return {
       type: 0x04, // IPv6
-      buffer: parseIPv6(address)
+      buffer: parseIPv6(normalizedAddress)
     }
   }
 
@@ -12320,18 +12577,18 @@ function parseAddress (address) {
  */
 function parseIPv6 (address) {
   const buffer = Buffer.alloc(16)
-  let normalizedAddress = address
+  let normalizedAddress = stripIPv6Brackets(address)
 
   // Expand an embedded IPv4 tail into the last two IPv6 groups.
-  if (address.includes('.')) {
-    const lastColonIndex = address.lastIndexOf(':')
-    const ipv4Part = address.slice(lastColonIndex + 1)
+  if (normalizedAddress.includes('.')) {
+    const lastColonIndex = normalizedAddress.lastIndexOf(':')
+    const ipv4Part = normalizedAddress.slice(lastColonIndex + 1)
 
     if (net.isIPv4(ipv4Part)) {
       const octets = ipv4Part.split('.').map(Number)
       const high = ((octets[0] << 8) | octets[1]).toString(16)
       const low = ((octets[2] << 8) | octets[3]).toString(16)
-      normalizedAddress = `${address.slice(0, lastColonIndex)}:${high}:${low}`
+      normalizedAddress = `${normalizedAddress.slice(0, lastColonIndex)}:${high}:${low}`
     }
   }
 
@@ -12478,6 +12735,7 @@ function createReplyError (replyCode) {
 }
 
 module.exports = {
+  stripIPv6Brackets,
   parseAddress,
   parseIPv6,
   buildAddressBuffer,
@@ -12486,10 +12744,10 @@ module.exports = {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 6443:
-/***/ ((module) => {
+/***/ 6443
+(module) {
 
 
 
@@ -12527,6 +12785,7 @@ module.exports = {
   kQueued: Symbol('queued'),
   kFree: Symbol('free'),
   kConnected: Symbol('connected'),
+  kHasConnectedClient: Symbol('has connected client'),
   kClosed: Symbol('closed'),
   kNeedDrain: Symbol('need drain'),
   kReset: Symbol('reset'),
@@ -12553,6 +12812,7 @@ module.exports = {
   kMaxResponseSize: Symbol('max response size'),
   kHTTP2Session: Symbol('http2Session'),
   kHTTP2Options: Symbol('http2 options'),
+  kQueuedAbort: Symbol('queued abort'),
   kHTTP2SessionState: Symbol('http2Session state'),
   kRetryHandlerDefaultRetry: Symbol('retry agent default retry'),
   kConstruct: Symbol('constructable'),
@@ -12570,14 +12830,15 @@ module.exports = {
   kNoProxyAgent: Symbol('no proxy agent'),
   kHttpProxyAgent: Symbol('http proxy agent'),
   kHttpsProxyAgent: Symbol('https proxy agent'),
-  kSocks5ProxyAgent: Symbol('socks5 proxy agent')
+  kSocks5ProxyAgent: Symbol('socks5 proxy agent'),
+  kInterceptorKind: Symbol('interceptor kind')
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 7752:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 7752
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -12741,10 +13002,10 @@ module.exports = {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 3440:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 3440
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -12780,7 +13041,10 @@ function noop () {}
  * @returns {*}
  */
 function wrapRequestBody (body) {
-  if (isStream(body)) {
+  if (body instanceof BodyAsyncIterable || Array.isArray(body)) {
+    // Already tracked by an outer handler, or replayable as is.
+    return body
+  } else if (isStream(body)) {
     // TODO (fix): Provide some way for the user to cache the file to e.g. /tmp
     // so that it can be dispatched again?
     // TODO (fix): Do we need 100-expect support to provide a way to do this properly?
@@ -13708,6 +13972,11 @@ const kEnumerableProperty = {
   enumerable: true
 }
 
+const kNonEnumerableProperty = {
+  __proto__: null,
+  enumerable: false
+}
+
 const normalizedMethodRecordsBase = {
   delete: 'DELETE',
   DELETE: 'DELETE',
@@ -13737,6 +14006,7 @@ Object.setPrototypeOf(normalizedMethodRecords, null)
 
 module.exports = {
   kEnumerableProperty,
+  kNonEnumerableProperty,
   isDisturbed,
   isBlobLike,
   parseOrigin,
@@ -13783,15 +14053,15 @@ module.exports = {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 7405:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 7405
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
 const { InvalidArgumentError, MaxOriginsReachedError } = __nccwpck_require__(8707)
-const { kBusy, kClients, kConnected, kRunning, kPending, kClose, kDestroy, kDispatch, kUrl } = __nccwpck_require__(6443)
+const { kBusy, kClients, kHasConnectedClient, kRunning, kPending, kClose, kDestroy, kDispatch, kUrl } = __nccwpck_require__(6443)
 const DispatcherBase = __nccwpck_require__(1841)
 const Pool = __nccwpck_require__(628)
 const Client = __nccwpck_require__(3701)
@@ -13886,7 +14156,7 @@ class Agent extends DispatcherBase {
         ? { ...this[kOptions], allowH2: false }
         : this[kOptions])
 
-      const closeClientIfUnused = () => {
+      const closeClientIfUnused = (deferred = false) => {
         if (this[kClients].get(key) !== dispatcher) {
           return
         }
@@ -13896,7 +14166,16 @@ class Agent extends DispatcherBase {
         // no connected clients and is not busy, but it still has pending work.
         // Closing it here lets the replacement Client finish those requests
         // and then destroys that new connection with ClientDestroyedError.
-        if (dispatcher[kConnected] > 0 || dispatcher[kBusy] || dispatcher[kPending] > 0) {
+        if (dispatcher[kHasConnectedClient] || dispatcher[kBusy]) {
+          return
+        }
+
+        if (dispatcher[kPending] > 0) {
+          if (!deferred) {
+            queueMicrotask(() => {
+              closeClientIfUnused(true)
+            })
+          }
           return
         }
 
@@ -13971,10 +14250,10 @@ class Agent extends DispatcherBase {
 module.exports = Agent
 
 
-/***/ }),
+/***/ },
 
-/***/ 837:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 837
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -14195,10 +14474,10 @@ class BalancedPool extends PoolBase {
 module.exports = BalancedPool
 
 
-/***/ }),
+/***/ },
 
-/***/ 637:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 637
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -14269,6 +14548,7 @@ const removeAllListeners = util.removeAllListeners
 const kIdleSocketValidation = Symbol('kIdleSocketValidation')
 const kIdleSocketValidationTimeout = Symbol('kIdleSocketValidationTimeout')
 const kSocketUsed = Symbol('kSocketUsed')
+const kIdleSince = Symbol('kIdleSince')
 const kTypeOfService = Symbol('kTypeOfService')
 
 let extractBody
@@ -14881,13 +15161,10 @@ class Parser {
       this.contentLength = -1
     }
 
+    // Keep the headers timeout running until a final response arrives.
     if (this.statusCode >= 200) {
       const bodyTimeout = request.bodyTimeout != null ? request.bodyTimeout : client[kBodyTimeout]
       this.setTimeout(bodyTimeout, TIMEOUT_BODY)
-    } else if (this.timeout) {
-      if (this.timeout.refresh) {
-        this.timeout.refresh()
-      }
     }
 
     if (request.method === 'CONNECT') {
@@ -15207,6 +15484,11 @@ function onHttpSocketError (err) {
 
   this[kError] = err
 
+  // Some sockets (e.g. TLSSocket on ERR_SSL_* record/alert errors) emit 'error'
+  // without destroying themselves. Destroy without an error argument so 'close'
+  // runs without emitting a duplicate 'error' event.
+  util.destroy(this)
+
   this[kClient][kOnError](err)
 }
 
@@ -15310,6 +15592,19 @@ function scheduleIdleSocketValidation (client, socket) {
 }
 
 /**
+ * kIdleSince is recorded when the keep-alive timer is armed, so this never
+ * expires a socket before that timer is due.
+ * @param {import('net').Socket} socket
+ * @returns {boolean}
+ */
+function isIdleSocketExpired (socket) {
+  const parser = socket[kParser]
+  return parser.timeoutType === TIMEOUT_KEEP_ALIVE &&
+    parser.timeoutValue > 0 &&
+    performance.now() - socket[kIdleSince] >= parser.timeoutValue
+}
+
+/**
  * @param {import('./client.js')} client
  */
 function resumeH1 (client) {
@@ -15324,6 +15619,15 @@ function resumeH1 (client) {
     } else if (socket[kNoRef] && socket.ref) {
       socket.ref()
       socket[kNoRef] = false
+    }
+
+    // The keep-alive timer cannot fire while the event loop is blocked, and a
+    // request dispatched from the poll phase passes the idle socket validation
+    // below before that timer or a FIN received during the block is processed.
+    // Check the clock so that an expired socket is not reused.
+    if (client[kRunning] === 0 && client[kPending] > 0 && isIdleSocketExpired(socket)) {
+      util.destroy(socket, new InformationalError('socket idle timeout'))
+      return
     }
 
     if (client[kRunning] === 0 && client[kPending] > 0 && socket[kSocketUsed]) {
@@ -15354,6 +15658,7 @@ function resumeH1 (client) {
 
     if (client[kSize] === 0) {
       if (socket[kParser].timeoutType !== TIMEOUT_KEEP_ALIVE) {
+        socket[kIdleSince] = performance.now()
         socket[kParser].setTimeout(client[kKeepAliveTimeoutValue], TIMEOUT_KEEP_ALIVE)
       }
     } else if (client[kRunning] > 0 && socket[kParser].statusCode < 200) {
@@ -16048,10 +16353,10 @@ class AsyncWriter {
 module.exports = connectH1
 
 
-/***/ }),
+/***/ },
 
-/***/ 8788:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 8788
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -16097,7 +16402,9 @@ const {
   kHTTP2Stream,
   kHTTP2SessionState,
   kHTTP2Options,
-  kMaxResponseSize
+  kMaxResponseSize,
+  kMaxRequests,
+  kCounter
 } = __nccwpck_require__(6443)
 const { channels } = __nccwpck_require__(2414)
 
@@ -16145,7 +16452,9 @@ const {
     HTTP2_HEADER_EXPECT,
     HTTP2_HEADER_STATUS,
     HTTP2_HEADER_PROTOCOL,
+    NGHTTP2_CANCEL,
     NGHTTP2_NO_ERROR,
+    NGHTTP2_PROTOCOL_ERROR,
     NGHTTP2_REFUSED_STREAM
   }
 } = http2
@@ -16274,6 +16583,35 @@ function registerGoAwayRefusal (request) {
   return attempts <= MAX_GOAWAY_REPLAY_ATTEMPTS
 }
 
+// Requests the session held back without opening a stream: the peer allows no
+// streams (SETTINGS_MAX_CONCURRENT_STREAMS = 0), or an extended CONNECT waits
+// for the peer's SETTINGS. No stream means no stream timeout and no GOAWAY
+// refusal ever applies to them, and the no-streams timeout belongs to the
+// session. A connection that goes away in that state refused all of them, so
+// count it against their replay budget. Otherwise a peer that keeps doing so
+// turns one request into an unbounded reconnect loop.
+function refuseHeldRequests (client, err) {
+  const queue = client[kQueue]
+  const failed = []
+  let j = client[kPendingIdx]
+
+  for (let i = client[kPendingIdx]; i < queue.length; i++) {
+    const request = queue[i]
+
+    if (request != null && !registerGoAwayRefusal(request)) {
+      failed.push(request)
+    } else {
+      queue[j++] = request
+    }
+  }
+
+  queue.length = j
+
+  for (let i = 0; i < failed.length; i++) {
+    util.errorRequest(client, failed[i], err)
+  }
+}
+
 function closeStream (stream, code = NGHTTP2_REFUSED_STREAM) {
   if (stream != null && !stream.destroyed && !stream.closed) {
     try {
@@ -16349,13 +16687,17 @@ function connectH2 (client, socket) {
     // Armed while a PING checks whether the peer is still there after a
     // stream timed out. See probeHttp2Session.
     probeTimeout: null,
+    // Stop opening streams once this session reaches its request limit.
+    retiring: false,
     // Sockets start out ref'd. Session ref/unref proxies to the socket, so a
     // single cached flag lets us skip redundant uv ref/unref calls, provided
     // every ref/unref of the session or its socket goes through
     // refH2Session/unrefH2Session.
     refed: true,
     ping: {
-      interval: client[kHTTP2Options].pingInterval === 0 ? null : setInterval(onHttp2SendPing, client[kHTTP2Options].pingInterval, session).unref()
+      interval: client[kHTTP2Options].pingInterval === 0 ? null : setInterval(onHttp2SendPing, client[kHTTP2Options].pingInterval, session).unref(),
+      // Set while a periodic PING waits for its ack.
+      pending: false
     }
   }
   session[kReceivedGoAway] = false
@@ -16365,6 +16707,17 @@ function connectH2 (client, socket) {
   session[kEnableConnectProtocol] = false
   // States whether or not we have received the remote settings from the server
   session[kRemoteSettings] = false
+
+  // Until the server's SETTINGS frame arrives we do not know its
+  // SETTINGS_MAX_CONCURRENT_STREAMS. RFC 9113 section 3.4 lets a client send
+  // requests right after the connection preface, and section 6.5.2 recommends
+  // servers allow at least 100 concurrent streams, so dispatch optimistically
+  // up to that many (capped by the client's own limit) instead of serializing
+  // every request behind the first response. A server advertising a lower
+  // limit refuses the extra streams with REFUSED_STREAM, which section 8.7
+  // permits retrying. onHttp2RemoteSettings replaces this with the confirmed
+  // limit once SETTINGS arrive.
+  client[kMaxConcurrentStreams] = Math.min(client[kHTTP2Options].maxConcurrentStreams, 100)
 
   // Apply connection-level flow control once connected (if supported).
   if (http2ConnectionWindowSize) {
@@ -16429,8 +16782,19 @@ function connectH2 (client, socket) {
      * @returns {boolean}
     */
     busy (request) {
-      if (session[kRemoteSettings] === false && client[kRunning] > 0) {
+      if (session[kHTTP2SessionState].retiring) {
         return true
+      }
+
+      // Before SETTINGS, the client takes one request at a time from a Pool,
+      // and only dispatches alongside a running request when a REFUSED_STREAM
+      // from a lower peer limit can still be retried.
+      if (session[kRemoteSettings] === false) {
+        if (request == null) {
+          if (client[kSize] > 0) return true
+        } else if (client[kRunning] > 0 && (request[kRefusedStreamRetry] || !canReplayRequest(request))) {
+          return true
+        }
       }
 
       // Do not open streams on a connection that may be dead.
@@ -16489,6 +16853,8 @@ function resumeH2 (client) {
   const session = client[kHTTP2Session]
 
   if (socket?.destroyed === false) {
+    const { retiring } = session[kHTTP2SessionState]
+
     // After an upgrade the queue is empty but its stream is still in use, so never unref while a stream is open.
     if (session[kOpenStreams] === 0 && client[kSize] === 0) {
       unrefH2Session(session)
@@ -16502,7 +16868,7 @@ function resumeH2 (client) {
       clearHttp2IdleTimeout(session)
     }
 
-    if (client[kMaxConcurrentStreams] === 0 && client[kRunning] === 0 && client[kPending] > 0) {
+    if (!retiring && client[kMaxConcurrentStreams] === 0 && client[kRunning] === 0 && client[kPending] > 0) {
       setNoStreamsTimeout(session)
     } else {
       clearNoStreamsTimeout(session)
@@ -16620,6 +16986,10 @@ function onHttp2ProbeTimeout (session) {
     return
   }
 
+  resetUnresponsiveHttp2Session(session)
+}
+
+function resetUnresponsiveHttp2Session (session) {
   const err = new SocketError('HTTP/2: connection unresponsive', util.getSocketInfo(session[kSocket]))
   session[kError] = err
   resetHttp2Session(session, err)
@@ -16685,7 +17055,12 @@ function onHttp2RemoteSettings (settings) {
   // ceiling. The server's SETTINGS_MAX_CONCURRENT_STREAMS can lower it, but
   // must not raise it: a default Node.js server advertises 2^32-1.
   const localMaxConcurrentStreams = client[kHTTP2Options].maxConcurrentStreams
-  const remoteMaxConcurrentStreams = settings.maxConcurrentStreams ?? client[kMaxConcurrentStreams] ?? localMaxConcurrentStreams
+  // Before the first SETTINGS, client[kMaxConcurrentStreams] holds the
+  // optimistic pre-SETTINGS ceiling (see connectH2), not a server-confirmed
+  // value, so only fall back to a previously confirmed value once SETTINGS
+  // have been received.
+  const remoteMaxConcurrentStreams = settings.maxConcurrentStreams ??
+    (this[kRemoteSettings] ? client[kMaxConcurrentStreams] : localMaxConcurrentStreams)
   client[kMaxConcurrentStreams] = Math.min(remoteMaxConcurrentStreams, localMaxConcurrentStreams)
   /**
    * From RFC-8441
@@ -16713,16 +17088,27 @@ function onHttp2SendPing (session) {
     return
   }
 
-  // If no ping sent, do nothing
+  // An unacked PING never calls back, so a connection that silently died
+  // (dropped by a NAT or load balancer, a hung peer) would be kept forever when
+  // no stream times out on it, e.g. when every request is aborted first.
+  if (state.ping.pending) {
+    resetUnresponsiveHttp2Session(session)
+    return
+  }
+
+  state.ping.pending = true
   session.ping(onPing.bind(session))
 
   function onPing (err, duration) {
+    state.ping.pending = false
+
     const client = this[kClient]
     const socket = this[kSocket]
 
     if (err != null) {
       const error = new InformationalError(`HTTP/2: "PING" errored - type ${err.message}`)
-      socket[kError] = error
+      // Keep the reason the session was torn down if that is what cancelled the PING.
+      socket[kError] ??= error
       client[kOnError](error)
     } else {
       client.emit('ping', duration)
@@ -16770,6 +17156,7 @@ function onHttp2SessionGoAway (errorCode, lastStreamID) {
 
   const err = getGoAwayError(this, errorCode)
   const client = this[kClient]
+  const held = client[kRunning] === 0 && !this[kHTTP2SessionState]?.retiring
   const previousPendingIdx = client[kPendingIdx]
   const pendingIdx = getGoAwayPendingIdx(client, lastStreamID)
   const retriableRequests = []
@@ -16827,6 +17214,10 @@ function onHttp2SessionGoAway (errorCode, lastStreamID) {
 
   if (!this.closed && !this.destroyed) {
     this.close()
+  }
+
+  if (held) {
+    refuseHeldRequests(client, err)
   }
 
   client.emit('disconnect', client[kUrl], [client], err)
@@ -16892,9 +17283,16 @@ function onHttp2SocketClose () {
 
   session.destroy(err)
 
+  // Requests waiting for local rotation were not refused by the peer.
+  const held = !session[kHTTP2SessionState].retiring && client[kRunning] === 0
+
   client[kPendingIdx] = client[kRunningIdx]
 
   assert(client[kRunning] === 0)
+
+  if (held) {
+    refuseHeldRequests(client, err)
+  }
 
   client.emit('disconnect', client[kUrl], [client], err)
 
@@ -16912,7 +17310,7 @@ function onHttp2SocketError (err) {
 }
 
 function onHttp2SocketEnd () {
-  util.destroy(this, new SocketError('other side closed', util.getSocketInfo(this)))
+  util.destroy(this, this[kError] ?? new SocketError('other side closed', util.getSocketInfo(this)))
 }
 
 function onSocketClose () {
@@ -16927,6 +17325,18 @@ function closeStreamSession (stream) {
 
   stream[kHTTP2Session] = null
   session[kOpenStreams] -= 1
+
+  if (
+    session[kOpenStreams] === 0 &&
+    session[kHTTP2SessionState].retiring &&
+    client[kHTTP2Session] === session &&
+    !session[kReceivedGoAway] && !session.closed && !session.destroyed
+  ) {
+    // Close gracefully: a response can end before its native stream closes.
+    session[kSocket][kError] ??= new InformationalError('max requests per client reached')
+    session.close()
+  }
+
   // A session that received GOAWAY does not need to stay ref'd for queued requests.
   if (session[kOpenStreams] === 0 && (client[kSize] === 0 || session[kReceivedGoAway])) {
     unrefH2Session(session)
@@ -17140,7 +17550,12 @@ function finalizeRequest (state, resetPendingIdx = false) {
 
 function openStream (client, request, session, abort, headers, options) {
   try {
-    return session.request(headers, options)
+    const stream = session.request(headers, options)
+    const socket = session[kSocket]
+    if (socket[kMaxRequests] && ++socket[kCounter] >= socket[kMaxRequests]) {
+      session[kHTTP2SessionState].retiring = true
+    }
+    return stream
   } catch (err) {
     // A GOAWAY'd session rejects new streams, same as an invalid session:
     // reset and requeue on a fresh connection rather than the destroy + abort
@@ -17219,9 +17634,12 @@ function writeH2 (client, request) {
     if (state.stream != null) {
       clearRequestStream(request)
 
-      // On Abort, we close the stream to send RST_STREAM frame.
+      // On Abort, we close the stream to send RST_STREAM frame. Use CANCEL,
+      // the code for a stream that is no longer needed: with NO_ERROR, Node
+      // defers the RST_STREAM until a still-queued request body finishes,
+      // and the synchronous destroy below means that never happens.
       const stream = state.stream
-      stream.close()
+      stream.close(NGHTTP2_CANCEL)
 
       // close() alone leaves cleanup waiting on the 'close' event; on a busy,
       // long-lived multiplexed session that event can fail to fire, leaving the
@@ -17739,11 +18157,16 @@ function onError (err) {
   // noop error sink so that re-delivery cannot go unhandled.
   stream.on('error', noop)
 
-  // Node's HTTP/2 implementation can turn an incomplete Content-Length body
-  // into a protocol stream error instead of emitting 'end'. Prefer the
-  // content-length mismatch error when the received byte count proves it.
-  if (state.responseContentLength != null && state.bytesRead !== state.responseContentLength) {
-    err = new ResponseContentLengthMismatchError()
+  // Node may report Content-Length violations as protocol errors.
+  if (
+    (err.code === 'ERR_HTTP2_ERROR' ||
+      (err.code === 'ERR_HTTP2_STREAM_ERROR' && stream.rstCode === NGHTTP2_PROTOCOL_ERROR)) &&
+    state.responseContentLength != null &&
+    state.bytesRead !== state.responseContentLength
+  ) {
+    const mismatch = new ResponseContentLengthMismatchError()
+    mismatch.cause = err
+    err = mismatch
   }
 
   if (typeof stream.rstCode === 'number' && stream.rstCode !== NGHTTP2_NO_ERROR) {
@@ -18044,10 +18467,10 @@ async function writeIterable (abort, h2stream, body, client, request, socket, co
 module.exports = connectH2
 
 
-/***/ }),
+/***/ },
 
-/***/ 3701:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 3701
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -18106,12 +18529,14 @@ const {
   kHostAuthority,
   kResume,
   kHTTP2Options,
-  kUseMilo
+  kUseMilo,
+  kQueuedAbort
 } = __nccwpck_require__(6443)
 const connectH1 = __nccwpck_require__(637)
 const connectH2 = __nccwpck_require__(8788)
 
 const kClosedResolve = Symbol('kClosedResolve')
+const kCancelConnect = Symbol('kCancelConnect')
 
 const getDefaultNodeMaxHeaderSize = http &&
   http.maxHeaderSize &&
@@ -18373,6 +18798,7 @@ class Client extends DispatcherBase {
     this[kClosedResolve] = null
     this[kMaxResponseSize] = maxResponseSize > -1 ? maxResponseSize : -1
     this[kHTTPContext] = null
+    this[kCancelConnect] = null
     // h2
     this[kHTTP2Options] = {
       pingInterval: h2Options?.pingInterval ?? pingInterval ?? 60e3,
@@ -18453,6 +18879,8 @@ class Client extends DispatcherBase {
 
   [kConnect] (cb) {
     connect(this)
+    // Asked for explicitly: keep it even if no request waits for it.
+    this[kCancelConnect] = null
     this.once('connect', cb)
   }
 
@@ -18468,6 +18896,15 @@ class Client extends DispatcherBase {
       queueMicrotask(() => resume(this))
     } else {
       this[kResume](true)
+    }
+
+    if (request.abort === null && !request.aborted) {
+      // The request is still waiting for a connection: if its handler listens
+      // to a signal, give it a way to take the request out of the queue.
+      const onQueued = opts[kQueuedAbort]
+      if (onQueued !== undefined) {
+        onQueued((reason) => abortPendingRequest(this, request, reason))
+      }
     }
 
     if (this[kResuming] && this[kNeedDrain] !== 2 && this[kBusy]) {
@@ -18520,6 +18957,56 @@ class Client extends DispatcherBase {
   }
 }
 
+function failQueuedRequest (client, request, reason) {
+  try {
+    request.onQueuedAbort(reason)
+    assert(request.aborted)
+  } catch (err) {
+    client.emit('error', err)
+  }
+}
+
+function abortPendingRequest (client, request, reason) {
+  // The request already settled, or it started and its handler owns the abort.
+  if (request.aborted || request.abort !== null) {
+    return
+  }
+
+  const queue = client[kQueue]
+  const idx = queue.indexOf(request, client[kPendingIdx])
+  if (idx === -1) {
+    return
+  }
+
+  // _resume() may be handing this request to the connection right now, before
+  // onRequestStart runs. Leave it there: the handler aborts it once it starts.
+  if (idx === client[kPendingIdx] && client[kResuming] === 2) {
+    return
+  }
+
+  queue.splice(idx, 1)
+  failQueuedRequest(client, request, reason)
+
+  // The client may no longer be busy: emit 'drain' so a Pool can use it again.
+  client[kResume](true)
+
+  if (client[kCancelConnect] !== null && client[kSize] === 0) {
+    // The drain is emitted in a microtask: check once a Pool had the chance to
+    // hand this client the requests it queued.
+    queueMicrotask(() => cancelUnusedConnect(client))
+  }
+}
+
+// A connection attempt that no request waits for only holds a connection slot,
+// until it connects or times out. Destroy it, so the next request starts a new
+// one instead of waiting for it.
+function cancelUnusedConnect (client) {
+  const cancel = client[kCancelConnect]
+  if (cancel !== null && client[kSize] === 0) {
+    cancel(new InformationalError('no request waits for this connection'))
+  }
+}
+
 function onError (client, err) {
   if (
     client[kRunning] === 0 &&
@@ -18566,6 +19053,38 @@ function connect (client) {
 
   client[kConnecting] = true
 
+  // The name this attempt verifies the server's certificate for. While it
+  // connects, its requests can be aborted and _resume() can switch
+  // client[kServerName] to the name of the next queued request.
+  const servername = client[kServerName]
+
+  let calledBack = false
+  let cancelled = false
+
+  // Ends this attempt without a 'connectionError': no request failed, and a
+  // Pool would retire this client.
+  const abandon = (socket, err) => {
+    client[kConnecting] = false
+
+    if (channels.connectError.hasSubscribers) {
+      channels.connectError.publish({
+        connectParams: {
+          host,
+          hostname,
+          protocol,
+          port,
+          version: client[kHTTPContext]?.version,
+          servername,
+          localAddress: client[kLocalAddress]
+        },
+        connector: client[kConnector],
+        error: err
+      })
+    }
+
+    util.destroy(socket.on('error', noop), err)
+  }
+
   if (channels.beforeConnect.hasSubscribers) {
     channels.beforeConnect.publish({
       connectParams: {
@@ -18574,7 +19093,7 @@ function connect (client) {
         protocol,
         port,
         version: client[kHTTPContext]?.version,
-        servername: client[kServerName],
+        servername,
         localAddress: client[kLocalAddress]
       },
       connector: client[kConnector]
@@ -18582,16 +19101,27 @@ function connect (client) {
   }
 
   try {
-    client[kConnector]({
+    const connecting = client[kConnector]({
       host,
       hostname,
       protocol,
       port,
-      servername: client[kServerName],
+      servername,
       localAddress: client[kLocalAddress]
     }, (err, socket) => {
+      calledBack = true
+
+      if (cancelled) {
+        if (socket) {
+          util.destroy(socket.on('error', noop))
+        }
+        return
+      }
+
+      client[kCancelConnect] = null
+
       if (err) {
-        handleConnectError(client, err, { host, hostname, protocol, port })
+        handleConnectError(client, err, { host, hostname, protocol, port, servername })
         client[kResume]()
         return
       }
@@ -18604,13 +19134,21 @@ function connect (client) {
 
       assert(socket)
 
+      if (client[kServerName] !== servername) {
+        // The server proved its identity for another name than the one the
+        // queued requests are for: never send them on this connection.
+        abandon(socket, new InformationalError('servername changed'))
+        client[kResume]()
+        return
+      }
+
       try {
         client[kHTTPContext] = socket.alpnProtocol === 'h2'
           ? connectH2(client, socket)
           : connectH1(client, socket)
       } catch (err) {
         socket.destroy().on('error', noop)
-        handleConnectError(client, err, { host, hostname, protocol, port })
+        handleConnectError(client, err, { host, hostname, protocol, port, servername })
         client[kResume]()
         return
       }
@@ -18630,7 +19168,7 @@ function connect (client) {
             protocol,
             port,
             version: client[kHTTPContext]?.version,
-            servername: client[kServerName],
+            servername,
             localAddress: client[kLocalAddress]
           },
           connector: client[kConnector],
@@ -18641,13 +19179,23 @@ function connect (client) {
       client.emit('connect', client[kUrl], [client])
       client[kResume]()
     })
+
+    // The attempt can only be cancelled through the socket the connector
+    // returns. The built-in connector returns it; custom connectors may not.
+    if (!calledBack && util.isStream(connecting)) {
+      client[kCancelConnect] = (err) => {
+        cancelled = true
+        client[kCancelConnect] = null
+        abandon(connecting, err)
+      }
+    }
   } catch (err) {
-    handleConnectError(client, err, { host, hostname, protocol, port })
+    handleConnectError(client, err, { host, hostname, protocol, port, servername })
     client[kResume]()
   }
 }
 
-function handleConnectError (client, err, { host, hostname, protocol, port }) {
+function handleConnectError (client, err, { host, hostname, protocol, port, servername }) {
   if (client.destroyed) {
     return
   }
@@ -18662,7 +19210,7 @@ function handleConnectError (client, err, { host, hostname, protocol, port }) {
         protocol,
         port,
         version: client[kHTTPContext]?.version,
-        servername: client[kServerName],
+        servername,
         localAddress: client[kLocalAddress]
       },
       connector: client[kConnector],
@@ -18678,7 +19226,8 @@ function handleConnectError (client, err, { host, hostname, protocol, port }) {
       util.errorRequest(client, running[i], err)
     }
 
-    while (client[kPending] > 0 && client[kQueue][client[kPendingIdx]].servername === client[kServerName]) {
+    // Only the requests for the name the certificate failed for.
+    while (client[kPending] > 0 && client[kQueue][client[kPendingIdx]].servername === servername) {
       const request = client[kQueue].splice(client[kPendingIdx], 1)[0]
       util.errorRequest(client, request, err)
     }
@@ -18769,6 +19318,9 @@ function _resume (client, sync) {
         client[kHTTPContext] = null
         resume(client)
       })
+      // A pending attempt verifies the server for the previous name, and its
+      // connection is discarded once it connects: do not wait for it.
+      client[kCancelConnect]?.(new InformationalError('servername changed'))
     }
 
     if (client[kConnecting]) {
@@ -18800,10 +19352,10 @@ function _resume (client, sync) {
 module.exports = Client
 
 
-/***/ }),
+/***/ },
 
-/***/ 1841:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 1841
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -18814,7 +19366,7 @@ const {
   ClientClosedError,
   InvalidArgumentError
 } = __nccwpck_require__(8707)
-const { kDestroy, kClose, kClosed, kDestroyed, kDispatch } = __nccwpck_require__(6443)
+const { kDestroy, kClose, kClosed, kDestroyed, kDispatch, kConnected, kHasConnectedClient } = __nccwpck_require__(6443)
 const { defaultWebSocketMaxFragments, defaultWebSocketMaxPayloadSize } = __nccwpck_require__(735)
 
 const kOnDestroyed = Symbol('onDestroyed')
@@ -18871,6 +19423,15 @@ class DispatcherBase extends Dispatcher {
   /** @returns {boolean} */
   get closed () {
     return this[kClosed]
+  }
+
+  /**
+   * Whether at least one client is connected. Dispatchers that hold more than
+   * one client can answer this without counting all of them.
+   * @returns {boolean}
+   */
+  get [kHasConnectedClient] () {
+    return this[kConnected] > 0
   }
 
   close (callback) {
@@ -18997,7 +19558,12 @@ class DispatcherBase extends Dispatcher {
 
       handler.onResponseError(null, err)
 
-      return false
+      // The request failed synchronously: no work was queued on this
+      // dispatcher, no capacity was consumed and no 'drain' event will
+      // ever follow. Returning false would make callers (e.g. Pool)
+      // mark this dispatcher as busy waiting for a drain that never
+      // comes, permanently taking it out of rotation.
+      return true
     }
   }
 }
@@ -19005,14 +19571,15 @@ class DispatcherBase extends Dispatcher {
 module.exports = DispatcherBase
 
 
-/***/ }),
+/***/ },
 
-/***/ 883:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 883
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 const EventEmitter = __nccwpck_require__(8474)
-const { kOriginless, kUrl } = __nccwpck_require__(6443)
+const { InvalidArgumentError } = __nccwpck_require__(8707)
+const { kOriginless, kUrl, kInterceptorKind } = __nccwpck_require__(6443)
 
 class Dispatcher extends EventEmitter {
   dispatch () {
@@ -19036,6 +19603,8 @@ class Dispatcher extends EventEmitter {
       : this[kUrl]?.origin
     let dispatch = this.dispatch.bind(this)
 
+    const orderSensitiveKinds = []
+
     for (const interceptor of interceptors) {
       if (interceptor == null) {
         continue
@@ -19045,11 +19614,29 @@ class Dispatcher extends EventEmitter {
         throw new TypeError(`invalid interceptor, expected function received ${typeof interceptor}`)
       }
 
+      if (interceptor[kInterceptorKind] != null) {
+        orderSensitiveKinds.push(interceptor[kInterceptorKind])
+      }
+
       dispatch = interceptor(dispatch, interceptorOrigin)
 
       if (dispatch == null || typeof dispatch !== 'function' || dispatch.length !== 2) {
         throw new TypeError('invalid interceptor')
       }
+    }
+
+    // Several shipped interceptors are order-sensitive: they cooperate through
+    // the redirect history threaded on the request context, and the cache
+    // handler only receives it when the redirect interceptor is composed before
+    // the cache interceptor. Composing `cache` before `redirect` silently
+    // disables the cache's redirect-origin guards (cross-origin cache
+    // poisoning, credential-bearing redirect replay), so fail fast instead of
+    // storing an attacker-controlled or cross-principal response under a key
+    // the application trusts.
+    const cacheIndex = orderSensitiveKinds.indexOf('cache')
+    const redirectIndex = orderSensitiveKinds.indexOf('redirect')
+    if (cacheIndex !== -1 && redirectIndex !== -1 && cacheIndex < redirectIndex) {
+      throw new InvalidArgumentError('the cache interceptor must be composed after the redirect interceptor; composing the cache before the redirect disables the cache\'s cross-origin and credential redirect guards (GHSA-75VM-9G8F-99J4, GHSA-MQG3-3V4R-CM32, GHSA-4W7W-5XRC-9H26, GHSA-7XG3-FPHP-28HG)')
     }
 
     const originalDispatch = dispatch
@@ -19070,10 +19657,10 @@ class Dispatcher extends EventEmitter {
 module.exports = Dispatcher
 
 
-/***/ }),
+/***/ },
 
-/***/ 3650:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 3650
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -19204,10 +19791,10 @@ class Dispatcher1Wrapper extends Dispatcher {
 module.exports = Dispatcher1Wrapper
 
 
-/***/ }),
+/***/ },
 
-/***/ 3137:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 3137
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -19232,18 +19819,36 @@ class EnvHttpProxyAgent extends DispatcherBase {
 
     const { httpProxy, httpsProxy, noProxy, ...agentOpts } = opts
 
-    this[kNoProxyAgent] = new Agent(agentOpts)
+    // The environment picks the route (direct, NO_PROXY or proxied), so the
+    // TLS options for the target must apply on every route, merged the same
+    // way: field by field, `connect` over `requestTls` over `tls`. The direct
+    // Agent reads them from `connect` and `tls`, a ProxyAgent from
+    // `requestTls`. A `connect` function is a custom connector: it is used
+    // as-is on direct routes and cannot be applied to the target of a proxy.
+    const { connect, tls, requestTls } = agentOpts
+    const connectOpts = typeof connect === 'function' ? undefined : connect
+    const tlsOpts = typeof tls === 'object' ? tls : undefined
+
+    this[kNoProxyAgent] = new Agent(
+      requestTls && typeof connect !== 'function'
+        ? { ...agentOpts, connect: { ...requestTls, ...connect } }
+        : agentOpts
+    )
+
+    const proxyOpts = connectOpts || tlsOpts
+      ? { ...agentOpts, requestTls: { ...tlsOpts, ...requestTls, ...connectOpts } }
+      : agentOpts
 
     const HTTP_PROXY = httpProxy ?? process.env.http_proxy ?? process.env.HTTP_PROXY
     if (HTTP_PROXY) {
-      this[kHttpProxyAgent] = new ProxyAgent({ ...agentOpts, uri: HTTP_PROXY })
+      this[kHttpProxyAgent] = new ProxyAgent({ ...proxyOpts, uri: HTTP_PROXY })
     } else {
       this[kHttpProxyAgent] = this[kNoProxyAgent]
     }
 
     const HTTPS_PROXY = httpsProxy ?? process.env.https_proxy ?? process.env.HTTPS_PROXY
     if (HTTPS_PROXY) {
-      this[kHttpsProxyAgent] = new ProxyAgent({ ...agentOpts, uri: HTTPS_PROXY })
+      this[kHttpsProxyAgent] = new ProxyAgent({ ...proxyOpts, uri: HTTPS_PROXY })
     } else {
       this[kHttpsProxyAgent] = this[kHttpProxyAgent]
     }
@@ -19401,10 +20006,10 @@ class EnvHttpProxyAgent extends DispatcherBase {
 module.exports = EnvHttpProxyAgent
 
 
-/***/ }),
+/***/ },
 
-/***/ 4660:
-/***/ ((module) => {
+/***/ 4660
+(module) {
 
 
 
@@ -19543,10 +20148,10 @@ module.exports = class FixedQueue {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 6815:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 6815
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -19601,10 +20206,10 @@ class H2CClient extends Client {
 module.exports = H2CClient
 
 
-/***/ }),
+/***/ },
 
-/***/ 1969:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 1969
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -20673,10 +21278,10 @@ function getMiloEnabled () {
 module.exports = { H1Parser, getMiloEnabled, setMiloEnabled }
 
 
-/***/ }),
+/***/ },
 
-/***/ 2128:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 2128
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -20684,7 +21289,8 @@ const { AsyncResource } = __nccwpck_require__(6698)
 const { PoolStats } = __nccwpck_require__(6854)
 const DispatcherBase = __nccwpck_require__(1841)
 const FixedQueue = __nccwpck_require__(4660)
-const { kConnected, kSize, kRunning, kPending, kQueued, kBusy, kFree, kUrl, kClose, kDestroy, kDispatch } = __nccwpck_require__(6443)
+const { kConnected, kHasConnectedClient, kSize, kRunning, kPending, kQueued, kBusy, kFree, kUrl, kClose, kDestroy, kDispatch, kQueuedAbort } = __nccwpck_require__(6443)
+const { createAbortedController } = __nccwpck_require__(4655)
 
 const kClients = Symbol('clients')
 const kNeedDrain = Symbol('needDrain')
@@ -20703,6 +21309,8 @@ const kAddClient = Symbol('add client')
 const kRemoveClient = Symbol('remove client')
 const kRetireClient = Symbol('retire client')
 const kRetiring = Symbol('retiring clients')
+const kShiftQueue = Symbol('shift queue')
+const kAbortQueued = Symbol('abort queued')
 
 // Closes every live client, including clients that have been
 // taken out of rotation but are still finishing their own
@@ -20716,6 +21324,8 @@ class QueuedRequest extends AsyncResource {
     super('UNDICI_POOL_QUEUED_REQUEST')
     this.opts = opts
     this.handler = handler
+    // Cleared once the request leaves the queue, so a late abort is ignored.
+    this.queued = true
   }
 
   dispatch (dispatcher) {
@@ -20755,17 +21365,15 @@ class PoolBase extends DispatcherBase {
       return
     }
 
-    const queue = this[kQueue]
     let needDrain = false
 
     this[kOnClientDrain](client)
 
     while (!needDrain) {
-      const item = queue.shift()
+      const item = this[kShiftQueue]()
       if (!item) {
         break
       }
-      this[kQueued]--
       needDrain = !item.dispatch(client)
     }
 
@@ -20778,7 +21386,7 @@ class PoolBase extends DispatcherBase {
       // negotiated and hit maxConcurrentStreams. Hand the rest to other
       // clients, creating new ones up to the connection limit, instead of
       // leaving them for this client to drain one batch at a time.
-      if (!queue.isEmpty()) {
+      if (this[kQueued] > 0) {
         return this[kDrainQueue](origin, targets)
       }
     }
@@ -20788,7 +21396,7 @@ class PoolBase extends DispatcherBase {
       this.emit('drain', origin, [this, ...targets])
     }
 
-    if (this[kClosedResolve] && queue.isEmpty()) {
+    if (this[kClosedResolve] && this[kQueued] === 0) {
       return closeClients(this).then(this[kClosedResolve])
     }
   }
@@ -20798,23 +21406,31 @@ class PoolBase extends DispatcherBase {
   [kOnClientDrain] () {}
 
   [kDrainQueue] (origin, targets) {
-    const queue = this[kQueue]
     let hasDispatcher = true
 
-    while (!queue.isEmpty()) {
-      const dispatcher = this[kGetDispatcher]()
+    while (this[kQueued] > 0) {
+      let dispatcher
+      try {
+        dispatcher = this[kGetDispatcher]()
+      } catch (err) {
+        // Selection failed before a dispatcher took ownership of this item.
+        const item = this[kShiftQueue]()
+        item.runInAsyncScope(item.handler.onResponseError, item.handler, null, err)
+        // The error handler may synchronously dispatch and consume capacity.
+        hasDispatcher = !this.destroyed && this[kHasDispatcher](false)
+        continue
+      }
       if (!dispatcher) {
         hasDispatcher = false
         break
       }
 
-      const item = queue.shift()
-      this[kQueued]--
+      const item = this[kShiftQueue]()
 
       if (!item.dispatch(dispatcher)) {
         dispatcher[kNeedDrain] = true
         this[kOnClientBusy](dispatcher)
-        hasDispatcher = this[kHasDispatcher]()
+        hasDispatcher = this[kHasDispatcher](false)
         if (!hasDispatcher) {
           break
         }
@@ -20826,8 +21442,45 @@ class PoolBase extends DispatcherBase {
       this.emit('drain', origin, [this, ...targets])
     }
 
-    if (this[kClosedResolve] && queue.isEmpty()) {
+    if (this[kClosedResolve] && this[kQueued] === 0) {
       return closeClients(this).then(this[kClosedResolve])
+    }
+  }
+
+  // Aborted requests stay in the queue as tombstones (queued === false) and
+  // are skipped here; kQueued only counts the live ones.
+  [kShiftQueue] () {
+    const queue = this[kQueue]
+    let item = queue.shift()
+    while (item !== null && item.queued === false) {
+      item = queue.shift()
+    }
+
+    if (item !== null) {
+      this[kQueued]--
+      item.queued = false
+    }
+
+    return item
+  }
+
+  // Called through the handler's kQueuedAbort hook when a queued request is
+  // aborted.
+  [kAbortQueued] (item, reason) {
+    if (!item.queued) {
+      return
+    }
+
+    const { handler } = item
+    item.queued = false
+    item.opts = null
+    item.handler = null
+    this[kQueued]--
+
+    item.runInAsyncScope(handler.onResponseError, handler, createAbortedController(reason), reason)
+
+    if (this[kClosedResolve] && this[kQueued] === 0) {
+      closeClients(this).then(this[kClosedResolve])
     }
   }
 
@@ -20845,6 +21498,17 @@ class PoolBase extends DispatcherBase {
 
   get [kBusy] () {
     return this[kNeedDrain]
+  }
+
+  // A pool can hold one client per open response, so stop at the first
+  // connected client instead of counting all of them.
+  get [kHasConnectedClient] () {
+    for (let i = 0; i < this[kClients].length; i++) {
+      if (this[kClients][i][kConnected]) {
+        return true
+      }
+    }
+    return false
   }
 
   get [kConnected] () {
@@ -20892,7 +21556,7 @@ class PoolBase extends DispatcherBase {
   }
 
   [kClose] () {
-    if (this[kQueue].isEmpty()) {
+    if (this[kQueued] === 0) {
       return closeClients(this)
     } else {
       return new Promise((resolve) => {
@@ -20903,7 +21567,7 @@ class PoolBase extends DispatcherBase {
 
   [kDestroy] (err) {
     while (true) {
-      const item = this[kQueue].shift()
+      const item = this[kShiftQueue]()
       if (!item) {
         break
       }
@@ -20924,9 +21588,17 @@ class PoolBase extends DispatcherBase {
     const dispatcher = this[kGetDispatcher]()
 
     if (!dispatcher) {
+      const item = new QueuedRequest(opts, handler)
       this[kNeedDrain] = true
-      this[kQueue].push(new QueuedRequest(opts, handler))
+      this[kQueue].push(item)
       this[kQueued]++
+
+      const onQueued = opts[kQueuedAbort]
+      if (onQueued !== undefined) {
+        // Give the handler a way to remove the request from the queue as soon
+        // as it is aborted.
+        onQueued((reason) => this[kAbortQueued](item, reason))
+      }
     } else if (!dispatcher.dispatch(opts, handler)) {
       dispatcher[kNeedDrain] = true
       this[kOnClientBusy](dispatcher)
@@ -21027,10 +21699,10 @@ module.exports = {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 628:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 628
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -21052,7 +21724,7 @@ const {
   InvalidArgumentError
 } = __nccwpck_require__(8707)
 const util = __nccwpck_require__(3440)
-const { kConnecting, kHTTPContext, kUrl, kQueued } = __nccwpck_require__(6443)
+const { kConnecting, kHTTPContext, kHTTP2Session, kRemoteSettings, kUrl, kQueued } = __nccwpck_require__(6443)
 const buildConnector = __nccwpck_require__(9136)
 
 const kOptions = Symbol('options')
@@ -21150,12 +21822,25 @@ class Pool extends PoolBase {
       }
 
       if (client === this[kProtocolProbe]) {
-        // An h2 Client's drain event releases the requests accumulated during
-        // negotiation onto that Client. If ALPN selected h1, release the probe
-        // immediately and restore normal Pool fan-out instead.
-        if (this[kProtocol] !== 'h2') {
-          this[kProtocolProbe] = null
-          this[kDrainQueue](origin, targets.slice(1))
+        const releaseProbe = () => {
+          if (client === this[kProtocolProbe]) {
+            this[kProtocolProbe] = null
+            // An empty queue must not release backpressure when this client
+            // is still saturated and the connection limit prevents fan-out.
+            // Check capacity without invoking a factory for unused capacity.
+            if (!this.destroyed && (this[kQueued] > 0 || (!this.closed && this[kHasDispatcher](false)))) {
+              this[kDrainQueue](origin, targets.slice(1))
+            }
+          }
+        }
+        const session = client[kHTTP2Session]
+        // A peer's stream limit can keep the probe busy indefinitely. Once
+        // SETTINGS arrive, queued work may need another connection without
+        // waiting for this client's drain event.
+        if (this[kProtocol] !== 'h2' || session[kRemoteSettings]) {
+          releaseProbe()
+        } else {
+          session.once('remoteSettings', releaseProbe)
         }
       }
     })
@@ -21234,7 +21919,7 @@ class Pool extends PoolBase {
     }
   }
 
-  [kHasDispatcher] () {
+  [kHasDispatcher] (create = true) {
     const clientTtlOption = this[kOptions].clientTtl
     for (let i = 0; i < this[kClients].length; i++) {
       const client = this[kClients][i]
@@ -21252,7 +21937,7 @@ class Pool extends PoolBase {
     }
 
     if (!this[kConnections] || this[kClients].length < this[kConnections]) {
-      createClient(this)
+      if (create) createClient(this)
       return true
     }
 
@@ -21263,10 +21948,10 @@ class Pool extends PoolBase {
 module.exports = Pool
 
 
-/***/ }),
+/***/ },
 
-/***/ 6672:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 6672
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -21398,7 +22083,10 @@ class ProxyAgent extends DispatcherBase {
     this[kProxy] = { uri: href, protocol }
     this[kRequestTls] = opts.requestTls
     this[kProxyTls] = opts.proxyTls
-    this[kProxyHeaders] = opts.headers || {}
+    // Copy the caller's headers: proxy-authorization is added below, and it
+    // must not leak into an object the caller shares with other agents (such
+    // as the HTTP and HTTPS proxies of an EnvHttpProxyAgent) or requests.
+    this[kProxyHeaders] = { ...opts.headers }
     this[kTunnelProxy] = proxyTunnel
 
     if (opts.auth && opts.token) {
@@ -21429,8 +22117,10 @@ class ProxyAgent extends DispatcherBase {
           headers: this[kProxyHeaders],
           connect,
           factory: agentFactory,
-          username: opts.username || username,
-          password: opts.password || password,
+          // Socks5ProxyAgent decodes the credentials embedded in the URI;
+          // the URL getters return them still percent-encoded.
+          username: opts.username,
+          password: opts.password,
           connectTimeout,
           proxyTls: opts.proxyTls,
           requestTls: opts.requestTls
@@ -21688,10 +22378,10 @@ function throwProxyAuthError () {
 module.exports = ProxyAgent
 
 
-/***/ }),
+/***/ },
 
-/***/ 50:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 50
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -21718,7 +22408,10 @@ class RetryAgent extends Dispatcher {
       dispatch: this.#agent.dispatch.bind(this.#agent),
       handler
     })
-    return this.#agent.dispatch(opts, retry)
+    // Send the body the handler tracks, so it can tell when a body that
+    // cannot be replayed was consumed by this first attempt.
+    const { body } = retry.opts
+    return this.#agent.dispatch(body === opts.body ? opts : { ...opts, body }, retry)
   }
 
   // WebSocket and EventSource read their receive limits from the dispatcher
@@ -21743,10 +22436,10 @@ class RetryAgent extends Dispatcher {
 module.exports = RetryAgent
 
 
-/***/ }),
+/***/ },
 
-/***/ 5520:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 5520
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -21919,10 +22612,10 @@ class RoundRobinPool extends PoolBase {
 module.exports = RoundRobinPool
 
 
-/***/ }),
+/***/ },
 
-/***/ 7223:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 7223
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -21932,10 +22625,11 @@ let tls // include tls conditionally since it is not always available
 const DispatcherBase = __nccwpck_require__(1841)
 const { ConnectTimeoutError, InvalidArgumentError } = __nccwpck_require__(8707)
 const { Socks5Client, STATES } = __nccwpck_require__(8082)
-const { kBusy, kConnected, kDispatch, kClose, kDestroy } = __nccwpck_require__(6443)
+const { stripIPv6Brackets } = __nccwpck_require__(1732)
+const { kBusy, kHasConnectedClient, kDispatch, kClose, kDestroy } = __nccwpck_require__(6443)
 const Pool = __nccwpck_require__(628)
 const buildConnector = __nccwpck_require__(9136)
-const { setupConnectTimeout } = __nccwpck_require__(3440)
+const { setupConnectTimeout, getServerName } = __nccwpck_require__(3440)
 const { debuglog } = __nccwpck_require__(7975)
 
 const debug = debuglog('undici:socks5-proxy')
@@ -22020,7 +22714,7 @@ class Socks5ProxyAgent extends DispatcherBase {
     this[kConnector] = options.connect || buildConnector({
       ...options.proxyTls,
       timeout: proxyTlsTimeout,
-      servername: options.proxyTls?.servername || url.hostname
+      servername: options.proxyTls?.servername || getServerName(url.hostname) || undefined
     })
 
     // Pools for the actual HTTP connections (with SOCKS5 tunnel connect function), keyed by origin
@@ -22031,7 +22725,7 @@ class Socks5ProxyAgent extends DispatcherBase {
    * Create a SOCKS5 connection to the proxy
    */
   async createSocks5Connection (targetHost, targetPort) {
-    const proxyHost = this[kProxyUrl].hostname
+    const proxyHost = stripIPv6Brackets(this[kProxyUrl].hostname)
     const proxyPort = parseInt(this[kProxyUrl].port) || 1080
 
     debug('creating SOCKS5 connection to', proxyHost, proxyPort)
@@ -22164,7 +22858,7 @@ class Socks5ProxyAgent extends DispatcherBase {
           connect: async (connectOpts, callback) => {
             try {
               const url = new URL(origin)
-              const targetHost = url.hostname
+              const targetHost = stripIPv6Brackets(url.hostname)
               const targetPort = parseInt(url.port) || (url.protocol === 'https:' ? 443 : 80)
 
               debug('establishing SOCKS5 connection to', targetHost, targetPort)
@@ -22224,7 +22918,7 @@ class Socks5ProxyAgent extends DispatcherBase {
         this[kPools].set(originKey, pool)
 
         const closePoolIfUnused = () => {
-          if (this[kPools].get(originKey) !== pool || pool[kConnected] > 0 || pool[kBusy]) {
+          if (this[kPools].get(originKey) !== pool || pool[kHasConnectedClient] || pool[kBusy]) {
             return
           }
 
@@ -22276,10 +22970,10 @@ class Socks5ProxyAgent extends DispatcherBase {
 module.exports = Socks5ProxyAgent
 
 
-/***/ }),
+/***/ },
 
-/***/ 276:
-/***/ ((module) => {
+/***/ 276
+(module) {
 
 
 
@@ -22316,10 +23010,10 @@ module.exports = {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 2581:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 2581
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -22405,10 +23099,10 @@ module.exports = {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 9976:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 9976
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -22417,10 +23111,15 @@ const { kRedirectCacheControl } = __nccwpck_require__(6443)
 const {
   parseCacheControlHeader,
   hasInvalidCacheControlDirective,
+  revalidationResponseChangesVary,
+  revalidationTargetMatchesCacheKey,
   parseVaryHeader,
   hasVaryStar,
   isInvalidOrWildcardVaryHeader,
-  isEtagUsable
+  isEtagUsable,
+  trimOWS,
+  revalidationEtagMatchesCachedValue,
+  revalidationResponseAddsVary
 } = __nccwpck_require__(7659)
 
 /**
@@ -22513,10 +23212,6 @@ const MAX_RESPONSE_AGE = 2147483647000
 // Retention for revalidation-only entries (zero freshness lifetime but a
 // validator present); each successful revalidation re-stores the entry.
 const REVALIDATION_ONLY_RETENTION = 86400000 // 24 hours
-
-function trimOWS (value) {
-  return value.replace(/^[\t ]+|[\t ]+$/g, '')
-}
 
 function arrayIncludes (array, value) {
   for (let i = 0; i < array.length; i++) {
@@ -22679,16 +23374,26 @@ class CacheHandler {
   #history
 
   /**
-   * @param {import('../../types/cache-interceptor.d.ts').default.CacheHandlerOptions} opts
+   * Called when a validating (304) response does not identify the same
+   * representation as the cached value, so the cached body must not be reused
+   * or freshened. Lets a background revalidation discard the stale body and
+   * re-fetch unconditionally.
+   * @type {((cacheKey: import('../../types/cache-interceptor.d.ts').default.CacheKey) => void) | undefined}
+   */
+  #onInvalidRevalidation
+
+  /**
+   * @param {import('../../types/cache-interceptor.d.ts').default.CacheHandlerOptions & { onInvalidRevalidation?: (cacheKey: import('../../types/cache-interceptor.d.ts').default.CacheKey) => void }} opts
    * @param {import('../../types/cache-interceptor.d.ts').default.CacheKey} cacheKey
    * @param {import('../../types/dispatcher.d.ts').default.DispatchHandler} handler
    */
-  constructor ({ store, type, cacheByDefault }, cacheKey, handler) {
+  constructor ({ store, type, cacheByDefault, onInvalidRevalidation }, cacheKey, handler) {
     this.#store = store
     this.#cacheType = type
     this.#cacheByDefault = cacheByDefault
     this.#cacheKey = cacheKey
     this.#handler = handler
+    this.#onInvalidRevalidation = onInvalidRevalidation
   }
 
   onRequestStart (controller, context) {
@@ -22824,7 +23529,7 @@ class CacheHandler {
         deleteCachedValue(this.#store, this.#cacheKey)
       }
 
-      // Don't have anything to tell us this response is cachable and we're not
+      // Don't have anything to tell us this response is cacheable and we're not
       //  caching by default
       return downstreamOnHeaders()
     }
@@ -22981,6 +23686,42 @@ class CacheHandler {
           // Do not create a new cache entry, as a 304 won't have a body - so cannot be cached.
           downstreamOnHeaders()
           finish304()
+          return
+        }
+
+        // A 304 only freshens the stored response it validates (RFC 9111
+        // §4.3.4). One produced by a redirect target, one carrying a different
+        // ETag, or one that changes the fields the response varies on does
+        // not: drop the stored entry rather than re-store its body under the
+        // 304's metadata.
+        //
+        // When the 304 came from the cached URL itself but names another
+        // representation (a different ETag, or a Vary field the stored
+        // response did not vary on), a background revalidation re-fetches
+        // unconditionally, mirroring the synchronous path.
+        const targetMatches = revalidationTargetMatchesCacheKey(this.#cacheKey, this.#history)
+        const refetch = targetMatches && (
+          !revalidationEtagMatchesCachedValue(cachedValue, resHeaders) ||
+          revalidationResponseAddsVary(cachedValue, varyDirectives)
+        )
+        if (
+          !targetMatches ||
+          refetch ||
+          revalidationResponseChangesVary(cachedValue, varyDirectives)
+        ) {
+          // The cached body fetched from the store will not be reused; destroy
+          // it so an async or remote store does not leak the underlying reader.
+          // In the SWR path the stream serving the stale response is a separate
+          // stream owned by sendCachedValue and is intentionally left untouched.
+          if (util.isStream(cachedValue.body)) {
+            cachedValue.body.on('error', noop).destroy()
+          }
+          deleteCachedValue(this.#store, this.#cacheKey)
+          downstreamOnHeaders()
+          finish304()
+          if (refetch) {
+            this.#onInvalidRevalidation?.(this.#cacheKey)
+          }
           return
         }
 
@@ -23430,7 +24171,7 @@ function getAge (ageHeader) {
     return MAX_RESPONSE_AGE
   }
 
-  const age = BigInt(ageValue.replace(/^[\t ]+|[\t ]+$/g, ''))
+  const age = BigInt(trimOWS(ageValue))
   if (age >= BigInt(MAX_RESPONSE_AGE / 1000)) {
     return MAX_RESPONSE_AGE
   }
@@ -23634,10 +24375,10 @@ function stripNecessaryHeaders (resHeaders, cacheControlDirectives) {
 module.exports = CacheHandler
 
 
-/***/ }),
+/***/ },
 
-/***/ 7133:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 7133
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -23775,10 +24516,10 @@ class CacheRevalidationHandler {
 module.exports = CacheRevalidationHandler
 
 
-/***/ }),
+/***/ },
 
-/***/ 8155:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 8155
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -23858,10 +24599,10 @@ module.exports = class DecoratorHandler {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 3599:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 3599
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -24405,10 +25146,10 @@ class DeduplicationHandler {
 module.exports = DeduplicationHandler
 
 
-/***/ }),
+/***/ },
 
-/***/ 8754:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 8754
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -24428,7 +25169,13 @@ class RedirectHandler {
     }
 
     const dispatch = dispatcher.dispatch.bind(dispatcher)
-    return (opts, originalHandler) => dispatch(opts, new RedirectHandler(dispatch, maxRedirections, opts, originalHandler))
+    return (opts, originalHandler) => {
+      const handler = new RedirectHandler(dispatch, maxRedirections, opts, originalHandler)
+      // Send the body the handler tracks, so it can tell when a body that
+      // cannot be replayed was consumed by this first hop.
+      const { body } = handler.opts
+      return dispatch(body === opts.body ? opts : { ...opts, body }, handler)
+    }
   }
 
   constructor (dispatch, maxRedirections, opts, handler) {
@@ -24527,8 +25274,12 @@ class RedirectHandler {
       ? this.opts.origin
       : this.opts[kRequestOrigin]
 
-    if (requestOrigin) {
-      this.history.push(new URL(this.opts.path, requestOrigin))
+    const requestUrl = requestOrigin
+      ? buildRequestUrl(requestOrigin, this.opts.path)
+      : undefined
+
+    if (requestUrl) {
+      this.history.push(requestUrl)
     }
 
     if (!this.location) {
@@ -24545,10 +25296,7 @@ class RedirectHandler {
       receivedAt: Date.now()
     })
 
-    const baseUrl = requestOrigin
-      ? new URL(this.opts.path, requestOrigin)
-      : undefined
-    const { origin, pathname, search } = util.parseURL(new URL(this.location, baseUrl))
+    const { origin, pathname, search } = util.parseURL(new URL(this.location, requestUrl))
     const path = search ? `${pathname}${search}` : pathname
 
     // Check for redirect loops by seeing if we've already visited this URL in our history
@@ -24564,8 +25312,17 @@ class RedirectHandler {
     // Remove headers referring to the original URL.
     // By default it is Host only. A 303 or a 301/302 POST-to-GET redirect also removes all Content-* headers.
     // https://tools.ietf.org/html/rfc7231#section-6.4
-    this.opts.headers = cleanRequestHeaders(this.opts.headers, removeContentHeaders, requestOrigin !== origin, this.stripHeadersOnRedirect, this.stripHeadersOnCrossOriginRedirect)
+    // requestOrigin may be a URL object or a non-canonical string, while origin
+    // is always URL.origin, so compare normalized origins.
+    const crossOrigin = !requestOrigin || new URL(requestOrigin).origin !== origin
+    this.opts.headers = cleanRequestHeaders(this.opts.headers, removeContentHeaders, crossOrigin, this.stripHeadersOnRedirect, this.stripHeadersOnCrossOriginRedirect)
     this.opts.path = path
+    if (crossOrigin && this.opts.servername != null) {
+      // A TLS servername chosen for the original host must not be used to
+      // verify the certificate of another origin. Let the next request derive
+      // it from the new host instead.
+      this.opts.servername = null
+    }
     this.opts.origin = origin
     this.opts[kRequestOrigin] = origin
     this.opts.query = null
@@ -24614,6 +25371,18 @@ class RedirectHandler {
   onResponseError (controller, error) {
     this.handler.onResponseError?.(controller, error)
   }
+}
+
+// The URL a request was actually sent to. `new URL(path, origin)` is not
+// equivalent: a path such as `//other.example/x` is parsed as a
+// protocol-relative URL and replaces the origin's host, so a hop to one origin
+// would be recorded as a hop to another.
+function buildRequestUrl (origin, path) {
+  const base = new URL(origin)
+  if (typeof path === 'string' && path[0] === '/') {
+    return new URL(`${base.origin}${path}`)
+  }
+  return new URL(path, base)
 }
 
 // https://tools.ietf.org/html/rfc7231#section-6.4.4
@@ -24696,15 +25465,15 @@ function cleanRequestHeaders (headers, removeContent, unknownOrigin, stripHeader
 module.exports = RedirectHandler
 
 
-/***/ }),
+/***/ },
 
-/***/ 7816:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 7816
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 const assert = __nccwpck_require__(4589)
 
-const { kRetryHandlerDefaultRetry } = __nccwpck_require__(6443)
+const { kRetryHandlerDefaultRetry, kQueuedAbort } = __nccwpck_require__(6443)
 const { RequestRetryError, RequestAbortedError } = __nccwpck_require__(8707)
 const {
   hasSafeIterator,
@@ -24801,6 +25570,11 @@ class RetryController {
 }
 
 class RetryHandler {
+  // Takes the retry that waits for a connection out of its queue.
+  #queuedCancel = null
+  // Whether retries are dispatched with a hook that sets #queuedCancel.
+  #tracksQueuedRetry = false
+
   constructor (opts, { dispatch, handler }) {
     const { retryOptions, ...dispatchOpts } = opts
     const {
@@ -24815,7 +25589,8 @@ class RetryHandler {
       errorCodes,
       retryAfter,
       statusCodes,
-      throwOnError
+      throwOnError,
+      resume
     } = retryOptions ?? {}
 
     this.error = null
@@ -24824,6 +25599,8 @@ class RetryHandler {
     this.opts = { ...dispatchOpts, body: wrapRequestBody(opts.body) }
     this.retryOpts = {
       throwOnError: throwOnError ?? true,
+      // Whether a response cut after its headers is resumed with a Range request
+      resume: resume ?? true,
       retry: retryFn ?? RetryHandler[kRetryHandlerDefaultRetry],
       retryAfter: retryAfter ?? true,
       maxTimeout: maxTimeout ?? 30 * 1000, // 30s,
@@ -25011,6 +25788,17 @@ class RetryHandler {
   }
 
   static [kRetryHandlerDefaultRetry] (err, { state, opts }, cb) {
+    // A malformed (undefined/null/non-object) error must not crash the process
+    // (an unhandled 'error' event on the Client), nor trigger an endless retry
+    // (a falsy error is treated by shouldRetry as "retry"). Normalize it to a
+    // terminal error so it is surfaced downstream instead of throwing while
+    // destructuring below.
+    if (typeof err !== 'object' || err === null) {
+      // `||` (not `??`) so any falsy value (undefined, null, false, 0, '') is
+      // replaced by a terminal error rather than retrying forever.
+      cb(err || new RequestAbortedError())
+      return
+    }
     const { statusCode, code, headers } = err
     const { method, retryOptions } = opts
     const {
@@ -25264,6 +26052,18 @@ class RetryHandler {
       }
     }
 
+    if (!this.#tracksQueuedRetry) {
+      // The consumer's controller still targets the earlier attempt, so an
+      // abort would not reach a retry that waits for a connection. Keep the
+      // function that takes it out of its queue; the caller's hook still runs.
+      this.#tracksQueuedRetry = true
+      const onQueued = this.opts[kQueuedAbort]
+      this.opts[kQueuedAbort] = (cancel) => {
+        this.#queuedCancel = cancel
+        onQueued?.(cancel)
+      }
+    }
+
     try {
       this.retryCountCheckpoint = this.retryCount
       this.dispatch(this.opts, this)
@@ -25281,7 +26081,7 @@ class RetryHandler {
 
     // controller is THIS failed connection (not the proxy): we inspect whether
     // the consumer aborted it to decide retry-vs-propagate.
-    if (controller?.aborted || isDisturbed(this.opts.body) || (this.headersSent && !this.resume)) {
+    if (controller?.aborted || isDisturbed(this.opts.body) || (this.headersSent && (!this.resume || !this.retryOpts.resume))) {
       this.handler.onResponseError?.(this.controllerProxy, err)
       return
     }
@@ -25325,6 +26125,15 @@ class RetryHandler {
   }
 
   #onAbort (reason) {
+    // A retry that waits for a connection is taken out of its queue: its
+    // dispatcher fails it with an aborted controller, so onResponseError passes
+    // the abort on instead of retrying. Once the retry started, this does nothing.
+    const cancel = this.#queuedCancel
+    if (cancel !== null) {
+      this.#queuedCancel = null
+      cancel(reason ?? new RequestAbortedError())
+    }
+
     // A consumer abort lands on the controller proxy. If the retry policy is
     // still deciding (typically holding a backoff timer), cancel the wait and
     // surface the abort immediately instead of letting the request hang until
@@ -25352,7 +26161,7 @@ function isReplacedHeader (key, etag) {
 function buildResumeHeaders (headers, range, etag) {
   if (Array.isArray(headers) || (headers && typeof headers === 'object' && hasSafeIterator(headers))) {
     const ret = []
-    if (Array.isArray(headers)) {
+    if (Array.isArray(headers) && (headers.length === 0 || !Array.isArray(headers[0]))) {
       for (let i = 0; i < headers.length; i += 2) {
         if (!isReplacedHeader(headers[i], etag)) {
           ret.push(headers[i], headers[i + 1])
@@ -25389,10 +26198,10 @@ function buildResumeHeaders (headers, range, etag) {
 module.exports = RetryHandler
 
 
-/***/ }),
+/***/ },
 
-/***/ 5542:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 5542
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -25408,13 +26217,18 @@ const {
   getInterceptorOrigin,
   makeCacheKey,
   normalizeHeaders,
+  revalidationResponseAddsVary,
+  revalidationTargetMatchesCacheKey,
   parseCacheControlHeader,
   isInvalidOrWildcardVaryHeader,
   parseVaryHeader,
-  isEtagUsable
+  trimOWS,
+  revalidationEtagMatchesCachedValue
 } = __nccwpck_require__(7659)
 const { AbortError } = __nccwpck_require__(8707)
+const { kQueuedAbort } = __nccwpck_require__(6443)
 const { parseHttpDate } = __nccwpck_require__(5453)
+const { kInterceptorKind } = __nccwpck_require__(6443)
 
 /**
  * @param {(string | RegExp)[] | undefined} origins
@@ -25434,10 +26248,6 @@ function assertCacheOrigins (origins, name) {
 }
 
 const nop = () => {}
-
-function trimOWS (value) {
-  return value.replace(/^[\t ]+|[\t ]+$/g, '')
-}
 
 function arrayIncludes (array, value) {
   for (let i = 0; i < array.length; i++) {
@@ -25471,6 +26281,44 @@ function hasPragmaNoCache (headers) {
   }
 
   return false
+}
+
+const defaultPorts = { 'http:': '80', 'https:': '443' }
+
+/**
+ * The cache key is built from the origin, but an explicit Host header is what
+ * the server sees as the target authority. Only requests without one, or with
+ * one naming the origin's own host, may use the cache.
+ * @param {Record<string, string | string[]>} headers normalized request headers
+ * @param {string | URL} origin
+ * @returns {boolean}
+ */
+function hostHeaderMatchesOrigin (headers, origin) {
+  if (!Object.hasOwn(headers, 'host')) {
+    return true
+  }
+
+  const host = headers.host
+  if (typeof host !== 'string') {
+    return false
+  }
+
+  let url
+  try {
+    url = new URL(origin)
+  } catch {
+    return false
+  }
+
+  const value = host.toLowerCase()
+  if (value === url.host) {
+    return true
+  }
+
+  // new URL() drops the default port, so `host:80` names the same authority.
+  return url.port === '' &&
+    defaultPorts[url.protocol] !== undefined &&
+    value === `${url.host}:${defaultPorts[url.protocol]}`
 }
 
 /**
@@ -25544,25 +26392,6 @@ function revalidationResponseUpdatesCacheControl (headers) {
   return headers['cache-control'] !== undefined
 }
 
-/**
- * @param {import('../../types/cache-interceptor.d.ts').default.GetResult} result
- * @param {Record<string, string | string[] | null> | undefined} varyDirectives
- * @returns {boolean}
- */
-function revalidationResponseAddsVary (result, varyDirectives) {
-  if (!varyDirectives) {
-    return false
-  }
-
-  for (const key in varyDirectives) {
-    if (result.vary == null || !Object.hasOwn(result.vary, key)) {
-      return true
-    }
-  }
-
-  return false
-}
-
 function deleteCachedValue (store, cacheKey) {
   try {
     store.delete(cacheKey)?.catch?.(nop)
@@ -25597,47 +26426,6 @@ function makeRevalidationHeaders (opts, result) {
   }
 
   return headers
-}
-
-function revalidationTargetMatchesCacheKey (cacheKey, context) {
-  const history = context?.history
-  if (!Array.isArray(history) || history.length === 0) {
-    return true
-  }
-
-  try {
-    const cachedUrl = new URL(cacheKey.path, cacheKey.origin)
-    const responseUrl = history[history.length - 1]
-    return responseUrl.origin === cachedUrl.origin &&
-      responseUrl.pathname === cachedUrl.pathname &&
-      responseUrl.search === cachedUrl.search
-  } catch {
-    return false
-  }
-}
-
-function revalidationEtagMatchesCachedValue (result, headers) {
-  if (!Object.hasOwn(headers, 'etag')) {
-    return true
-  }
-
-  const responseEtag = headers.etag
-  const cachedEtag = result.etag
-  if (
-    typeof responseEtag !== 'string' ||
-    typeof cachedEtag !== 'string' ||
-    !isEtagUsable(responseEtag) ||
-    !isEtagUsable(cachedEtag)
-  ) {
-    return false
-  }
-
-  if (!responseEtag.startsWith('W/')) {
-    return responseEtag === cachedEtag
-  }
-
-  const cachedOpaqueTag = cachedEtag.startsWith('W/') ? cachedEtag.slice(2) : cachedEtag
-  return responseEtag.slice(2) === cachedOpaqueTag
 }
 
 /**
@@ -25933,21 +26721,47 @@ function handleResult (
       queueMicrotask(() => {
         const headers = makeRevalidationHeaders(opts, result)
 
+        // Silent handler that just updates the cache
+        const updateCacheOnly = {
+          onRequestStart () {},
+          onRequestUpgrade () {},
+          onResponseStart () {},
+          onResponseData () {},
+          onResponseEnd () {},
+          onResponseError () {}
+        }
+
+        // If the background 304 does not identify the same representation as
+        // the cached body (a mismatched ETag, or a newly added Vary field), the
+        // cached body must not be freshened or replayed. Discard it and
+        // re-fetch unconditionally so the cache reflects the origin's current
+        // representation instead of binding the old body to a foreign
+        // validator.
+        const backgroundRefetch = () => {
+          // Do not destroy result.body here. In the stale-while-revalidate
+          // path it is the stream already being delivered to the caller by
+          // sendCachedValue, which owns its lifecycle; destroying it would
+          // truncate the in-flight stale response. (The synchronous refetch
+          // below can destroy its result.body because there it is never served.)
+          deleteCachedValue(globalOpts.store, cacheKey)
+          // Like the revalidation, the re-fetch is not the caller's request.
+          dispatch({ ...opts, [kQueuedAbort]: undefined }, new CacheHandler(globalOpts, cacheKey, updateCacheOnly))
+        }
+
         // Background revalidation - update cache if we get new data
         dispatch(
           {
             ...opts,
-            headers
+            headers,
+            // The revalidation is not the caller's request: aborting the
+            // caller must not cancel it while it waits for a connection.
+            [kQueuedAbort]: undefined
           },
-          new CacheHandler(globalOpts, cacheKey, {
-            // Silent handler that just updates the cache
-            onRequestStart () {},
-            onRequestUpgrade () {},
-            onResponseStart () {},
-            onResponseData () {},
-            onResponseEnd () {},
-            onResponseError () {}
-          })
+          new CacheHandler(
+            { ...globalOpts, onInvalidRevalidation: backgroundRefetch },
+            cacheKey,
+            updateCacheOnly
+          )
         )
       })
 
@@ -25983,7 +26797,7 @@ function handleResult (
           if (success) {
             if (statusCode === 304) {
               if (
-                !revalidationTargetMatchesCacheKey(cacheKey, context) ||
+                !revalidationTargetMatchesCacheKey(cacheKey, context?.history) ||
                 !revalidationEtagMatchesCachedValue(result, headers) ||
                 revalidationResponseDisallowsCachedReuse(globalOpts.type, headers)
               ) {
@@ -26061,7 +26875,7 @@ module.exports = (opts = {}) => {
     }
   }
 
-  return (dispatch, interceptorOrigin) => {
+  const interceptor = (dispatch, interceptorOrigin) => {
     return (opts, handler) => {
       const requestOrigin = getInterceptorOrigin(opts, interceptorOrigin)
       if (!requestOrigin || arrayIncludes(safeMethodsToNotCache, opts.method)) {
@@ -26105,6 +26919,16 @@ module.exports = (opts = {}) => {
           : undefined
 
       if (reqCacheControl?.['no-store']) {
+        return dispatch(opts, handler)
+      }
+
+      // A Host header naming another authority targets a different URI than
+      // the cache key describes: neither look up, store nor invalidate.
+      if (!hostHeaderMatchesOrigin(opts.headers, requestOrigin)) {
+        if (reqCacheControl?.['only-if-cached'] && arrayIncludes(util.safeHTTPMethods, opts.method)) {
+          // Nothing is cached for this target, so answer like any other miss.
+          return handleUncachedResponse(dispatch, globalOpts, undefined, handler, opts, reqCacheControl)
+        }
         return dispatch(opts, handler)
       }
 
@@ -26164,13 +26988,15 @@ module.exports = (opts = {}) => {
       }
     }
   }
+  interceptor[kInterceptorKind] = 'cache'
+  return interceptor
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 557:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 557
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -26279,12 +27105,11 @@ function createMaxSizeLimiter (maxSize) {
   })
 }
 
-let warningEmitted = /** @type {boolean} */ (false)
-
 /**
  * @typedef {Object} DecompressHandlerOptions
  * @property {number[]|Readonly<number[]>} [skipStatusCodes=[204, 304]] - List of status codes to skip decompression for
  * @property {boolean} [skipErrorResponses] - Whether to skip decompression for error responses (status codes >= 400)
+ * @property {boolean} [preserveHeaders=false] - Whether to preserve the original response headers after decompression
  * @property {number} [maxSize=0] - Maximum decompressed response size in bytes. 0 disables the limit
  */
 
@@ -26297,6 +27122,8 @@ class DecompressHandler extends DecoratorHandler {
   #skipStatusCodes
   /** @type {boolean} */
   #skipErrorResponses
+  /** @type {boolean} */
+  #preserveHeaders
   /** @type {number} */
   #maxSize
   /** @type {number} */
@@ -26320,7 +27147,7 @@ class DecompressHandler extends DecoratorHandler {
   /** @type {DecompressController} */
   #controller
 
-  constructor (handler, { skipStatusCodes = defaultSkipStatusCodes, skipErrorResponses = true, maxSize = defaultMaxSize } = {}) {
+  constructor (handler, { skipStatusCodes = defaultSkipStatusCodes, skipErrorResponses = true, preserveHeaders = false, maxSize = defaultMaxSize } = {}) {
     if (!Number.isSafeInteger(maxSize) || maxSize < 0) {
       throw new InvalidArgumentError('maxSize must be a non-negative integer')
     }
@@ -26328,6 +27155,7 @@ class DecompressHandler extends DecoratorHandler {
     super(handler)
     this.#skipStatusCodes = skipStatusCodes
     this.#skipErrorResponses = skipErrorResponses
+    this.#preserveHeaders = preserveHeaders
     this.#maxSize = maxSize
     this.#controller = new DecompressController(
       () => this.#onDownstreamPause(),
@@ -26628,10 +27456,13 @@ class DecompressHandler extends DecoratorHandler {
 
     this.#decompressors = decompressors
 
-    // Remove compression headers since we're decompressing
-    const { 'content-encoding': _, 'content-length': __, ...newHeaders } = headers
+    let newHeaders = headers
+    if (!this.#preserveHeaders) {
+      const { 'content-encoding': _, 'content-length': __, ...decodedHeaders } = headers
+      newHeaders = decodedHeaders
+    }
 
-    if (this.#controller.rawHeaders) {
+    if (!this.#preserveHeaders && this.#controller.rawHeaders) {
       const rawHeaders = this.#controller.rawHeaders
 
       if (Array.isArray(rawHeaders)) {
@@ -26724,15 +27555,6 @@ class DecompressHandler extends DecoratorHandler {
  * @returns {Function} - Interceptor function
  */
 function createDecompressInterceptor (options = {}) {
-  // Emit experimental warning only once
-  if (!warningEmitted) {
-    process.emitWarning(
-      'DecompressInterceptor is experimental and subject to change',
-      'ExperimentalWarning'
-    )
-    warningEmitted = true
-  }
-
   return (dispatch) => {
     return (opts, handler) => {
       if (opts.method === 'HEAD') {
@@ -26748,10 +27570,10 @@ function createDecompressInterceptor (options = {}) {
 module.exports = createDecompressInterceptor
 
 
-/***/ }),
+/***/ },
 
-/***/ 7240:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 7240
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -26759,6 +27581,7 @@ const diagnosticsChannel = __nccwpck_require__(3053)
 const util = __nccwpck_require__(3440)
 const DeduplicationHandler = __nccwpck_require__(3599)
 const { getInterceptorOrigin, normalizeHeaders, makeCacheKey, makeDeduplicationKey } = __nccwpck_require__(7659)
+const { kInterceptorKind } = __nccwpck_require__(6443)
 
 const pendingRequestsChannel = diagnosticsChannel.channel('undici:request:pending-requests')
 
@@ -26812,10 +27635,17 @@ module.exports = (opts = {}) => {
    */
   const pendingRequests = new Map()
 
-  return (dispatch, interceptorOrigin) => {
+  const interceptor = (dispatch, interceptorOrigin) => {
     return (opts, handler) => {
       const requestOrigin = getInterceptorOrigin(opts, interceptorOrigin)
       if (!requestOrigin || opts.upgrade || methods.includes(opts.method) === false) {
+        return dispatch(opts, handler)
+      }
+
+      // The request body is not part of the deduplication key, so two
+      // requests that only differ in their body (e.g. a GET with a search
+      // query in it) would share one response. Send them independently.
+      if (opts.body != null) {
         return dispatch(opts, handler)
       }
 
@@ -26870,13 +27700,15 @@ module.exports = (opts = {}) => {
       return dispatch(opts, deduplicationHandler)
     }
   }
+  interceptor[kInterceptorKind] = 'deduplicate'
+  return interceptor
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 379:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 379
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 const { isIP } = __nccwpck_require__(7030)
@@ -27473,10 +28305,10 @@ module.exports = interceptorOpts => {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 8060:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 8060
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -27531,7 +28363,7 @@ class DumpHandler extends DecoratorHandler {
   }
 
   onResponseError (controller, err) {
-    super.onResponseError(controller, this.aborted === true ? this.reason : err)
+    super.onResponseError(controller, this.aborted === true ? (this.reason ?? err ?? new RequestAbortedError()) : err)
   }
 
   onResponseData (controller, chunk) {
@@ -27552,7 +28384,7 @@ class DumpHandler extends DecoratorHandler {
 
   onResponseEnd (controller, trailers) {
     if (this.aborted === true) {
-      super.onResponseError(controller, this.reason)
+      super.onResponseError(controller, this.reason ?? new RequestAbortedError())
       return
     }
 
@@ -27579,17 +28411,18 @@ function createDumpInterceptor (
 module.exports = createDumpInterceptor
 
 
-/***/ }),
+/***/ },
 
-/***/ 1514:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 1514
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
 const RedirectHandler = __nccwpck_require__(8754)
+const { kInterceptorKind } = __nccwpck_require__(6443)
 
 function createRedirectInterceptor ({ maxRedirections: defaultMaxRedirections, throwOnMaxRedirect: defaultThrowOnMaxRedirect, stripHeadersOnRedirect: defaultStripHeadersOnRedirect, stripHeadersOnCrossOriginRedirect: defaultStripHeadersOnCrossOriginRedirect } = {}) {
-  return (dispatch) => {
+  const interceptor = (dispatch) => {
     return function Intercept (opts, handler) {
       const { maxRedirections = defaultMaxRedirections, throwOnMaxRedirect = defaultThrowOnMaxRedirect, stripHeadersOnRedirect = defaultStripHeadersOnRedirect, stripHeadersOnCrossOriginRedirect = defaultStripHeadersOnCrossOriginRedirect, ...rest } = opts
 
@@ -27599,18 +28432,23 @@ function createRedirectInterceptor ({ maxRedirections: defaultMaxRedirections, t
 
       const dispatchOpts = { ...rest, throwOnMaxRedirect, stripHeadersOnRedirect, stripHeadersOnCrossOriginRedirect } // Stop sub dispatcher from also redirecting.
       const redirectHandler = new RedirectHandler(dispatch, maxRedirections, dispatchOpts, handler)
+      // Send the body the handler tracks, so it can tell when a body that
+      // cannot be replayed was consumed by this first hop.
+      dispatchOpts.body = redirectHandler.opts.body
       return dispatch(dispatchOpts, redirectHandler)
     }
   }
+  interceptor[kInterceptorKind] = 'redirect'
+  return interceptor
 }
 
 module.exports = createRedirectInterceptor
 
 
-/***/ }),
+/***/ },
 
-/***/ 8918:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 8918
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -27753,10 +28591,10 @@ module.exports = (opts = {}) => {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 2026:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 2026
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 const RetryHandler = __nccwpck_require__(7816)
@@ -27764,25 +28602,26 @@ const RetryHandler = __nccwpck_require__(7816)
 module.exports = globalOpts => {
   return dispatch => {
     return function retryInterceptor (opts, handler) {
-      return dispatch(
-        opts,
-        new RetryHandler(
-          { ...opts, retryOptions: { ...globalOpts, ...opts.retryOptions } },
-          {
-            handler,
-            dispatch
-          }
-        )
+      const retryHandler = new RetryHandler(
+        { ...opts, retryOptions: { ...globalOpts, ...opts.retryOptions } },
+        {
+          handler,
+          dispatch
+        }
       )
+      // Send the body the handler tracks, so it can tell when a body that
+      // cannot be replayed was consumed by this first attempt.
+      const { body } = retryHandler.opts
+      return dispatch(body === opts.body ? opts : { ...opts, body }, retryHandler)
     }
   }
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 2824:
-/***/ ((__unused_webpack_module, exports, __nccwpck_require__) => {
+/***/ 2824
+(__unused_webpack_module, exports, __nccwpck_require__) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
@@ -28317,10 +29156,10 @@ exports["default"] = {
 };
 
 
-/***/ }),
+/***/ },
 
-/***/ 3870:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 3870
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 /* module decorator */ module = __nccwpck_require__.nmd(module);
 
@@ -28340,10 +29179,10 @@ Object.defineProperty(module, 'exports', {
 })
 
 
-/***/ }),
+/***/ },
 
-/***/ 3434:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 3434
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 /* module decorator */ module = __nccwpck_require__.nmd(module);
 
@@ -28363,10 +29202,10 @@ Object.defineProperty(module, 'exports', {
 })
 
 
-/***/ }),
+/***/ },
 
-/***/ 172:
-/***/ ((__unused_webpack_module, exports) => {
+/***/ 172
+(__unused_webpack_module, exports) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
@@ -28382,10 +29221,10 @@ function enumToMap(obj, filter = [], exceptions = []) {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 5997:
-/***/ ((module) => {
+/***/ 5997
+(module) {
 
 const wasmModule = new WebAssembly.Module(
   Buffer.from(
@@ -29391,10 +30230,10 @@ function simple () {
 module.exports = { wasmModule, noop, setup, simple }
 
 
-/***/ }),
+/***/ },
 
-/***/ 9545:
-/***/ ((module) => {
+/***/ 9545
+(module) {
 
 const wasmModule = new WebAssembly.Module(
   Buffer.from(
@@ -30400,10 +31239,10 @@ function simple () {
 module.exports = { wasmModule, noop, setup, simple }
 
 
-/***/ }),
+/***/ },
 
-/***/ 7501:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 7501
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -30662,10 +31501,10 @@ class MockAgent extends Dispatcher {
 module.exports = MockAgent
 
 
-/***/ }),
+/***/ },
 
-/***/ 431:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 431
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -30917,10 +31756,10 @@ module.exports.MockCallHistory = MockCallHistory
 module.exports.MockCallHistoryLog = MockCallHistoryLog
 
 
-/***/ }),
+/***/ },
 
-/***/ 7365:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 7365
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -30992,10 +31831,10 @@ class MockClient extends Client {
 module.exports = MockClient
 
 
-/***/ }),
+/***/ },
 
-/***/ 2429:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 2429
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -31028,11 +31867,12 @@ module.exports = {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 1511:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 1511
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
+var __webpack_unused_export__;
 
 
 const { getResponseData, buildKey, addMockDispatch } = __nccwpck_require__(3397)
@@ -31259,13 +32099,13 @@ class MockInterceptor {
 }
 
 module.exports.MockInterceptor = MockInterceptor
-module.exports.MockScope = MockScope
+__webpack_unused_export__ = MockScope
 
 
-/***/ }),
+/***/ },
 
-/***/ 4004:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 4004
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -31337,10 +32177,10 @@ class MockPool extends Pool {
 module.exports = MockPool
 
 
-/***/ }),
+/***/ },
 
-/***/ 1117:
-/***/ ((module) => {
+/***/ 1117
+(module) {
 
 
 
@@ -31376,10 +32216,10 @@ module.exports = {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 3397:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 3397
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -32113,10 +32953,10 @@ module.exports = {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 6142:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 6142
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -32163,10 +33003,10 @@ module.exports = class PendingInterceptorsFormatter {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 5095:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 5095
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -32541,10 +33381,10 @@ class SnapshotAgent extends MockAgent {
 module.exports = SnapshotAgent
 
 
-/***/ }),
+/***/ },
 
-/***/ 3766:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 3766
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -33172,10 +34012,10 @@ class SnapshotRecorder {
 module.exports = { SnapshotRecorder, formatRequestKey, createRequestHash, filterHeadersForMatching, filterHeadersForStorage, createHeaderFilters }
 
 
-/***/ }),
+/***/ },
 
-/***/ 9683:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 9683
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -33338,10 +34178,10 @@ module.exports = {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 7659:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 7659
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -33360,8 +34200,19 @@ const MAX_DELTA_SECONDS = 2147483647
 const RESTRICTIVE_DIRECTIVE_NAMES = ['no-store', 'private', 'no-cache']
 const kInvalidCacheControlDirectives = Symbol('invalid cache-control directives')
 
+// Optional whitespace (OWS) trimming per RFC 9110 §5.6.3. These run on
+// server-controlled header values, so they must stay linear: regexes such as
+// /[\t ]+$/ backtrack quadratically on a long internal whitespace run.
+function isOWS (code) {
+  return code === 0x20 || code === 0x09
+}
+
 function trimOWS (value) {
-  return value.replace(/^[\t ]+|[\t ]+$/g, '')
+  let start = 0
+  let end = value.length
+  while (start < end && isOWS(value.charCodeAt(start))) start++
+  while (end > start && isOWS(value.charCodeAt(end - 1))) end--
+  return start === 0 && end === value.length ? value : value.substring(start, end)
 }
 
 function arrayIncludes (array, value) {
@@ -33375,11 +34226,15 @@ function arrayIncludes (array, value) {
 }
 
 function trimOWSStart (value) {
-  return value.replace(/^[\t ]+/, '')
+  let start = 0
+  while (start < value.length && isOWS(value.charCodeAt(start))) start++
+  return start === 0 ? value : value.substring(start)
 }
 
 function trimOWSEnd (value) {
-  return value.replace(/[\t ]+$/, '')
+  let end = value.length
+  while (end > 0 && isOWS(value.charCodeAt(end - 1))) end--
+  return end === value.length ? value : value.substring(0, end)
 }
 
 function findUnescapedQuote (value, start) {
@@ -33695,6 +34550,59 @@ function assertCacheValue (value) {
   }
 }
 
+// Small body chunks are coalesced into bounded buffers before a cache store retains
+// them. A response body delivered as many tiny chunks (e.g. a single-byte HTTP/1.1
+// chunk per frame) would otherwise retain one `Buffer` object per chunk: the per-chunk
+// object overhead vastly exceeds the byte length counted against the store limits and
+// can exhaust the heap while those limits are still satisfied (GHSA-8GC2-Q8WW-GHWG).
+const COALESCE_THRESHOLD = 64 * 1024 // 64 KiB
+const COALESCE_MAX_CHUNKS = 1024
+
+/**
+ * Collects body chunks into `body`, coalescing small chunks so that the number of
+ * retained buffers is bounded by byte size, not chunk count. `flush()` must be
+ * called once the body is complete.
+ * @param {Buffer[]} body
+ * @returns {{ push: (chunk: Buffer) => void, flush: () => void }}
+ */
+function createBodyChunkCoalescer (body) {
+  let pendingChunks = []
+  let pendingSize = 0
+
+  const flush = () => {
+    if (pendingChunks.length === 1) {
+      body.push(pendingChunks[0])
+    } else if (pendingChunks.length > 1) {
+      body.push(Buffer.concat(pendingChunks, pendingSize))
+    }
+    pendingChunks = []
+    pendingSize = 0
+  }
+
+  const push = (chunk) => {
+    if (chunk.byteLength >= COALESCE_THRESHOLD) {
+      // Large chunks are forwarded as-is rather than copied.
+      flush()
+      body.push(chunk)
+    } else {
+      pendingChunks.push(chunk)
+      pendingSize += chunk.byteLength
+
+      // Flush once the accumulated bytes (or number of chunks) reaches a
+      // threshold. Bounding the chunk count keeps the transient pending set
+      // small even when every chunk is a single byte.
+      if (
+        pendingSize >= COALESCE_THRESHOLD ||
+        pendingChunks.length >= COALESCE_MAX_CHUNKS
+      ) {
+        flush()
+      }
+    }
+  }
+
+  return { push, flush }
+}
+
 /**
  * @see https://www.rfc-editor.org/rfc/rfc9111.html#name-cache-control
  * @see https://www.iana.org/assignments/http-cache-directives/http-cache-directives.xhtml
@@ -33863,7 +34771,11 @@ function parseCacheControlHeader (header) {
               output[key] = true
             } else if (output[key] !== true) {
               if (key in output) {
-                output[key] = output[key].concat(headers)
+                // Append in place: concat() would copy the accumulated list on
+                // every repeated directive, which is quadratic.
+                for (let j = 0; j < headers.length; j++) {
+                  output[key].push(headers[j])
+                }
               } else {
                 output[key] = headers
               }
@@ -33876,7 +34788,7 @@ function parseCacheControlHeader (header) {
               output[key] = true
             } else if (output[key] !== true) {
               if (key in output) {
-                output[key] = output[key].concat(fieldName)
+                output[key].push(fieldName)
               } else {
                 output[key] = [fieldName]
               }
@@ -33994,8 +34906,82 @@ function isInvalidOrWildcardVaryHeader (varyHeader) {
 }
 
 /**
+ * Whether a revalidation response varies on a field the stored response did
+ * not vary on.
+ *
+ * @param {{ vary?: Record<string, string | string[] | null> }} cachedValue
+ * @param {Record<string, string | string[] | null> | undefined} varyDirectives
+ *  The revalidation response's parsed Vary
+ * @returns {boolean}
+ */
+function revalidationResponseAddsVary (cachedValue, varyDirectives) {
+  if (!varyDirectives) {
+    return false
+  }
+
+  for (const key in varyDirectives) {
+    if (cachedValue.vary == null || !Object.hasOwn(cachedValue.vary, key)) {
+      return true
+    }
+  }
+
+  return false
+}
+
+/**
+ * Whether a revalidation response's Vary adds or removes a field compared to
+ * the stored response. A response without Vary leaves the stored one as is.
+ *
+ * @param {{ vary?: Record<string, string | string[] | null> }} cachedValue
+ * @param {Record<string, string | string[] | null> | undefined} varyDirectives
+ *  The revalidation response's parsed Vary
+ * @returns {boolean}
+ */
+function revalidationResponseChangesVary (cachedValue, varyDirectives) {
+  if (!varyDirectives) {
+    return false
+  }
+
+  if (revalidationResponseAddsVary(cachedValue, varyDirectives)) {
+    return true
+  }
+
+  for (const key in cachedValue.vary) {
+    if (!Object.hasOwn(varyDirectives, key)) {
+      return true
+    }
+  }
+
+  return false
+}
+
+/**
+ * Whether a revalidation response was produced by the cached URL itself, not by
+ * a redirect target.
+ *
+ * @param {import('../../types/cache-interceptor.d.ts').default.CacheKey} cacheKey
+ * @param {URL[] | undefined} history The URLs visited while following redirects
+ * @returns {boolean}
+ */
+function revalidationTargetMatchesCacheKey (cacheKey, history) {
+  if (!Array.isArray(history) || history.length === 0) {
+    return true
+  }
+
+  try {
+    const cachedUrl = new URL(cacheKey.path, cacheKey.origin)
+    const responseUrl = history[history.length - 1]
+    return responseUrl.origin === cachedUrl.origin &&
+      responseUrl.pathname === cachedUrl.pathname &&
+      responseUrl.search === cachedUrl.search
+  } catch {
+    return false
+  }
+}
+
+/**
  * Note: this deviates from the spec a little. Empty etags ("", W/"") are valid,
- *  however, including them in cached resposnes serves little to no purpose.
+ *  however, including them in cached responses serves little to no purpose.
  *
  * @see https://www.rfc-editor.org/rfc/rfc9110.html#name-etag
  *
@@ -34025,6 +35011,40 @@ function isEtagUsable (etag) {
 
   // Anything else
   return false
+}
+
+/**
+ * Whether a validating (304) response's ETag refers to the same selected
+ * representation as the cached value. A 304 may only freshen a stored response
+ * when it identifies the same representation (RFC 9111 §4.3.4); a mismatched
+ * validator must not be used to update freshness or metadata around an old body.
+ *
+ * @param {import('../../types/cache-interceptor.d.ts').default.CacheValue} cachedValue
+ * @param {Record<string, string | string[] | null> | undefined} headers
+ * @returns {boolean}
+ */
+function revalidationEtagMatchesCachedValue (cachedValue, headers) {
+  if (!Object.hasOwn(headers ?? {}, 'etag')) {
+    return true
+  }
+
+  const responseEtag = headers.etag
+  const cachedEtag = cachedValue.etag
+  if (
+    typeof responseEtag !== 'string' ||
+    typeof cachedEtag !== 'string' ||
+    !isEtagUsable(responseEtag) ||
+    !isEtagUsable(cachedEtag)
+  ) {
+    return false
+  }
+
+  if (!responseEtag.startsWith('W/')) {
+    return responseEtag === cachedEtag
+  }
+
+  const cachedOpaqueTag = cachedEtag.startsWith('W/') ? cachedEtag.slice(2) : cachedEtag
+  return responseEtag.slice(2) === cachedOpaqueTag
 }
 
 /**
@@ -34097,22 +35117,28 @@ module.exports = {
   normalizeHeaders,
   assertCacheKey,
   assertCacheValue,
+  createBodyChunkCoalescer,
   parseCacheControlHeader,
   hasInvalidCacheControlDirective,
   parseVaryHeader,
   hasVaryStar,
+  revalidationResponseAddsVary,
+  revalidationResponseChangesVary,
+  revalidationTargetMatchesCacheKey,
   isInvalidOrWildcardVaryHeader,
   isEtagUsable,
+  revalidationEtagMatchesCachedValue,
   assertCacheMethods,
   assertCacheStore,
-  makeDeduplicationKey
+  makeDeduplicationKey,
+  trimOWS
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 5453:
-/***/ ((module) => {
+/***/ 5453
+(module) {
 
 
 
@@ -34786,11 +35812,12 @@ module.exports = {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 313:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 313
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
+var __webpack_unused_export__;
 
 
 /** @typedef {`node:${string}`} NodeModuleName */
@@ -34883,13 +35910,13 @@ class RuntimeFeatures {
 const instance = new RuntimeFeatures()
 
 module.exports.runtimeFeatures = instance
-module.exports["default"] = instance
+__webpack_unused_export__ = instance
 
 
-/***/ }),
+/***/ },
 
-/***/ 6854:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 6854
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -34925,10 +35952,10 @@ class PoolStats {
 module.exports = { ClientStats, PoolStats }
 
 
-/***/ }),
+/***/ },
 
-/***/ 6603:
-/***/ ((module) => {
+/***/ 6603
+(module) {
 
 
 
@@ -35126,7 +36153,7 @@ function refreshTimeout () {
   // method (e.g. mocked timers in tests).
   if (fastNowTimeout?.refresh) {
     fastNowTimeout.refresh()
-    // fastNowTimeout is not instantiated yet or refresh is not availabe,
+    // fastNowTimeout is not instantiated yet or refresh is not available,
     // create a new Timer.
   } else {
     clearTimeout(fastNowTimeout)
@@ -35357,10 +36384,10 @@ module.exports = {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 9634:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 9634
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -36022,10 +37049,12 @@ class Cache {
       return resultList
     } catch (e) { // 5.
       // 5.1
-      this.#relevantRequestResponseList.length = 0
+      cache.length = 0
 
       // 5.2
-      this.#relevantRequestResponseList = backupCache
+      for (let i = 0; i < backupCache.length; i++) {
+        cache.push(backupCache[i])
+      }
 
       // 5.3
       throw e
@@ -36235,10 +37264,10 @@ module.exports = {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 3245:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 3245
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -36400,10 +37429,10 @@ module.exports = {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 6798:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 6798
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -36452,10 +37481,10 @@ module.exports = {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 1276:
-/***/ ((module) => {
+/***/ 1276
+(module) {
 
 
 
@@ -36471,10 +37500,10 @@ module.exports = {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 9061:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 9061
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -36689,10 +37718,10 @@ module.exports = {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 1978:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 1978
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -37014,10 +38043,10 @@ module.exports = {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 7797:
-/***/ ((module) => {
+/***/ 7797
+(module) {
 
 
 
@@ -37392,10 +38421,10 @@ module.exports = {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 4031:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 4031
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 const buffer = __nccwpck_require__(4573)
@@ -37606,7 +38635,7 @@ class EventSourceStream extends Transform {
       // If the previous line ended with an end-of-line, we need to check
       // if the next character is also an end-of-line.
       if (this.eventEndCheck) {
-        // If the the current character is an end-of-line, then the event
+        // If the current character is an end-of-line, then the event
         // is finished and we can process it
 
         // If the previous line ended with a carriage return, we need to
@@ -37974,10 +39003,10 @@ module.exports = {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 1238:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 1238
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -38528,10 +39557,10 @@ module.exports = {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 4811:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 4811
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -38595,10 +39624,10 @@ module.exports = {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 4492:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 4492
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -39185,10 +40214,10 @@ module.exports = {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 4495:
-/***/ ((module) => {
+/***/ 4495
+(module) {
 
 
 
@@ -39323,10 +40352,10 @@ module.exports = {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 1900:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 1900
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -39926,10 +40955,10 @@ module.exports = {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 116:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 116
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -40527,10 +41556,10 @@ module.exports = {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 5910:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 5910
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -40697,19 +41726,12 @@ class FormData {
   }
 
   [nodeUtil.inspect.custom] (depth, options) {
-    const state = this.#state.reduce((a, b) => {
-      if (a[b.name]) {
-        if (Array.isArray(a[b.name])) {
-          a[b.name].push(b.value)
-        } else {
-          a[b.name] = [a[b.name], b.value]
-        }
-      } else {
-        a[b.name] = b.value
-      }
-
-      return a
-    }, { __proto__: null })
+    const state = Object.groupBy(this.#state, ({ name }) => name)
+    for (const [name, entries] of Object.entries(state)) {
+      state[name] = entries.length === 1
+        ? entries[0].value
+        : entries.map(({ value }) => value)
+    }
 
     options.depth ??= depth
     options.colors ??= true
@@ -40806,10 +41828,10 @@ function makeEntry (name, value, filename) {
 module.exports = { FormData, makeEntry, setFormDataState, getFormDataBoundary }
 
 
-/***/ }),
+/***/ },
 
-/***/ 1059:
-/***/ ((module) => {
+/***/ 1059
+(module) {
 
 
 
@@ -40853,10 +41875,10 @@ module.exports = {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 660:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 660
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 // https://github.com/Ethan-Arrowood/undici-fetch
 
@@ -41582,10 +42604,10 @@ module.exports = {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 4398:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 4398
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 // https://github.com/Ethan-Arrowood/undici-fetch
 
@@ -41648,7 +42670,7 @@ const {
 const EE = __nccwpck_require__(8474)
 const { Readable, pipeline, finished, isErrored, isReadable } = __nccwpck_require__(7075)
 const { addAbortListener, bufferToLowerCasedHeaderName } = __nccwpck_require__(3440)
-const { SocketError } = __nccwpck_require__(8707)
+const { SocketError, InformationalError } = __nccwpck_require__(8707)
 const { dataURLProcessor, serializeAMimeType, minimizeSupportedMimeType } = __nccwpck_require__(1900)
 const { getGlobalDispatcher } = __nccwpck_require__(2581)
 const { webidl } = __nccwpck_require__(7879)
@@ -41725,7 +42747,7 @@ class Fetch extends EE {
 
     // 2. Let fallbackError be an "AbortError" DOMException.
     // 3. Set error to fallbackError if it is not given.
-    if (!error) {
+    if (error === undefined) {
       error = new DOMException('The operation was aborted.', 'AbortError')
     }
 
@@ -43922,6 +44944,10 @@ async function httpNetworkFetch (
               }
             }
 
+            // The response will be exposed without a body, so any content the
+            // server sends is disregarded (see main fetch step 19).
+            this.nullBodyStatus = nullBodyStatus.includes(status)
+
             this.body = new Readable({ read: () => controller.resume() })
 
             const onError = (err) => this.onResponseError(controller, err)
@@ -43941,6 +44967,14 @@ async function httpNetworkFetch (
           },
 
           onResponseData (controller, chunk) {
+            if (this.nullBodyStatus) {
+              // The server sent content in a response that must not have any.
+              // Nobody can read it, so close the connection instead of waiting
+              // for the server to finish sending it.
+              controller.abort(new InformationalError('response with null body status has content'))
+              return
+            }
+
             if (fetchParams.controller.dump) {
               return
             }
@@ -43978,6 +45012,13 @@ async function httpNetworkFetch (
           onResponseError (controller, error) {
             if (this.abort) {
               fetchParams.controller.off('terminated', this.abort)
+            }
+
+            if (this.nullBodyStatus) {
+              // The response has no body, so a failure while receiving the
+              // disregarded content must not turn it into a network error.
+              this.body?.destroy()
+              return
             }
 
             if (
@@ -44040,10 +45081,10 @@ module.exports = {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 9967:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 9967
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 /* globals AbortController */
 
@@ -45164,10 +46205,10 @@ module.exports = {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 9051:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 9051
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -45809,10 +46850,10 @@ module.exports = {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 3168:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 3168
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -46376,7 +47417,7 @@ function stripURLForReferrer (url, originOnly = false) {
   return url
 }
 
-const isPotentialleTrustworthyIPv4 = RegExp.prototype.test
+const isPotentiallyTrustworthyIPv4 = RegExp.prototype.test
   .bind(/^127\.(?:(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]\d|\d)\.){2}(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]\d|\d)$/)
 
 const isPotentiallyTrustworthyIPv6 = RegExp.prototype.test
@@ -46399,7 +47440,7 @@ function isOriginIPPotentiallyTrustworthy (origin) {
   }
 
   // IPv4
-  return isPotentialleTrustworthyIPv4(origin)
+  return isPotentiallyTrustworthyIPv4(origin)
 }
 
 /**
@@ -47346,10 +48387,10 @@ module.exports = {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 8116:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 8116
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -47597,10 +48638,10 @@ module.exports = {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 5082:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 5082
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -47911,10 +48952,10 @@ module.exports = {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 7879:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 7879
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -48910,10 +49951,10 @@ module.exports = {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 6897:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 6897
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -49267,10 +50308,10 @@ module.exports = {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 736:
-/***/ ((module) => {
+/***/ 736
+(module) {
 
 
 
@@ -49400,10 +50441,10 @@ module.exports = {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 5188:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 5188
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -49755,10 +50796,10 @@ module.exports = {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 3264:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 3264
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -49889,10 +50930,10 @@ module.exports = {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 9469:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 9469
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -50001,10 +51042,10 @@ class PerMessageDeflate {
 module.exports = { PerMessageDeflate }
 
 
-/***/ }),
+/***/ },
 
-/***/ 1652:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 1652
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -50538,10 +51579,10 @@ module.exports = {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 3900:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 3900
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -50654,10 +51695,10 @@ function toBuffer (data, hint) {
 module.exports = { SendQueue }
 
 
-/***/ }),
+/***/ },
 
-/***/ 6919:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 6919
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -50768,10 +51809,10 @@ Object.defineProperties(WebSocketError.prototype, {
 module.exports = { WebSocketError, createUnvalidatedWebSocketError }
 
 
-/***/ }),
+/***/ },
 
-/***/ 2873:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 2873
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -51286,10 +52327,10 @@ webidl.converters.WebSocketStreamWrite = function (V) {
 module.exports = { WebSocketStream }
 
 
-/***/ }),
+/***/ },
 
-/***/ 8625:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 8625
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -51640,10 +52681,10 @@ module.exports = {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 3726:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 3726
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -51665,7 +52706,7 @@ const {
 } = __nccwpck_require__(8625)
 const { establishWebSocketConnection, closeWebSocketConnection, failWebsocketConnection } = __nccwpck_require__(6897)
 const { ByteParser } = __nccwpck_require__(1652)
-const { kEnumerableProperty } = __nccwpck_require__(3440)
+const { kEnumerableProperty, kNonEnumerableProperty } = __nccwpck_require__(3440)
 const { getGlobalDispatcher } = __nccwpck_require__(2581)
 const { ErrorEvent, CloseEvent, createFastMessageEvent } = __nccwpck_require__(5188)
 const { SendQueue } = __nccwpck_require__(3900)
@@ -51849,12 +52890,14 @@ class WebSocket extends EventTarget {
 
   // TODO: remove this
   [kRef] () {
+    webidl.brandCheck(this, webidl.is.WebSocket)
     this.#refed = true
     this.#handler.socket?.ref?.()
   }
 
   // TODO: remove this
   [kUnref] () {
+    webidl.brandCheck(this, webidl.is.WebSocket)
     this.#refed = false
     this.#handler.socket?.unref?.()
   }
@@ -52341,6 +53384,8 @@ WebSocket.CLOSING = WebSocket.prototype.CLOSING = states.CLOSING
 WebSocket.CLOSED = WebSocket.prototype.CLOSED = states.CLOSED
 
 Object.defineProperties(WebSocket.prototype, {
+  [kRef]: kNonEnumerableProperty,
+  [kUnref]: kNonEnumerableProperty,
   CONNECTING: staticPropertyDescriptors,
   OPEN: staticPropertyDescriptors,
   CLOSING: staticPropertyDescriptors,
@@ -52430,10 +53475,10 @@ module.exports = {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 6848:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 6848
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 const isWindows = process.platform === 'win32' ||
     process.env.OSTYPE === 'cygwin' ||
@@ -52562,255 +53607,262 @@ module.exports = which
 which.sync = whichSync
 
 
-/***/ }),
+/***/ },
 
-/***/ 2613:
-/***/ ((module) => {
+/***/ 1190
+(module) {
 
-module.exports = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("assert");
+module.exports = import("node:crypto");;
 
-/***/ }),
+/***/ },
 
-/***/ 5317:
-/***/ ((module) => {
+/***/ 2613
+(module) {
 
-module.exports = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("child_process");
+module.exports = __WEBPACK_EXTERNAL_createRequire_require("assert");
 
-/***/ }),
+/***/ },
 
-/***/ 4434:
-/***/ ((module) => {
+/***/ 5317
+(module) {
 
-module.exports = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("events");
+module.exports = __WEBPACK_EXTERNAL_createRequire_require("child_process");
 
-/***/ }),
+/***/ },
 
-/***/ 9896:
-/***/ ((module) => {
+/***/ 4434
+(module) {
 
-module.exports = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("fs");
+module.exports = __WEBPACK_EXTERNAL_createRequire_require("events");
 
-/***/ }),
+/***/ },
 
-/***/ 8611:
-/***/ ((module) => {
+/***/ 9896
+(module) {
 
-module.exports = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("http");
+module.exports = __WEBPACK_EXTERNAL_createRequire_require("fs");
 
-/***/ }),
+/***/ },
 
-/***/ 5692:
-/***/ ((module) => {
+/***/ 8611
+(module) {
 
-module.exports = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("https");
+module.exports = __WEBPACK_EXTERNAL_createRequire_require("http");
 
-/***/ }),
+/***/ },
 
-/***/ 9278:
-/***/ ((module) => {
+/***/ 5692
+(module) {
 
-module.exports = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("net");
+module.exports = __WEBPACK_EXTERNAL_createRequire_require("https");
 
-/***/ }),
+/***/ },
 
-/***/ 4589:
-/***/ ((module) => {
+/***/ 9278
+(module) {
 
-module.exports = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("node:assert");
+module.exports = __WEBPACK_EXTERNAL_createRequire_require("net");
 
-/***/ }),
+/***/ },
 
-/***/ 6698:
-/***/ ((module) => {
+/***/ 4589
+(module) {
 
-module.exports = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("node:async_hooks");
+module.exports = __WEBPACK_EXTERNAL_createRequire_require("node:assert");
 
-/***/ }),
+/***/ },
 
-/***/ 4573:
-/***/ ((module) => {
+/***/ 6698
+(module) {
 
-module.exports = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("node:buffer");
+module.exports = __WEBPACK_EXTERNAL_createRequire_require("node:async_hooks");
 
-/***/ }),
+/***/ },
 
-/***/ 7540:
-/***/ ((module) => {
+/***/ 4573
+(module) {
 
-module.exports = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("node:console");
+module.exports = __WEBPACK_EXTERNAL_createRequire_require("node:buffer");
 
-/***/ }),
+/***/ },
 
-/***/ 7598:
-/***/ ((module) => {
+/***/ 7540
+(module) {
 
-module.exports = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("node:crypto");
+module.exports = __WEBPACK_EXTERNAL_createRequire_require("node:console");
 
-/***/ }),
+/***/ },
 
-/***/ 3053:
-/***/ ((module) => {
+/***/ 7598
+(module) {
 
-module.exports = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("node:diagnostics_channel");
+module.exports = __WEBPACK_EXTERNAL_createRequire_require("node:crypto");
 
-/***/ }),
+/***/ },
 
-/***/ 610:
-/***/ ((module) => {
+/***/ 3053
+(module) {
 
-module.exports = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("node:dns");
+module.exports = __WEBPACK_EXTERNAL_createRequire_require("node:diagnostics_channel");
 
-/***/ }),
+/***/ },
 
-/***/ 8474:
-/***/ ((module) => {
+/***/ 610
+(module) {
 
-module.exports = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("node:events");
+module.exports = __WEBPACK_EXTERNAL_createRequire_require("node:dns");
 
-/***/ }),
+/***/ },
 
-/***/ 1455:
-/***/ ((module) => {
+/***/ 8474
+(module) {
 
-module.exports = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("node:fs/promises");
+module.exports = __WEBPACK_EXTERNAL_createRequire_require("node:events");
 
-/***/ }),
+/***/ },
 
-/***/ 7067:
-/***/ ((module) => {
+/***/ 1455
+(module) {
 
-module.exports = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("node:http");
+module.exports = __WEBPACK_EXTERNAL_createRequire_require("node:fs/promises");
 
-/***/ }),
+/***/ },
 
-/***/ 2467:
-/***/ ((module) => {
+/***/ 7067
+(module) {
 
-module.exports = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("node:http2");
+module.exports = __WEBPACK_EXTERNAL_createRequire_require("node:http");
 
-/***/ }),
+/***/ },
 
-/***/ 7030:
-/***/ ((module) => {
+/***/ 2467
+(module) {
 
-module.exports = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("node:net");
+module.exports = __WEBPACK_EXTERNAL_createRequire_require("node:http2");
 
-/***/ }),
+/***/ },
 
-/***/ 6760:
-/***/ ((module) => {
+/***/ 7030
+(module) {
 
-module.exports = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("node:path");
+module.exports = __WEBPACK_EXTERNAL_createRequire_require("node:net");
 
-/***/ }),
+/***/ },
 
-/***/ 643:
-/***/ ((module) => {
+/***/ 6760
+(module) {
 
-module.exports = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("node:perf_hooks");
+module.exports = __WEBPACK_EXTERNAL_createRequire_require("node:path");
 
-/***/ }),
+/***/ },
 
-/***/ 1792:
-/***/ ((module) => {
+/***/ 643
+(module) {
 
-module.exports = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("node:querystring");
+module.exports = __WEBPACK_EXTERNAL_createRequire_require("node:perf_hooks");
 
-/***/ }),
+/***/ },
 
-/***/ 99:
-/***/ ((module) => {
+/***/ 1792
+(module) {
 
-module.exports = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("node:sqlite");
+module.exports = __WEBPACK_EXTERNAL_createRequire_require("node:querystring");
 
-/***/ }),
+/***/ },
 
-/***/ 7075:
-/***/ ((module) => {
+/***/ 99
+(module) {
 
-module.exports = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("node:stream");
+module.exports = __WEBPACK_EXTERNAL_createRequire_require("node:sqlite");
 
-/***/ }),
+/***/ },
 
-/***/ 7830:
-/***/ ((module) => {
+/***/ 7075
+(module) {
 
-module.exports = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("node:stream/web");
+module.exports = __WEBPACK_EXTERNAL_createRequire_require("node:stream");
 
-/***/ }),
+/***/ },
 
-/***/ 7997:
-/***/ ((module) => {
+/***/ 7830
+(module) {
 
-module.exports = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("node:timers");
+module.exports = __WEBPACK_EXTERNAL_createRequire_require("node:stream/web");
 
-/***/ }),
+/***/ },
 
-/***/ 1692:
-/***/ ((module) => {
+/***/ 7997
+(module) {
 
-module.exports = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("node:tls");
+module.exports = __WEBPACK_EXTERNAL_createRequire_require("node:timers");
 
-/***/ }),
+/***/ },
 
-/***/ 3136:
-/***/ ((module) => {
+/***/ 1692
+(module) {
 
-module.exports = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("node:url");
+module.exports = __WEBPACK_EXTERNAL_createRequire_require("node:tls");
 
-/***/ }),
+/***/ },
 
-/***/ 7975:
-/***/ ((module) => {
+/***/ 3136
+(module) {
 
-module.exports = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("node:util");
+module.exports = __WEBPACK_EXTERNAL_createRequire_require("node:url");
 
-/***/ }),
+/***/ },
 
-/***/ 3429:
-/***/ ((module) => {
+/***/ 7975
+(module) {
 
-module.exports = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("node:util/types");
+module.exports = __WEBPACK_EXTERNAL_createRequire_require("node:util");
 
-/***/ }),
+/***/ },
 
-/***/ 5919:
-/***/ ((module) => {
+/***/ 3429
+(module) {
 
-module.exports = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("node:worker_threads");
+module.exports = __WEBPACK_EXTERNAL_createRequire_require("node:util/types");
 
-/***/ }),
+/***/ },
 
-/***/ 8522:
-/***/ ((module) => {
+/***/ 5919
+(module) {
 
-module.exports = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("node:zlib");
+module.exports = __WEBPACK_EXTERNAL_createRequire_require("node:worker_threads");
 
-/***/ }),
+/***/ },
 
-/***/ 6928:
-/***/ ((module) => {
+/***/ 8522
+(module) {
 
-module.exports = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("path");
+module.exports = __WEBPACK_EXTERNAL_createRequire_require("node:zlib");
 
-/***/ }),
+/***/ },
 
-/***/ 4756:
-/***/ ((module) => {
+/***/ 6928
+(module) {
 
-module.exports = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("tls");
+module.exports = __WEBPACK_EXTERNAL_createRequire_require("path");
 
-/***/ }),
+/***/ },
 
-/***/ 9023:
-/***/ ((module) => {
+/***/ 4756
+(module) {
 
-module.exports = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("util");
+module.exports = __WEBPACK_EXTERNAL_createRequire_require("tls");
 
-/***/ }),
+/***/ },
 
-/***/ 4352:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 9023
+(module) {
+
+module.exports = __WEBPACK_EXTERNAL_createRequire_require("util");
+
+/***/ },
+
+/***/ 4352
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -53525,10 +54577,10 @@ module.exports["default"] = fastUri
 module.exports.fastUri = fastUri
 
 
-/***/ }),
+/***/ },
 
-/***/ 5300:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 5300
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -53804,10 +54856,10 @@ module.exports = {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 5077:
-/***/ ((module) => {
+/***/ 5077
+(module) {
 
 
 
@@ -54610,21 +55662,21 @@ module.exports = {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 3837:
-/***/ ((module) => {
+/***/ 3837
+(module) {
 
 module.exports = /*#__PURE__*/JSON.parse('{"$id":"https://raw.githubusercontent.com/ajv-validator/ajv/master/lib/refs/data.json#","description":"Meta-schema for $data reference (JSON AnySchema extension proposal)","type":"object","required":["$data"],"properties":{"$data":{"type":"string","anyOf":[{"format":"relative-json-pointer"},{"format":"json-pointer"}]}},"additionalProperties":false}');
 
-/***/ }),
+/***/ },
 
-/***/ 2079:
-/***/ ((module) => {
+/***/ 2079
+(module) {
 
 module.exports = /*#__PURE__*/JSON.parse('{"$schema":"http://json-schema.org/draft-07/schema#","$id":"http://json-schema.org/draft-07/schema#","title":"Core schema meta-schema","definitions":{"schemaArray":{"type":"array","minItems":1,"items":{"$ref":"#"}},"nonNegativeInteger":{"type":"integer","minimum":0},"nonNegativeIntegerDefault0":{"allOf":[{"$ref":"#/definitions/nonNegativeInteger"},{"default":0}]},"simpleTypes":{"enum":["array","boolean","integer","null","number","object","string"]},"stringArray":{"type":"array","items":{"type":"string"},"uniqueItems":true,"default":[]}},"type":["object","boolean"],"properties":{"$id":{"type":"string","format":"uri-reference"},"$schema":{"type":"string","format":"uri"},"$ref":{"type":"string","format":"uri-reference"},"$comment":{"type":"string"},"title":{"type":"string"},"description":{"type":"string"},"default":true,"readOnly":{"type":"boolean","default":false},"examples":{"type":"array","items":true},"multipleOf":{"type":"number","exclusiveMinimum":0},"maximum":{"type":"number"},"exclusiveMaximum":{"type":"number"},"minimum":{"type":"number"},"exclusiveMinimum":{"type":"number"},"maxLength":{"$ref":"#/definitions/nonNegativeInteger"},"minLength":{"$ref":"#/definitions/nonNegativeIntegerDefault0"},"pattern":{"type":"string","format":"regex"},"additionalItems":{"$ref":"#"},"items":{"anyOf":[{"$ref":"#"},{"$ref":"#/definitions/schemaArray"}],"default":true},"maxItems":{"$ref":"#/definitions/nonNegativeInteger"},"minItems":{"$ref":"#/definitions/nonNegativeIntegerDefault0"},"uniqueItems":{"type":"boolean","default":false},"contains":{"$ref":"#"},"maxProperties":{"$ref":"#/definitions/nonNegativeInteger"},"minProperties":{"$ref":"#/definitions/nonNegativeIntegerDefault0"},"required":{"$ref":"#/definitions/stringArray"},"additionalProperties":{"$ref":"#"},"definitions":{"type":"object","additionalProperties":{"$ref":"#"},"default":{}},"properties":{"type":"object","additionalProperties":{"$ref":"#"},"default":{}},"patternProperties":{"type":"object","additionalProperties":{"$ref":"#"},"propertyNames":{"format":"regex"},"default":{}},"dependencies":{"type":"object","additionalProperties":{"anyOf":[{"$ref":"#"},{"$ref":"#/definitions/stringArray"}]}},"propertyNames":{"$ref":"#"},"const":true,"enum":{"type":"array","items":true,"minItems":1,"uniqueItems":true},"type":{"anyOf":[{"$ref":"#/definitions/simpleTypes"},{"type":"array","items":{"$ref":"#/definitions/simpleTypes"},"minItems":1,"uniqueItems":true}]},"format":{"type":"string"},"contentMediaType":{"type":"string"},"contentEncoding":{"type":"string"},"if":{"$ref":"#"},"then":{"$ref":"#"},"else":{"$ref":"#"},"allOf":{"$ref":"#/definitions/schemaArray"},"anyOf":{"$ref":"#/definitions/schemaArray"},"oneOf":{"$ref":"#/definitions/schemaArray"},"not":{"$ref":"#"}},"default":true}');
 
-/***/ })
+/***/ }
 
 /******/ });
 /************************************************************************/
@@ -54662,63 +55714,8 @@ module.exports = /*#__PURE__*/JSON.parse('{"$schema":"http://json-schema.org/dra
 /******/ }
 /******/ 
 /************************************************************************/
-/******/ /* webpack/runtime/create fake namespace object */
-/******/ (() => {
-/******/ 	var getProto = Object.getPrototypeOf ? (obj) => (Object.getPrototypeOf(obj)) : (obj) => (obj.__proto__);
-/******/ 	var leafPrototypes;
-/******/ 	// create a fake namespace object
-/******/ 	// mode & 1: value is a module id, require it
-/******/ 	// mode & 2: merge all properties of value into the ns
-/******/ 	// mode & 4: return value when already ns object
-/******/ 	// mode & 16: return value when it's Promise-like
-/******/ 	// mode & 8|1: behave like require
-/******/ 	__nccwpck_require__.t = function(value, mode) {
-/******/ 		if(mode & 1) value = this(value);
-/******/ 		if(mode & 8) return value;
-/******/ 		if(typeof value === 'object' && value) {
-/******/ 			if((mode & 4) && value.__esModule) return value;
-/******/ 			if((mode & 16) && typeof value.then === 'function') return value;
-/******/ 		}
-/******/ 		var ns = Object.create(null);
-/******/ 		__nccwpck_require__.r(ns);
-/******/ 		var def = {};
-/******/ 		leafPrototypes = leafPrototypes || [null, getProto({}), getProto([]), getProto(getProto)];
-/******/ 		for(var current = mode & 2 && value; typeof current == 'object' && !~leafPrototypes.indexOf(current); current = getProto(current)) {
-/******/ 			Object.getOwnPropertyNames(current).forEach((key) => (def[key] = () => (value[key])));
-/******/ 		}
-/******/ 		def['default'] = () => (value);
-/******/ 		__nccwpck_require__.d(ns, def);
-/******/ 		return ns;
-/******/ 	};
-/******/ })();
-/******/ 
-/******/ /* webpack/runtime/define property getters */
-/******/ (() => {
-/******/ 	// define getter functions for harmony exports
-/******/ 	__nccwpck_require__.d = (exports, definition) => {
-/******/ 		for(var key in definition) {
-/******/ 			if(__nccwpck_require__.o(definition, key) && !__nccwpck_require__.o(exports, key)) {
-/******/ 				Object.defineProperty(exports, key, { enumerable: true, get: definition[key] });
-/******/ 			}
-/******/ 		}
-/******/ 	};
-/******/ })();
-/******/ 
-/******/ /* webpack/runtime/hasOwnProperty shorthand */
-/******/ (() => {
-/******/ 	__nccwpck_require__.o = (obj, prop) => (Object.prototype.hasOwnProperty.call(obj, prop))
-/******/ })();
-/******/ 
-/******/ /* webpack/runtime/make namespace object */
-/******/ (() => {
-/******/ 	// define __esModule on exports
-/******/ 	__nccwpck_require__.r = (exports) => {
-/******/ 		if(typeof Symbol !== 'undefined' && Symbol.toStringTag) {
-/******/ 			Object.defineProperty(exports, Symbol.toStringTag, { value: 'Module' });
-/******/ 		}
-/******/ 		Object.defineProperty(exports, '__esModule', { value: true });
-/******/ 	};
-/******/ })();
+/******/ /* webpack/runtime/asset-relocator-loader */
+/******/ if (typeof __nccwpck_require__ !== 'undefined') __nccwpck_require__.ab = decodeURIComponent(new URL('.', import.meta.url).pathname).slice(import.meta.url.match(/^file:\/\/\/\w:/) ? 1 : 0, -1) + "/";
 /******/ 
 /******/ /* webpack/runtime/node module decorator */
 /******/ (() => {
@@ -54729,23 +55726,18 @@ module.exports = /*#__PURE__*/JSON.parse('{"$schema":"http://json-schema.org/dra
 /******/ 	};
 /******/ })();
 /******/ 
-/******/ /* webpack/runtime/compat */
-/******/ 
-/******/ if (typeof __nccwpck_require__ !== 'undefined') __nccwpck_require__.ab = new URL('.', import.meta.url).pathname.slice(import.meta.url.match(/^file:\/\/\/\w:/) ? 1 : 0, -1) + "/";
-/******/ 
 /************************************************************************/
-var __webpack_exports__ = {};
 
-;// CONCATENATED MODULE: external "os"
-const external_os_namespaceObject = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("os");
-;// CONCATENATED MODULE: ./node_modules/@actions/core/lib/utils.js
+;// external "os"
+
+;// ./node_modules/@actions/core/lib/utils.js
 // We use any as a valid input type
 /* eslint-disable @typescript-eslint/no-explicit-any */
 /**
  * Sanitizes an input into a string so it can be passed into issueCommand safely
  * @param input input to sanitize into a string
  */
-function utils_toCommandValue(input) {
+function toCommandValue(input) {
     if (input === null || input === undefined) {
         return '';
     }
@@ -54760,7 +55752,7 @@ function utils_toCommandValue(input) {
  * @returns The command properties to send with the actual annotation command
  * See IssueCommandProperties: https://github.com/actions/runner/blob/main/src/Runner.Worker/ActionCommandManager.cs#L646
  */
-function utils_toCommandProperties(annotationProperties) {
+function toCommandProperties(annotationProperties) {
     if (!Object.keys(annotationProperties).length) {
         return {};
     }
@@ -54774,7 +55766,7 @@ function utils_toCommandProperties(annotationProperties) {
     };
 }
 //# sourceMappingURL=utils.js.map
-;// CONCATENATED MODULE: ./node_modules/@actions/core/lib/command.js
+;// ./node_modules/@actions/core/lib/command.js
 
 
 /**
@@ -54810,12 +55802,12 @@ function utils_toCommandProperties(annotationProperties) {
  * This is an internal utility function that powers the public API functions
  * such as setSecret, warning, error, and exportVariable.
  */
-function command_issueCommand(command, properties, message) {
+function issueCommand(command, properties, message) {
     const cmd = new Command(command, properties, message);
-    process.stdout.write(cmd.toString() + external_os_namespaceObject.EOL);
+    process.stdout.write(cmd.toString() + __WEBPACK_EXTERNAL_MODULE_os_EOL__);
 }
-function command_issue(name, message = '') {
-    command_issueCommand(name, {}, message);
+function issue(name, message = '') {
+    issueCommand(name, {}, message);
 }
 const CMD_STRING = '::';
 class Command {
@@ -54852,13 +55844,13 @@ class Command {
     }
 }
 function escapeData(s) {
-    return utils_toCommandValue(s)
+    return toCommandValue(s)
         .replace(/%/g, '%25')
         .replace(/\r/g, '%0D')
         .replace(/\n/g, '%0A');
 }
 function escapeProperty(s) {
-    return utils_toCommandValue(s)
+    return toCommandValue(s)
         .replace(/%/g, '%25')
         .replace(/\r/g, '%0D')
         .replace(/\n/g, '%0A')
@@ -54866,11 +55858,11 @@ function escapeProperty(s) {
         .replace(/,/g, '%2C');
 }
 //# sourceMappingURL=command.js.map
-;// CONCATENATED MODULE: external "crypto"
-const external_crypto_namespaceObject = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("crypto");
-// EXTERNAL MODULE: external "fs"
-var external_fs_ = __nccwpck_require__(9896);
-;// CONCATENATED MODULE: ./node_modules/@actions/core/lib/file-command.js
+;// external "crypto"
+
+;// external "fs"
+
+;// ./node_modules/@actions/core/lib/file-command.js
 // For internal use, subject to change.
 // We use any as a valid input type
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -54878,21 +55870,21 @@ var external_fs_ = __nccwpck_require__(9896);
 
 
 
-function file_command_issueFileCommand(command, message) {
+function issueFileCommand(command, message) {
     const filePath = process.env[`GITHUB_${command}`];
     if (!filePath) {
         throw new Error(`Unable to find environment variable for file command ${command}`);
     }
-    if (!external_fs_.existsSync(filePath)) {
+    if (!__WEBPACK_EXTERNAL_MODULE_fs_existsSync__(filePath)) {
         throw new Error(`Missing file at path: ${filePath}`);
     }
-    external_fs_.appendFileSync(filePath, `${utils_toCommandValue(message)}${external_os_namespaceObject.EOL}`, {
+    __WEBPACK_EXTERNAL_MODULE_fs_appendFileSync__(filePath, `${toCommandValue(message)}${__WEBPACK_EXTERNAL_MODULE_os_EOL__}`, {
         encoding: 'utf8'
     });
 }
-function file_command_prepareKeyValueMessage(key, value) {
-    const delimiter = `ghadelimiter_${external_crypto_namespaceObject.randomUUID()}`;
-    const convertedValue = utils_toCommandValue(value);
+function prepareKeyValueMessage(key, value) {
+    const delimiter = `ghadelimiter_${__WEBPACK_EXTERNAL_MODULE_crypto_randomUUID__()}`;
+    const convertedValue = toCommandValue(value);
     // These should realistically never happen, but just in case someone finds a
     // way to exploit uuid generation let's not allow keys or values that contain
     // the delimiter.
@@ -54902,16 +55894,16 @@ function file_command_prepareKeyValueMessage(key, value) {
     if (convertedValue.includes(delimiter)) {
         throw new Error(`Unexpected input: value should not contain the delimiter "${delimiter}"`);
     }
-    return `${key}<<${delimiter}${external_os_namespaceObject.EOL}${convertedValue}${external_os_namespaceObject.EOL}${delimiter}`;
+    return `${key}<<${delimiter}${__WEBPACK_EXTERNAL_MODULE_os_EOL__}${convertedValue}${__WEBPACK_EXTERNAL_MODULE_os_EOL__}${delimiter}`;
 }
 //# sourceMappingURL=file-command.js.map
-// EXTERNAL MODULE: external "path"
-var external_path_ = __nccwpck_require__(6928);
-// EXTERNAL MODULE: external "http"
-var external_http_ = __nccwpck_require__(8611);
-// EXTERNAL MODULE: external "https"
-var external_https_ = __nccwpck_require__(5692);
-;// CONCATENATED MODULE: ./node_modules/@actions/http-client/lib/proxy.js
+;// external "path"
+
+;// external "http"
+
+;// external "https"
+
+;// ./node_modules/@actions/http-client/lib/proxy.js
 function getProxyUrl(reqUrl) {
     const usingSsl = reqUrl.protocol === 'https:';
     if (checkBypass(reqUrl)) {
@@ -55003,10 +55995,15 @@ class DecodedURL extends URL {
 }
 //# sourceMappingURL=proxy.js.map
 // EXTERNAL MODULE: ./node_modules/tunnel/index.js
-var node_modules_tunnel = __nccwpck_require__(770);
+var tunnel = __nccwpck_require__(770);
 // EXTERNAL MODULE: ./node_modules/undici/index.js
 var undici = __nccwpck_require__(6752);
-;// CONCATENATED MODULE: ./node_modules/@actions/http-client/lib/index.js
+;// ./node_modules/@actions/http-client/lib/index.js
+/* unused harmony import specifier */ var http;
+/* unused harmony import specifier */ var https;
+/* unused harmony import specifier */ var pm;
+/* unused harmony import specifier */ var lib_tunnel;
+/* unused harmony import specifier */ var ProxyAgent;
 /* eslint-disable @typescript-eslint/no-explicit-any */
 var __awaiter = (undefined && undefined.__awaiter) || function (thisArg, _arguments, P, generator) {
     function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
@@ -55127,7 +56124,7 @@ function isHttps(requestUrl) {
     const parsedUrl = new URL(requestUrl);
     return parsedUrl.protocol === 'https:';
 }
-class lib_HttpClient {
+class HttpClient {
     constructor(userAgent, handlers, requestOptions) {
         this._ignoreSslError = false;
         this._allowRedirects = true;
@@ -55569,10 +56566,10 @@ class lib_HttpClient {
             let tunnelAgent;
             const overHttps = proxyUrl.protocol === 'https:';
             if (usingSsl) {
-                tunnelAgent = overHttps ? tunnel.httpsOverHttps : tunnel.httpsOverHttp;
+                tunnelAgent = overHttps ? lib_tunnel.httpsOverHttps : lib_tunnel.httpsOverHttp;
             }
             else {
-                tunnelAgent = overHttps ? tunnel.httpOverHttps : tunnel.httpOverHttp;
+                tunnelAgent = overHttps ? lib_tunnel.httpOverHttps : lib_tunnel.httpOverHttp;
             }
             agent = tunnelAgent(agentOptions);
             this._proxyAgent = agent;
@@ -55703,7 +56700,7 @@ class lib_HttpClient {
 }
 const lowercaseKeys = (obj) => Object.keys(obj).reduce((c, k) => ((c[k.toLowerCase()] = obj[k]), c), {});
 //# sourceMappingURL=index.js.map
-;// CONCATENATED MODULE: ./node_modules/@actions/http-client/lib/auth.js
+;// ./node_modules/@actions/http-client/lib/auth.js
 var auth_awaiter = (undefined && undefined.__awaiter) || function (thisArg, _arguments, P, generator) {
     function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
     return new (P || (P = Promise))(function (resolve, reject) {
@@ -55734,7 +56731,7 @@ class BasicCredentialHandler {
         });
     }
 }
-class auth_BearerCredentialHandler {
+class BearerCredentialHandler {
     constructor(token) {
         this.token = token;
     }
@@ -55779,7 +56776,11 @@ class PersonalAccessTokenCredentialHandler {
     }
 }
 //# sourceMappingURL=auth.js.map
-;// CONCATENATED MODULE: ./node_modules/@actions/core/lib/oidc-utils.js
+;// ./node_modules/@actions/core/lib/oidc-utils.js
+/* unused harmony import specifier */ var oidc_utils_HttpClient;
+/* unused harmony import specifier */ var oidc_utils_BearerCredentialHandler;
+/* unused harmony import specifier */ var debug;
+/* unused harmony import specifier */ var setSecret;
 var oidc_utils_awaiter = (undefined && undefined.__awaiter) || function (thisArg, _arguments, P, generator) {
     function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
     return new (P || (P = Promise))(function (resolve, reject) {
@@ -55792,13 +56793,13 @@ var oidc_utils_awaiter = (undefined && undefined.__awaiter) || function (thisArg
 
 
 
-class oidc_utils_OidcClient {
+class OidcClient {
     static createHttpClient(allowRetry = true, maxRetry = 10) {
         const requestOptions = {
             allowRetries: allowRetry,
             maxRetries: maxRetry
         };
-        return new HttpClient('actions/oidc-client', [new BearerCredentialHandler(oidc_utils_OidcClient.getRequestToken())], requestOptions);
+        return new oidc_utils_HttpClient('actions/oidc-client', [new oidc_utils_BearerCredentialHandler(OidcClient.getRequestToken())], requestOptions);
     }
     static getRequestToken() {
         const token = process.env['ACTIONS_ID_TOKEN_REQUEST_TOKEN'];
@@ -55817,7 +56818,7 @@ class oidc_utils_OidcClient {
     static getCall(id_token_url) {
         return oidc_utils_awaiter(this, void 0, void 0, function* () {
             var _a;
-            const httpclient = oidc_utils_OidcClient.createHttpClient();
+            const httpclient = OidcClient.createHttpClient();
             const res = yield httpclient
                 .getJson(id_token_url)
                 .catch(error => {
@@ -55836,13 +56837,13 @@ class oidc_utils_OidcClient {
         return oidc_utils_awaiter(this, void 0, void 0, function* () {
             try {
                 // New ID Token is requested from action service
-                let id_token_url = oidc_utils_OidcClient.getIDTokenUrl();
+                let id_token_url = OidcClient.getIDTokenUrl();
                 if (audience) {
                     const encodedAudience = encodeURIComponent(audience);
                     id_token_url = `${id_token_url}&audience=${encodedAudience}`;
                 }
                 debug(`ID token url is ${id_token_url}`);
-                const id_token = yield oidc_utils_OidcClient.getCall(id_token_url);
+                const id_token = yield OidcClient.getCall(id_token_url);
                 setSecret(id_token);
                 return id_token;
             }
@@ -55853,7 +56854,7 @@ class oidc_utils_OidcClient {
     }
 }
 //# sourceMappingURL=oidc-utils.js.map
-;// CONCATENATED MODULE: ./node_modules/@actions/core/lib/summary.js
+;// ./node_modules/@actions/core/lib/summary.js
 var summary_awaiter = (undefined && undefined.__awaiter) || function (thisArg, _arguments, P, generator) {
     function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
     return new (P || (P = Promise))(function (resolve, reject) {
@@ -55865,7 +56866,7 @@ var summary_awaiter = (undefined && undefined.__awaiter) || function (thisArg, _
 };
 
 
-const { access, appendFile, writeFile } = external_fs_.promises;
+const { access, appendFile, writeFile } = __WEBPACK_EXTERNAL_MODULE_fs_promises__;
 const SUMMARY_ENV_VAR = 'GITHUB_STEP_SUMMARY';
 const SUMMARY_DOCS_URL = 'https://docs.github.com/actions/using-workflows/workflow-commands-for-github-actions#adding-a-job-summary';
 class Summary {
@@ -55888,7 +56889,7 @@ class Summary {
                 throw new Error(`Unable to find environment variable for $${SUMMARY_ENV_VAR}. Check if your runtime environment supports job summaries.`);
             }
             try {
-                yield access(pathFromEnv, external_fs_.constants.R_OK | external_fs_.constants.W_OK);
+                yield access(pathFromEnv, __WEBPACK_EXTERNAL_MODULE_fs_constants__.R_OK | __WEBPACK_EXTERNAL_MODULE_fs_constants__.W_OK);
             }
             catch (_a) {
                 throw new Error(`Unable to access summary file: '${pathFromEnv}'. Check if the file has correct read/write permissions.`);
@@ -55984,7 +56985,7 @@ class Summary {
      * @returns {Summary} summary instance
      */
     addEOL() {
-        return this.addRaw(external_os_namespaceObject.EOL);
+        return this.addRaw(__WEBPACK_EXTERNAL_MODULE_os_EOL__);
     }
     /**
      * Adds an HTML codeblock to the summary buffer
@@ -56134,7 +57135,8 @@ const _summary = new Summary();
 const markdownSummary = (/* unused pure expression or super */ null && (_summary));
 const summary = (/* unused pure expression or super */ null && (_summary));
 //# sourceMappingURL=summary.js.map
-;// CONCATENATED MODULE: ./node_modules/@actions/core/lib/path-utils.js
+;// ./node_modules/@actions/core/lib/path-utils.js
+/* unused harmony import specifier */ var path;
 
 /**
  * toPosixPath converts the given path to the posix form. On Windows, \\ will be
@@ -56168,15 +57170,16 @@ function toPlatformPath(pth) {
     return pth.replace(/[/\\]/g, path.sep);
 }
 //# sourceMappingURL=path-utils.js.map
-;// CONCATENATED MODULE: external "string_decoder"
-const external_string_decoder_namespaceObject = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("string_decoder");
-// EXTERNAL MODULE: external "events"
-var external_events_ = __nccwpck_require__(4434);
-// EXTERNAL MODULE: external "child_process"
-var external_child_process_ = __nccwpck_require__(5317);
-// EXTERNAL MODULE: external "assert"
-var external_assert_ = __nccwpck_require__(2613);
-;// CONCATENATED MODULE: ./node_modules/@actions/io/lib/io-util.js
+;// external "string_decoder"
+
+;// external "events"
+
+;// external "child_process"
+
+;// external "assert"
+
+;// ./node_modules/@actions/io/lib/io-util.js
+/* unused harmony import specifier */ var fs;
 var io_util_awaiter = (undefined && undefined.__awaiter) || function (thisArg, _arguments, P, generator) {
     function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
     return new (P || (P = Promise))(function (resolve, reject) {
@@ -56188,7 +57191,7 @@ var io_util_awaiter = (undefined && undefined.__awaiter) || function (thisArg, _
 };
 
 
-const { chmod, copyFile, lstat, mkdir, open: io_util_open, readdir, rename, rm, rmdir, stat, symlink, unlink } = external_fs_.promises;
+const { chmod, copyFile, lstat, mkdir, open: io_util_open, readdir, rename, rm, rmdir, stat, symlink, unlink } = __WEBPACK_EXTERNAL_MODULE_fs_promises__;
 // export const {open} = 'fs'
 const IS_WINDOWS = process.platform === 'win32';
 /**
@@ -56215,7 +57218,7 @@ function readlink(fsPath) {
 }
 // See https://github.com/nodejs/node/blob/d0153aee367422d0858105abec186da4dff0a0c5/deps/uv/include/uv/win.h#L691
 const UV_FS_O_EXLOCK = 0x10000000;
-const READONLY = external_fs_.constants.O_RDONLY;
+const READONLY = __WEBPACK_EXTERNAL_MODULE_fs_constants__.O_RDONLY;
 function exists(fsPath) {
     return io_util_awaiter(this, void 0, void 0, function* () {
         try {
@@ -56273,7 +57276,7 @@ function tryGetExecutablePath(filePath, extensions) {
         if (stats && stats.isFile()) {
             if (IS_WINDOWS) {
                 // on Windows, test for valid extension
-                const upperExt = external_path_.extname(filePath).toUpperCase();
+                const upperExt = __WEBPACK_EXTERNAL_MODULE_path_extname__(filePath).toUpperCase();
                 if (extensions.some(validExt => validExt.toUpperCase() === upperExt)) {
                     return filePath;
                 }
@@ -56302,11 +57305,11 @@ function tryGetExecutablePath(filePath, extensions) {
                 if (IS_WINDOWS) {
                     // preserve the case of the actual file (since an extension was appended)
                     try {
-                        const directory = external_path_.dirname(filePath);
-                        const upperName = external_path_.basename(filePath).toUpperCase();
+                        const directory = __WEBPACK_EXTERNAL_MODULE_path_dirname__(filePath);
+                        const upperName = __WEBPACK_EXTERNAL_MODULE_path_basename__(filePath).toUpperCase();
                         for (const actualName of yield readdir(directory)) {
                             if (upperName === actualName.toUpperCase()) {
-                                filePath = external_path_.join(directory, actualName);
+                                filePath = __WEBPACK_EXTERNAL_MODULE_path_join__(directory, actualName);
                                 break;
                             }
                         }
@@ -56356,7 +57359,10 @@ function getCmdPath() {
     return (_a = process.env['COMSPEC']) !== null && _a !== void 0 ? _a : `cmd.exe`;
 }
 //# sourceMappingURL=io-util.js.map
-;// CONCATENATED MODULE: ./node_modules/@actions/io/lib/io.js
+;// ./node_modules/@actions/io/lib/io.js
+/* unused harmony import specifier */ var ok;
+/* unused harmony import specifier */ var io_path;
+/* unused harmony import specifier */ var ioUtil;
 var io_awaiter = (undefined && undefined.__awaiter) || function (thisArg, _arguments, P, generator) {
     function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
     return new (P || (P = Promise))(function (resolve, reject) {
@@ -56387,7 +57393,7 @@ function cp(source_1, dest_1) {
         }
         // If dest is an existing directory, should copy inside.
         const newDest = destStat && destStat.isDirectory() && copySourceDirectory
-            ? path.join(dest, path.basename(source))
+            ? io_path.join(dest, io_path.basename(source))
             : dest;
         if (!(yield ioUtil.exists(source))) {
             throw new Error(`no such file or directory: ${source}`);
@@ -56402,7 +57408,7 @@ function cp(source_1, dest_1) {
             }
         }
         else {
-            if (path.relative(source, newDest) === '') {
+            if (io_path.relative(source, newDest) === '') {
                 // a file cannot be copied to itself
                 throw new Error(`'${newDest}' and '${source}' are the same file`);
             }
@@ -56423,7 +57429,7 @@ function mv(source_1, dest_1) {
             let destExists = true;
             if (yield ioUtil.isDirectory(dest)) {
                 // If dest is directory copy src into dest
-                dest = path.join(dest, path.basename(source));
+                dest = io_path.join(dest, io_path.basename(source));
                 destExists = yield ioUtil.exists(dest);
             }
             if (destExists) {
@@ -56435,7 +57441,7 @@ function mv(source_1, dest_1) {
                 }
             }
         }
-        yield mkdirP(path.dirname(dest));
+        yield mkdirP(io_path.dirname(dest));
         yield ioUtil.rename(source, dest);
     });
 }
@@ -56526,7 +57532,7 @@ function findInPath(tool) {
         // build the list of extensions to try
         const extensions = [];
         if (IS_WINDOWS && process.env['PATHEXT']) {
-            for (const extension of process.env['PATHEXT'].split(external_path_.delimiter)) {
+            for (const extension of process.env['PATHEXT'].split(__WEBPACK_EXTERNAL_MODULE_path_delimiter__)) {
                 if (extension) {
                     extensions.push(extension);
                 }
@@ -56541,7 +57547,7 @@ function findInPath(tool) {
             return [];
         }
         // if any path separators, return empty
-        if (tool.includes(external_path_.sep)) {
+        if (tool.includes(__WEBPACK_EXTERNAL_MODULE_path_sep__)) {
             return [];
         }
         // build the list of directories
@@ -56552,7 +57558,7 @@ function findInPath(tool) {
         // across platforms.
         const directories = [];
         if (process.env.PATH) {
-            for (const p of process.env.PATH.split(external_path_.delimiter)) {
+            for (const p of process.env.PATH.split(__WEBPACK_EXTERNAL_MODULE_path_delimiter__)) {
                 if (p) {
                     directories.push(p);
                 }
@@ -56561,7 +57567,7 @@ function findInPath(tool) {
         // find all matches
         const matches = [];
         for (const directory of directories) {
-            const filePath = yield tryGetExecutablePath(external_path_.join(directory, tool), extensions);
+            const filePath = yield tryGetExecutablePath(__WEBPACK_EXTERNAL_MODULE_path_join__(directory, tool), extensions);
             if (filePath) {
                 matches.push(filePath);
             }
@@ -56628,9 +57634,9 @@ function io_copyFile(srcFile, destFile, force) {
     });
 }
 //# sourceMappingURL=io.js.map
-;// CONCATENATED MODULE: external "timers"
-const external_timers_namespaceObject = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("timers");
-;// CONCATENATED MODULE: ./node_modules/@actions/exec/lib/toolrunner.js
+;// external "timers"
+
+;// ./node_modules/@actions/exec/lib/toolrunner.js
 var toolrunner_awaiter = (undefined && undefined.__awaiter) || function (thisArg, _arguments, P, generator) {
     function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
     return new (P || (P = Promise))(function (resolve, reject) {
@@ -56652,7 +57658,7 @@ const toolrunner_IS_WINDOWS = process.platform === 'win32';
 /*
  * Class for running command line tools. Handles quoting and arg parsing in a platform agnostic way.
  */
-class ToolRunner extends external_events_.EventEmitter {
+class ToolRunner extends __WEBPACK_EXTERNAL_MODULE_events_EventEmitter__ {
     constructor(toolPath, args, options) {
         super();
         if (!toolPath) {
@@ -56708,13 +57714,13 @@ class ToolRunner extends external_events_.EventEmitter {
     _processLineBuffer(data, strBuffer, onLine) {
         try {
             let s = strBuffer + data.toString();
-            let n = s.indexOf(external_os_namespaceObject.EOL);
+            let n = s.indexOf(__WEBPACK_EXTERNAL_MODULE_os_EOL__);
             while (n > -1) {
                 const line = s.substring(0, n);
                 onLine(line);
                 // the rest of the string ...
-                s = s.substring(n + external_os_namespaceObject.EOL.length);
-                n = s.indexOf(external_os_namespaceObject.EOL);
+                s = s.substring(n + __WEBPACK_EXTERNAL_MODULE_os_EOL__.length);
+                n = s.indexOf(__WEBPACK_EXTERNAL_MODULE_os_EOL__);
             }
             return s;
         }
@@ -56992,7 +57998,7 @@ class ToolRunner extends external_events_.EventEmitter {
                 (this.toolPath.includes('/') ||
                     (toolrunner_IS_WINDOWS && this.toolPath.includes('\\')))) {
                 // prefer options.cwd if it is specified, however options.cwd may also need to be rooted
-                this.toolPath = external_path_.resolve(process.cwd(), this.options.cwd || process.cwd(), this.toolPath);
+                this.toolPath = __WEBPACK_EXTERNAL_MODULE_path_resolve__(process.cwd(), this.options.cwd || process.cwd(), this.toolPath);
             }
             // if the tool is only a file name, then resolve it from the PATH
             // otherwise verify it exists (add extension on Windows if necessary)
@@ -57005,7 +58011,7 @@ class ToolRunner extends external_events_.EventEmitter {
                 }
                 const optionsNonNull = this._cloneExecOptions(this.options);
                 if (!optionsNonNull.silent && optionsNonNull.outStream) {
-                    optionsNonNull.outStream.write(this._getCommandString(optionsNonNull) + external_os_namespaceObject.EOL);
+                    optionsNonNull.outStream.write(this._getCommandString(optionsNonNull) + __WEBPACK_EXTERNAL_MODULE_os_EOL__);
                 }
                 const state = new ExecState(optionsNonNull, this.toolPath);
                 state.on('debug', (message) => {
@@ -57015,7 +58021,7 @@ class ToolRunner extends external_events_.EventEmitter {
                     return reject(new Error(`The cwd: ${this.options.cwd} does not exist!`));
                 }
                 const fileName = this._getSpawnFileName();
-                const cp = external_child_process_.spawn(fileName, this._getSpawnArgs(optionsNonNull), this._getSpawnOptions(this.options, fileName));
+                const cp = __WEBPACK_EXTERNAL_MODULE_child_process_spawn__(fileName, this._getSpawnArgs(optionsNonNull), this._getSpawnOptions(this.options, fileName));
                 let stdbuffer = '';
                 if (cp.stdout) {
                     cp.stdout.on('data', (data) => {
@@ -57150,7 +58156,7 @@ function argStringToArray(argString) {
     }
     return args;
 }
-class ExecState extends external_events_.EventEmitter {
+class ExecState extends __WEBPACK_EXTERNAL_MODULE_events_EventEmitter__ {
     constructor(options, toolPath) {
         super();
         this.processClosed = false; // tracks whether the process has exited and stdio is closed
@@ -57178,7 +58184,7 @@ class ExecState extends external_events_.EventEmitter {
             this._setResult();
         }
         else if (this.processExited) {
-            this.timeout = (0,external_timers_namespaceObject.setTimeout)(ExecState.HandleTimeout, this.delay, this);
+            this.timeout = __WEBPACK_EXTERNAL_MODULE_timers_setTimeout__(ExecState.HandleTimeout, this.delay, this);
         }
     }
     _debug(message) {
@@ -57218,7 +58224,8 @@ class ExecState extends external_events_.EventEmitter {
     }
 }
 //# sourceMappingURL=toolrunner.js.map
-;// CONCATENATED MODULE: ./node_modules/@actions/exec/lib/exec.js
+;// ./node_modules/@actions/exec/lib/exec.js
+/* unused harmony import specifier */ var StringDecoder;
 var exec_awaiter = (undefined && undefined.__awaiter) || function (thisArg, _arguments, P, generator) {
     function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
     return new (P || (P = Promise))(function (resolve, reject) {
@@ -57240,7 +58247,7 @@ var exec_awaiter = (undefined && undefined.__awaiter) || function (thisArg, _arg
  * @param     options            optional exec options.  See ExecOptions
  * @returns   Promise<number>    exit code
  */
-function exec_exec(commandLine, args, options) {
+function exec(commandLine, args, options) {
     return exec_awaiter(this, void 0, void 0, function* () {
         const commandArgs = argStringToArray(commandLine);
         if (commandArgs.length === 0) {
@@ -57286,7 +58293,7 @@ function getExecOutput(commandLine, args, options) {
             }
         };
         const listeners = Object.assign(Object.assign({}, options === null || options === void 0 ? void 0 : options.listeners), { stdout: stdOutListener, stderr: stdErrListener });
-        const exitCode = yield exec_exec(commandLine, args, Object.assign(Object.assign({}, options), { listeners }));
+        const exitCode = yield exec(commandLine, args, Object.assign(Object.assign({}, options), { listeners }));
         //flush any remaining characters
         stdout += stdoutDecoder.end();
         stderr += stderrDecoder.end();
@@ -57298,7 +58305,8 @@ function getExecOutput(commandLine, args, options) {
     });
 }
 //# sourceMappingURL=exec.js.map
-;// CONCATENATED MODULE: ./node_modules/@actions/core/lib/platform.js
+;// ./node_modules/@actions/core/lib/platform.js
+/* unused harmony import specifier */ var platform_exec;
 var platform_awaiter = (undefined && undefined.__awaiter) || function (thisArg, _arguments, P, generator) {
     function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
     return new (P || (P = Promise))(function (resolve, reject) {
@@ -57311,10 +58319,10 @@ var platform_awaiter = (undefined && undefined.__awaiter) || function (thisArg, 
 
 
 const getWindowsInfo = () => platform_awaiter(void 0, void 0, void 0, function* () {
-    const { stdout: version } = yield exec.getExecOutput('powershell -command "(Get-CimInstance -ClassName Win32_OperatingSystem).Version"', undefined, {
+    const { stdout: version } = yield platform_exec.getExecOutput('powershell -command "(Get-CimInstance -ClassName Win32_OperatingSystem).Version"', undefined, {
         silent: true
     });
-    const { stdout: name } = yield exec.getExecOutput('powershell -command "(Get-CimInstance -ClassName Win32_OperatingSystem).Caption"', undefined, {
+    const { stdout: name } = yield platform_exec.getExecOutput('powershell -command "(Get-CimInstance -ClassName Win32_OperatingSystem).Caption"', undefined, {
         silent: true
     });
     return {
@@ -57324,7 +58332,7 @@ const getWindowsInfo = () => platform_awaiter(void 0, void 0, void 0, function* 
 });
 const getMacOsInfo = () => platform_awaiter(void 0, void 0, void 0, function* () {
     var _a, _b, _c, _d;
-    const { stdout } = yield exec.getExecOutput('sw_vers', undefined, {
+    const { stdout } = yield platform_exec.getExecOutput('sw_vers', undefined, {
         silent: true
     });
     const version = (_b = (_a = stdout.match(/ProductVersion:\s*(.+)/)) === null || _a === void 0 ? void 0 : _a[1]) !== null && _b !== void 0 ? _b : '';
@@ -57335,7 +58343,7 @@ const getMacOsInfo = () => platform_awaiter(void 0, void 0, void 0, function* ()
     };
 });
 const getLinuxInfo = () => platform_awaiter(void 0, void 0, void 0, function* () {
-    const { stdout } = yield exec.getExecOutput('lsb_release', ['-i', '-r', '-s'], {
+    const { stdout } = yield platform_exec.getExecOutput('lsb_release', ['-i', '-r', '-s'], {
         silent: true
     });
     const [name, version] = stdout.trim().split('\n');
@@ -57344,11 +58352,11 @@ const getLinuxInfo = () => platform_awaiter(void 0, void 0, void 0, function* ()
         version
     };
 });
-const platform = external_os_namespaceObject.platform();
-const arch = external_os_namespaceObject.arch();
-const isWindows = platform === 'win32';
-const isMacOS = platform === 'darwin';
-const isLinux = platform === 'linux';
+const platform = __WEBPACK_EXTERNAL_MODULE_os_default__.platform();
+const arch = __WEBPACK_EXTERNAL_MODULE_os_default__.arch();
+const isWindows = (/* unused pure expression or super */ null && (platform === 'win32'));
+const isMacOS = (/* unused pure expression or super */ null && (platform === 'darwin'));
+const isLinux = (/* unused pure expression or super */ null && (platform === 'linux'));
 function getDetails() {
     return platform_awaiter(this, void 0, void 0, function* () {
         return Object.assign(Object.assign({}, (yield (isWindows
@@ -57363,7 +58371,15 @@ function getDetails() {
     });
 }
 //# sourceMappingURL=platform.js.map
-;// CONCATENATED MODULE: ./node_modules/@actions/core/lib/core.js
+;// ./node_modules/@actions/core/lib/core.js
+/* unused harmony import specifier */ var core_issueCommand;
+/* unused harmony import specifier */ var core_issue;
+/* unused harmony import specifier */ var core_issueFileCommand;
+/* unused harmony import specifier */ var core_prepareKeyValueMessage;
+/* unused harmony import specifier */ var core_toCommandValue;
+/* unused harmony import specifier */ var core_toCommandProperties;
+/* unused harmony import specifier */ var core_path;
+/* unused harmony import specifier */ var core_OidcClient;
 var core_awaiter = (undefined && undefined.__awaiter) || function (thisArg, _arguments, P, generator) {
     function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
     return new (P || (P = Promise))(function (resolve, reject) {
@@ -57403,13 +58419,13 @@ var ExitCode;
  */
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 function exportVariable(name, val) {
-    const convertedVal = toCommandValue(val);
+    const convertedVal = core_toCommandValue(val);
     process.env[name] = convertedVal;
     const filePath = process.env['GITHUB_ENV'] || '';
     if (filePath) {
-        return issueFileCommand('ENV', prepareKeyValueMessage(name, val));
+        return core_issueFileCommand('ENV', core_prepareKeyValueMessage(name, val));
     }
-    issueCommand('set-env', { name }, convertedVal);
+    core_issueCommand('set-env', { name }, convertedVal);
 }
 /**
  * Registers a secret which will get masked from logs
@@ -57441,7 +58457,7 @@ function exportVariable(name, val) {
  * ```
  */
 function core_setSecret(secret) {
-    issueCommand('add-mask', {}, secret);
+    core_issueCommand('add-mask', {}, secret);
 }
 /**
  * Prepends inputPath to the PATH (for this action and future actions)
@@ -57450,12 +58466,12 @@ function core_setSecret(secret) {
 function addPath(inputPath) {
     const filePath = process.env['GITHUB_PATH'] || '';
     if (filePath) {
-        issueFileCommand('PATH', inputPath);
+        core_issueFileCommand('PATH', inputPath);
     }
     else {
-        issueCommand('add-path', {}, inputPath);
+        core_issueCommand('add-path', {}, inputPath);
     }
-    process.env['PATH'] = `${inputPath}${path.delimiter}${process.env['PATH']}`;
+    process.env['PATH'] = `${inputPath}${core_path.delimiter}${process.env['PATH']}`;
 }
 /**
  * Gets the value of an input.
@@ -57524,10 +58540,10 @@ function getBooleanInput(name, options) {
 function setOutput(name, value) {
     const filePath = process.env['GITHUB_OUTPUT'] || '';
     if (filePath) {
-        return file_command_issueFileCommand('OUTPUT', file_command_prepareKeyValueMessage(name, value));
+        return issueFileCommand('OUTPUT', prepareKeyValueMessage(name, value));
     }
-    process.stdout.write(external_os_namespaceObject.EOL);
-    command_issueCommand('set-output', { name }, utils_toCommandValue(value));
+    process.stdout.write(__WEBPACK_EXTERNAL_MODULE_os_EOL__);
+    issueCommand('set-output', { name }, toCommandValue(value));
 }
 /**
  * Enables or disables the echoing of commands into stdout for the rest of the step.
@@ -57535,7 +58551,7 @@ function setOutput(name, value) {
  *
  */
 function setCommandEcho(enabled) {
-    issue('echo', enabled ? 'on' : 'off');
+    core_issue('echo', enabled ? 'on' : 'off');
 }
 //-----------------------------------------------------------------------
 // Results
@@ -57563,7 +58579,7 @@ function isDebug() {
  * @param message debug message
  */
 function core_debug(message) {
-    command_issueCommand('debug', {}, message);
+    issueCommand('debug', {}, message);
 }
 /**
  * Adds an error issue
@@ -57571,7 +58587,7 @@ function core_debug(message) {
  * @param properties optional properties to add to the annotation.
  */
 function core_error(message, properties = {}) {
-    command_issueCommand('error', utils_toCommandProperties(properties), message instanceof Error ? message.toString() : message);
+    issueCommand('error', toCommandProperties(properties), message instanceof Error ? message.toString() : message);
 }
 /**
  * Adds a warning issue
@@ -57579,7 +58595,7 @@ function core_error(message, properties = {}) {
  * @param properties optional properties to add to the annotation.
  */
 function warning(message, properties = {}) {
-    command_issueCommand('warning', utils_toCommandProperties(properties), message instanceof Error ? message.toString() : message);
+    issueCommand('warning', toCommandProperties(properties), message instanceof Error ? message.toString() : message);
 }
 /**
  * Adds a notice issue
@@ -57587,14 +58603,14 @@ function warning(message, properties = {}) {
  * @param properties optional properties to add to the annotation.
  */
 function notice(message, properties = {}) {
-    issueCommand('notice', toCommandProperties(properties), message instanceof Error ? message.toString() : message);
+    core_issueCommand('notice', core_toCommandProperties(properties), message instanceof Error ? message.toString() : message);
 }
 /**
  * Writes info to log with console.log.
  * @param message info message
  */
 function info(message) {
-    process.stdout.write(message + external_os_namespaceObject.EOL);
+    process.stdout.write(message + __WEBPACK_EXTERNAL_MODULE_os_EOL__);
 }
 /**
  * Begin an output group.
@@ -57604,13 +58620,13 @@ function info(message) {
  * @param name The name of the output group
  */
 function startGroup(name) {
-    issue('group', name);
+    core_issue('group', name);
 }
 /**
  * End an output group.
  */
 function endGroup() {
-    issue('endgroup');
+    core_issue('endgroup');
 }
 /**
  * Wrap an asynchronous function call in a group.
@@ -57646,9 +58662,9 @@ function group(name, fn) {
 function saveState(name, value) {
     const filePath = process.env['GITHUB_STATE'] || '';
     if (filePath) {
-        return issueFileCommand('STATE', prepareKeyValueMessage(name, value));
+        return core_issueFileCommand('STATE', core_prepareKeyValueMessage(name, value));
     }
-    issueCommand('save-state', { name }, toCommandValue(value));
+    core_issueCommand('save-state', { name }, core_toCommandValue(value));
 }
 /**
  * Gets the value of an state set by this action's main execution.
@@ -57661,7 +58677,7 @@ function getState(name) {
 }
 function getIDToken(aud) {
     return core_awaiter(this, void 0, void 0, function* () {
-        return yield OidcClient.getIDToken(aud);
+        return yield core_OidcClient.getIDToken(aud);
     });
 }
 /**
@@ -57681,7 +58697,7 @@ function getIDToken(aud) {
  */
 
 //# sourceMappingURL=core.js.map
-;// CONCATENATED MODULE: ./src/git.ts
+;// ./src/git.ts
 /**
  * Git utilities for MCP server diff
  */
@@ -57693,7 +58709,7 @@ function getIDToken(aud) {
 async function getCurrentBranch() {
     let output = "";
     try {
-        await exec_exec("git", ["rev-parse", "--abbrev-ref", "HEAD"], {
+        await exec("git", ["rev-parse", "--abbrev-ref", "HEAD"], {
             silent: true,
             listeners: {
                 stdout: (data) => {
@@ -57744,7 +58760,7 @@ async function determineCompareRef(explicitRef, githubRef) {
 async function findPreviousTag(currentTag) {
     let output = "";
     try {
-        await exec_exec("git", ["tag", "--sort=-v:refname"], {
+        await exec("git", ["tag", "--sort=-v:refname"], {
             silent: true,
             listeners: {
                 stdout: (data) => {
@@ -57768,7 +58784,7 @@ async function findPreviousTag(currentTag) {
  */
 async function getFirstCommit() {
     let output = "";
-    await exec_exec("git", ["rev-list", "--max-parents=0", "HEAD"], {
+    await exec("git", ["rev-list", "--max-parents=0", "HEAD"], {
         silent: true,
         listeners: {
             stdout: (data) => {
@@ -57784,13 +58800,13 @@ async function getFirstCommit() {
 async function findMainBranch() {
     // Try origin/main
     try {
-        await exec_exec("git", ["rev-parse", "--verify", "origin/main"], { silent: true });
+        await exec("git", ["rev-parse", "--verify", "origin/main"], { silent: true });
         return "origin/main";
     }
     catch {
         // Try main
         try {
-            await exec_exec("git", ["rev-parse", "--verify", "main"], { silent: true });
+            await exec("git", ["rev-parse", "--verify", "main"], { silent: true });
             return "main";
         }
         catch {
@@ -57805,7 +58821,7 @@ async function findMainBranch() {
 async function getMergeBase(ref) {
     let output = "";
     try {
-        await exec_exec("git", ["merge-base", "HEAD", ref], {
+        await exec("git", ["merge-base", "HEAD", ref], {
             silent: true,
             listeners: {
                 stdout: (data) => {
@@ -57824,7 +58840,7 @@ async function getMergeBase(ref) {
  */
 async function createWorktree(ref, path) {
     try {
-        await exec_exec("git", ["worktree", "add", "--quiet", path, ref], { silent: true });
+        await exec("git", ["worktree", "add", "--quiet", path, ref], { silent: true });
         return true;
     }
     catch {
@@ -57836,7 +58852,7 @@ async function createWorktree(ref, path) {
  */
 async function removeWorktree(path) {
     try {
-        await exec_exec("git", ["worktree", "remove", "--force", path], { silent: true });
+        await exec("git", ["worktree", "remove", "--force", path], { silent: true });
     }
     catch {
         // Ignore errors
@@ -57846,14 +58862,14 @@ async function removeWorktree(path) {
  * Checkout a ref (fallback if worktree fails)
  */
 async function checkout(ref) {
-    await exec_exec("git", ["checkout", "--quiet", ref], { silent: true });
+    await exec("git", ["checkout", "--quiet", ref], { silent: true });
 }
 /**
  * Checkout previous branch/ref
  */
 async function checkoutPrevious() {
     try {
-        await exec_exec("git", ["checkout", "--quiet", "-"], { silent: true });
+        await exec("git", ["checkout", "--quiet", "-"], { silent: true });
     }
     catch {
         // Ignore errors
@@ -57872,7 +58888,7 @@ async function getRefDisplayName(ref) {
     // Try to find a branch name pointing to this ref
     let output = "";
     try {
-        await exec_exec("git", ["branch", "--points-at", ref, "--format=%(refname:short)"], {
+        await exec("git", ["branch", "--points-at", ref, "--format=%(refname:short)"], {
             silent: true,
             listeners: {
                 stdout: (data) => {
@@ -57896,7 +58912,7 @@ async function getRefDisplayName(ref) {
     // Try to find a tag pointing to this ref
     output = "";
     try {
-        await exec_exec("git", ["tag", "--points-at", ref], {
+        await exec("git", ["tag", "--points-at", ref], {
             silent: true,
             listeners: {
                 stdout: (data) => {
@@ -57915,7 +58931,7 @@ async function getRefDisplayName(ref) {
     // Fall back to short SHA
     output = "";
     try {
-        await exec_exec("git", ["rev-parse", "--short", ref], {
+        await exec("git", ["rev-parse", "--short", ref], {
             silent: true,
             listeners: {
                 stdout: (data) => {
@@ -57930,7 +58946,7 @@ async function getRefDisplayName(ref) {
     }
 }
 
-;// CONCATENATED MODULE: ./node_modules/zod/v4/core/util.js
+;// ./node_modules/zod/v4/core/util.js
 
 // functions
 function assertEqual(val) {
@@ -58025,7 +59041,7 @@ function defineLazy(object, key, getter) {
 function objectClone(obj) {
     return Object.create(Object.getPrototypeOf(obj), Object.getOwnPropertyDescriptors(obj));
 }
-function util_assignProp(target, prop, value) {
+function assignProp(target, prop, value) {
     Object.defineProperty(target, prop, {
         value,
         writable: true,
@@ -58051,7 +59067,7 @@ function deferProp(target, key, getter) {
     Object.defineProperty(target, key, {
         get() {
             const value = getter();
-            util_assignProp(this, key, value);
+            assignProp(this, key, value);
             return value;
         },
         enumerable: true,
@@ -58061,7 +59077,7 @@ function deferProp(target, key, getter) {
 // Writes a settled key. A plain assignment is much cheaper than `defineProperty` and produces the same descriptor, but it runs whatever setter already answers to the key — an accessor this shape deferred, or an inherited one, which `__proto__` has on every object and prototype pollution can add for any name.
 function putProp(target, key, value) {
     if (key in target)
-        util_assignProp(target, key, value);
+        assignProp(target, key, value);
     else
         target[key] = value;
 }
@@ -58251,14 +59267,14 @@ const getParsedType = (data) => {
     }
 };
 const propertyKeyTypes = /* @__PURE__*/ new Set(["string", "number", "symbol"]);
-const primitiveTypes = /* @__PURE__*/ new Set([
+const primitiveTypes = /* @__PURE__*/ (/* unused pure expression or super */ null && (new Set([
     "string",
     "number",
     "bigint",
     "boolean",
     "symbol",
     "undefined",
-]);
+])));
 function escapeRegex(str) {
     return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
@@ -58805,7 +59821,7 @@ function constantCatch(value) {
     return fn;
 }
 
-;// CONCATENATED MODULE: ./node_modules/zod/v4/core/core.js
+;// ./node_modules/zod/v4/core/core.js
 var _a;
 
 /** A special constant with type `never` */
@@ -58948,7 +59964,7 @@ function config(newConfig) {
     return globalConfig;
 }
 
-;// CONCATENATED MODULE: ./node_modules/zod/v4/core/errors.js
+;// ./node_modules/zod/v4/core/errors.js
 
 
 /* Computing the message eagerly is expensive (pretty-printed JSON of all
@@ -59217,7 +60233,7 @@ function prettifyError(error) {
     return lines.join("\n");
 }
 
-;// CONCATENATED MODULE: ./node_modules/zod/v4/core/parse.js
+;// ./node_modules/zod/v4/core/parse.js
 
 
 
@@ -59241,7 +60257,7 @@ const _parse = (_Err) => {
     };
     return fn;
 };
-const parse_parse = /* @__PURE__*/ _parse($ZodRealError);
+const parse = /* @__PURE__*/ _parse($ZodRealError);
 const _parseAsync = (_Err) => {
     const fn = async (schema, value, _ctx, params) => {
         const ctx = _ctx ? { ..._ctx, async: true } : { async: true };
@@ -59257,7 +60273,7 @@ const _parseAsync = (_Err) => {
     };
     return fn;
 };
-const parse_parseAsync = /* @__PURE__*/ _parseAsync($ZodRealError);
+const parseAsync = /* @__PURE__*/ _parseAsync($ZodRealError);
 const _safeParse = (_Err) => (schema, value, _ctx) => {
     const ctx = _ctx ? { ..._ctx, async: false } : { async: false };
     const result = schema._zod.run({ value, issues: [] }, ctx);
@@ -59394,7 +60410,9 @@ const _safeDecodeAsync = (_Err) => async (schema, value, _ctx) => {
 };
 const safeDecodeAsync = /* @__PURE__*/ _safeDecodeAsync($ZodRealError);
 
-;// CONCATENATED MODULE: ./node_modules/@modelcontextprotocol/sdk/dist/esm/server/zod-compat.js
+;// ./node_modules/@modelcontextprotocol/sdk/dist/esm/server/zod-compat.js
+/* unused harmony import specifier */ var z3rt;
+/* unused harmony import specifier */ var z4mini;
 // zod-compat.ts
 // ----------------------------------------------------
 // Unified types + helpers to accept Zod v3 and v4 (Mini)
@@ -59402,7 +60420,7 @@ const safeDecodeAsync = /* @__PURE__*/ _safeDecodeAsync($ZodRealError);
 
 
 // --- Runtime detection ---
-function zod_compat_isZ4Schema(s) {
+function isZ4Schema(s) {
     // Present on Zod 4 (Classic & Mini) schemas; absent on Zod 3
     const schema = s;
     return !!schema._zod;
@@ -59412,8 +60430,8 @@ function objectFromShape(shape) {
     const values = Object.values(shape);
     if (values.length === 0)
         return z4mini.object({}); // default to v4 Mini
-    const allV4 = values.every(zod_compat_isZ4Schema);
-    const allV3 = values.every(s => !zod_compat_isZ4Schema(s));
+    const allV4 = values.every(isZ4Schema);
+    const allV3 = values.every(s => !isZ4Schema(s));
     if (allV4)
         return z4mini.object(shape);
     if (allV3)
@@ -59422,7 +60440,7 @@ function objectFromShape(shape) {
 }
 // --- Unified parsing ---
 function zod_compat_safeParse(schema, data) {
-    if (zod_compat_isZ4Schema(schema)) {
+    if (isZ4Schema(schema)) {
         // Mini exposes top-level safeParse
         const result = safeParse(schema, data);
         return result;
@@ -59432,7 +60450,7 @@ function zod_compat_safeParse(schema, data) {
     return result;
 }
 async function zod_compat_safeParseAsync(schema, data) {
-    if (zod_compat_isZ4Schema(schema)) {
+    if (isZ4Schema(schema)) {
         // Mini exposes top-level safeParseAsync
         const result = await z4mini.safeParseAsync(schema, data);
         return result;
@@ -59447,7 +60465,7 @@ function getObjectShape(schema) {
         return undefined;
     // Zod v3 exposes `.shape`; Zod v4 keeps the shape on `_zod.def.shape`
     let rawShape;
-    if (zod_compat_isZ4Schema(schema)) {
+    if (isZ4Schema(schema)) {
         const v4Schema = schema;
         rawShape = v4Schema._zod?.def?.shape;
     }
@@ -59499,7 +60517,7 @@ function normalizeObjectSchema(schema) {
     }
     // If we get here, it should be an AnySchema (not a raw shape)
     // Check if it's already an object schema
-    if (zod_compat_isZ4Schema(schema)) {
+    if (isZ4Schema(schema)) {
         // Check if it's a v4 object
         const v4Schema = schema;
         const def = v4Schema._zod?.def;
@@ -59578,7 +60596,7 @@ function getSchemaDescription(schema) {
  * Works with both Zod v3 and v4.
  */
 function isSchemaOptional(schema) {
-    if (zod_compat_isZ4Schema(schema)) {
+    if (isZ4Schema(schema)) {
         const v4Schema = schema;
         return v4Schema._zod?.def?.type === 'optional';
     }
@@ -59595,7 +60613,7 @@ function isSchemaOptional(schema) {
  * Returns undefined if the schema is not a literal or the value cannot be determined.
  */
 function getLiteralValue(schema) {
-    if (zod_compat_isZ4Schema(schema)) {
+    if (isZ4Schema(schema)) {
         const v4Schema = schema;
         const def = v4Schema._zod?.def;
         if (def) {
@@ -59623,7 +60641,7 @@ function getLiteralValue(schema) {
     return undefined;
 }
 //# sourceMappingURL=zod-compat.js.map
-;// CONCATENATED MODULE: ./node_modules/zod/v4/core/memoizer.js
+;// ./node_modules/zod/v4/core/memoizer.js
 
 class $ZodCyclicError extends Error {
     constructor() {
@@ -59936,7 +60954,8 @@ function isBackEdge(ctx, value) {
     return backEdges !== undefined && isRef(value) && backEdges.has(value);
 }
 
-;// CONCATENATED MODULE: ./node_modules/zod/v4/core/regexes.js
+;// ./node_modules/zod/v4/core/regexes.js
+/* unused harmony import specifier */ var util;
 
 /**
  * @deprecated CUID v1 is deprecated by its authors due to information leakage
@@ -60094,7 +61113,9 @@ const sha512_hex = /^[0-9a-fA-F]{128}$/;
 const sha512_base64 = /*@__PURE__*/ (/* unused pure expression or super */ null && (fixedBase64(86, "==")));
 const sha512_base64url = /*@__PURE__*/ (/* unused pure expression or super */ null && (fixedBase64url(86)));
 
-;// CONCATENATED MODULE: ./node_modules/zod/v4/core/checks.js
+;// ./node_modules/zod/v4/core/checks.js
+/* unused harmony import specifier */ var core;
+/* unused harmony import specifier */ var checks_util;
 // import { $ZodType } from "./schemas.js";
 
 
@@ -60108,7 +61129,7 @@ const $ZodCheck = /*@__PURE__*/ $constructor("$ZodCheck", (inst, def) => {
 /** Default `when` for size-based checks: run only on non-nullish values with a `size`. */
 const _whenHasSize = (payload) => {
     const val = payload.value;
-    return !util.nullish(val) && val.size !== undefined;
+    return !checks_util.nullish(val) && val.size !== undefined;
 };
 /** Default `when` for length-based checks: run only on non-nullish values with a `length`. */
 const _whenHasLength = (payload) => {
@@ -60271,7 +61292,7 @@ const $ZodCheckNumberFormat = /*@__PURE__*/ $constructor("$ZodCheckNumberFormat"
 });
 const $ZodCheckBigIntFormat = /*@__PURE__*/ (/* unused pure expression or super */ null && (core.$constructor("$ZodCheckBigIntFormat", (inst, def) => {
     $ZodCheck.init(inst, def); // no format checks
-    const [minimum, maximum] = util.BIGINT_FORMAT_RANGES[def.format];
+    const [minimum, maximum] = checks_util.BIGINT_FORMAT_RANGES[def.format];
     inst._zod.check = (payload) => {
         const input = payload.value;
         if (input < minimum) {
@@ -60308,7 +61329,7 @@ const $ZodCheckMaxSize = /*@__PURE__*/ (/* unused pure expression or super */ nu
         if (size <= def.maximum)
             return;
         payload.issues.push({
-            origin: util.getSizableOrigin(input),
+            origin: checks_util.getSizableOrigin(input),
             code: "too_big",
             maximum: def.maximum,
             inclusive: true,
@@ -60328,7 +61349,7 @@ const $ZodCheckMinSize = /*@__PURE__*/ (/* unused pure expression or super */ nu
         if (size >= def.minimum)
             return;
         payload.issues.push({
-            origin: util.getSizableOrigin(input),
+            origin: checks_util.getSizableOrigin(input),
             code: "too_small",
             minimum: def.minimum,
             inclusive: true,
@@ -60349,7 +61370,7 @@ const $ZodCheckSizeEquals = /*@__PURE__*/ (/* unused pure expression or super */
             return;
         const tooBig = size > def.size;
         payload.issues.push({
-            origin: util.getSizableOrigin(input),
+            origin: checks_util.getSizableOrigin(input),
             ...(tooBig ? { code: "too_big", maximum: def.size } : { code: "too_small", minimum: def.size }),
             inclusive: true,
             exact: true,
@@ -60542,7 +61563,7 @@ const $ZodCheckEndsWith = /*@__PURE__*/ $constructor("$ZodCheckEndsWith", (inst,
 ///////////////////////////////////
 function handleCheckPropertyResult(result, payload, property) {
     if (result.issues.length) {
-        payload.issues.push(...prefixIssues(property, result.issues));
+        payload.issues.push(...checks_util.prefixIssues(property, result.issues));
     }
 }
 const $ZodCheckProperty = /*@__PURE__*/ (/* unused pure expression or super */ null && (core.$constructor("$ZodCheckProperty", (inst, def) => {
@@ -60559,9 +61580,9 @@ const $ZodCheckProperty = /*@__PURE__*/ (/* unused pure expression or super */ n
         return;
     };
 })));
-const $ZodCheckProperties = /*@__PURE__*/ $constructor("$ZodCheckProperties", (inst, def) => {
+const $ZodCheckProperties = /*@__PURE__*/ (/* unused pure expression or super */ null && (core.$constructor("$ZodCheckProperties", (inst, def) => {
     $ZodCheck.init(inst, def);
-    hide(inst, Symbol.iterator, function* () {
+    checks_util.hide(inst, Symbol.iterator, function* () {
         yield inst;
     });
     // key and schema snapshotted together: reading one live and the other cached lets a later mutation of the caller's shape object pair a stale key with a missing schema
@@ -60589,7 +61610,7 @@ const $ZodCheckProperties = /*@__PURE__*/ $constructor("$ZodCheckProperties", (i
             return Promise.all(proms).then(() => undefined);
         return undefined;
     };
-});
+})));
 const $ZodCheckMimeType = /*@__PURE__*/ (/* unused pure expression or super */ null && (core.$constructor("$ZodCheckMimeType", (inst, def) => {
     $ZodCheck.init(inst, def);
     const mimeSet = new Set(def.mime);
@@ -60612,7 +61633,7 @@ const $ZodCheckOverwrite = /*@__PURE__*/ $constructor("$ZodCheckOverwrite", (ins
     };
 });
 
-;// CONCATENATED MODULE: ./node_modules/zod/v4/core/doc.js
+;// ./node_modules/zod/v4/core/doc.js
 class Doc {
     constructor(args = [], closed = {}) {
         this.content = [];
@@ -60652,14 +61673,20 @@ class Doc {
     }
 }
 
-;// CONCATENATED MODULE: ./node_modules/zod/v4/core/versions.js
+;// ./node_modules/zod/v4/core/versions.js
 const version = {
     major: 4,
     minor: 6,
     patch: 7,
 };
 
-;// CONCATENATED MODULE: ./node_modules/zod/v4/core/schemas.js
+;// ./node_modules/zod/v4/core/schemas.js
+/* unused harmony import specifier */ var checks;
+/* unused harmony import specifier */ var schemas_core;
+/* unused harmony import specifier */ var schemas_parse;
+/* unused harmony import specifier */ var schemas_parseAsync;
+/* unused harmony import specifier */ var regexes;
+/* unused harmony import specifier */ var schemas_util;
 
 
 
@@ -61068,7 +62095,7 @@ const $ZodIPv6 = /*@__PURE__*/ $constructor("$ZodIPv6", (inst, def) => {
         }
     };
 });
-const $ZodMAC = /*@__PURE__*/ (/* unused pure expression or super */ null && (core.$constructor("$ZodMAC", (inst, def) => {
+const $ZodMAC = /*@__PURE__*/ (/* unused pure expression or super */ null && (schemas_core.$constructor("$ZodMAC", (inst, def) => {
     def.pattern ?? (def.pattern = regexes.mac(def.delimiter));
     $ZodStringFormat.init(inst, def);
 })));
@@ -61188,7 +62215,7 @@ function isValidCreditCard(input) {
         return false;
     return isLuhnAlgo(input.replace(CC_SANITIZE, ""));
 }
-const $ZodCreditCard = /*@__PURE__*/ (/* unused pure expression or super */ null && (core.$constructor("$ZodCreditCard", (inst, def) => {
+const $ZodCreditCard = /*@__PURE__*/ (/* unused pure expression or super */ null && (schemas_core.$constructor("$ZodCreditCard", (inst, def) => {
     // Shape only — the Luhn check below is not expressible as a pattern, so consumers of `pattern` (JSON Schema, template literals) get the length and separator rules alone.
     def.pattern ?? (def.pattern = regexes.creditCard);
     $ZodStringFormat.init(inst, def);
@@ -61224,7 +62251,7 @@ function isValidIBAN(input) {
         return false;
     return isIso7064Mod97(input);
 }
-const $ZodIBAN = /*@__PURE__*/ (/* unused pure expression or super */ null && (core.$constructor("$ZodIBAN", (inst, def) => {
+const $ZodIBAN = /*@__PURE__*/ (/* unused pure expression or super */ null && (schemas_core.$constructor("$ZodIBAN", (inst, def) => {
     // shape only — checksum is not expressible as a pattern
     def.pattern ?? (def.pattern = regexes.iban);
     $ZodStringFormat.init(inst, def);
@@ -61277,7 +62304,7 @@ const $ZodJWT = /*@__PURE__*/ $constructor("$ZodJWT", (inst, def) => {
         });
     };
 });
-const $ZodCustomStringFormat = /*@__PURE__*/ (/* unused pure expression or super */ null && (core.$constructor("$ZodCustomStringFormat", (inst, def) => {
+const $ZodCustomStringFormat = /*@__PURE__*/ (/* unused pure expression or super */ null && (schemas_core.$constructor("$ZodCustomStringFormat", (inst, def) => {
     $ZodStringFormat.init(inst, def);
     inst._zod.check = (payload) => {
         if (def.fn(payload.value))
@@ -61346,9 +62373,9 @@ const $ZodBoolean = /*@__PURE__*/ $constructor("$ZodBoolean", (inst, def) => {
         return payload;
     };
 });
-const $ZodBigInt = /*@__PURE__*/ $constructor("$ZodBigInt", (inst, def) => {
+const $ZodBigInt = /*@__PURE__*/ (/* unused pure expression or super */ null && (schemas_core.$constructor("$ZodBigInt", (inst, def) => {
     $ZodType.init(inst, def);
-    inst._zod.pattern = bigint;
+    inst._zod.pattern = regexes.bigint;
     inst._zod.parse = (payload, _ctx) => {
         if (def.coerce)
             try {
@@ -61365,12 +62392,12 @@ const $ZodBigInt = /*@__PURE__*/ $constructor("$ZodBigInt", (inst, def) => {
         });
         return payload;
     };
-});
-const $ZodBigIntFormat = /*@__PURE__*/ (/* unused pure expression or super */ null && (core.$constructor("$ZodBigIntFormat", (inst, def) => {
+})));
+const $ZodBigIntFormat = /*@__PURE__*/ (/* unused pure expression or super */ null && (schemas_core.$constructor("$ZodBigIntFormat", (inst, def) => {
     checks.$ZodCheckBigIntFormat.init(inst, def);
     $ZodBigInt.init(inst, def); // no format checks
 })));
-const $ZodSymbol = /*@__PURE__*/ (/* unused pure expression or super */ null && (core.$constructor("$ZodSymbol", (inst, def) => {
+const $ZodSymbol = /*@__PURE__*/ (/* unused pure expression or super */ null && (schemas_core.$constructor("$ZodSymbol", (inst, def) => {
     $ZodType.init(inst, def);
     inst._zod.parse = (payload, _ctx) => {
         const input = payload.value;
@@ -61385,7 +62412,7 @@ const $ZodSymbol = /*@__PURE__*/ (/* unused pure expression or super */ null && 
         return payload;
     };
 })));
-const $ZodUndefined = /*@__PURE__*/ (/* unused pure expression or super */ null && (core.$constructor("$ZodUndefined", (inst, def) => {
+const $ZodUndefined = /*@__PURE__*/ (/* unused pure expression or super */ null && (schemas_core.$constructor("$ZodUndefined", (inst, def) => {
     $ZodType.init(inst, def);
     inst._zod.pattern = regexes.undefined;
     inst._zod.values = new Set([undefined]);
@@ -61439,7 +62466,7 @@ const $ZodNever = /*@__PURE__*/ $constructor("$ZodNever", (inst, def) => {
         return payload;
     };
 });
-const $ZodVoid = /*@__PURE__*/ (/* unused pure expression or super */ null && (core.$constructor("$ZodVoid", (inst, def) => {
+const $ZodVoid = /*@__PURE__*/ (/* unused pure expression or super */ null && (schemas_core.$constructor("$ZodVoid", (inst, def) => {
     $ZodType.init(inst, def);
     inst._zod.parse = (payload, _ctx) => {
         const input = payload.value;
@@ -61454,7 +62481,7 @@ const $ZodVoid = /*@__PURE__*/ (/* unused pure expression or super */ null && (c
         return payload;
     };
 })));
-const $ZodDate = /*@__PURE__*/ $constructor("$ZodDate", (inst, def) => {
+const $ZodDate = /*@__PURE__*/ (/* unused pure expression or super */ null && (schemas_core.$constructor("$ZodDate", (inst, def) => {
     $ZodType.init(inst, def);
     inst._zod.parse = (payload, _ctx) => {
         if (def.coerce) {
@@ -61477,7 +62504,7 @@ const $ZodDate = /*@__PURE__*/ $constructor("$ZodDate", (inst, def) => {
         });
         return payload;
     };
-});
+})));
 // an oversized container fails its leading size checks before any element is parsed
 function capSize(inst, size) {
     const caps = sizeCaps(inst._zod.def.checks);
@@ -61687,7 +62714,7 @@ const $ZodObject = /*@__PURE__*/ $constructor("$ZodObject", (inst, def) => {
             const field = shape[key]._zod;
             if (field.values) {
                 if (!Object.prototype.hasOwnProperty.call(propValues, key)) {
-                    util_assignProp(propValues, key, new Set());
+                    assignProp(propValues, key, new Set());
                 }
                 for (const v of field.values)
                     propValues[key].add(v);
@@ -61968,7 +62995,7 @@ function handleExclusiveUnionResults(results, final, inst, ctx) {
             code: "invalid_union",
             input: final.value,
             inst,
-            errors: results.map((result) => result.issues.map((iss) => util.finalizeIssue(iss, ctx, core.config()))),
+            errors: results.map((result) => result.issues.map((iss) => schemas_util.finalizeIssue(iss, ctx, schemas_core.config()))),
         });
     }
     else {
@@ -61984,7 +63011,7 @@ function handleExclusiveUnionResults(results, final, inst, ctx) {
     }
     return final;
 }
-const $ZodXor = /*@__PURE__*/ (/* unused pure expression or super */ null && (core.$constructor("$ZodXor", (inst, def) => {
+const $ZodXor = /*@__PURE__*/ (/* unused pure expression or super */ null && (schemas_core.$constructor("$ZodXor", (inst, def) => {
     $ZodUnion.init(inst, def);
     def.inclusive = false;
     const first = def.options.length === 1 ? def.options[0]._zod.run : null;
@@ -62064,7 +63091,7 @@ $constructor("$ZodDiscriminatedUnion", (inst, def) => {
                 undefinedCount++;
             for (const [k, v] of Object.entries(pv)) {
                 if (!Object.prototype.hasOwnProperty.call(propValues, k)) {
-                    util_assignProp(propValues, k, new Set());
+                    assignProp(propValues, k, new Set());
                 }
                 for (const val of v) {
                     propValues[k].add(val);
@@ -62240,10 +63267,10 @@ function handleIntersectionResults(result, left, right) {
     result.value = merged.data;
     return result;
 }
-const $ZodTuple = /*@__PURE__*/ $constructor("$ZodTuple", (inst, def) => {
+const $ZodTuple = /*@__PURE__*/ (/* unused pure expression or super */ null && (schemas_core.$constructor("$ZodTuple", (inst, def) => {
     $ZodType.init(inst, def);
     const items = def.items;
-    const memo = globalConfig.memoizer;
+    const memo = schemas_core.globalConfig.memoizer;
     memo?.attach(inst);
     inst._zod.parse = (payload, ctx) => {
         const input = payload.value;
@@ -62298,7 +63325,7 @@ const $ZodTuple = /*@__PURE__*/ $constructor("$ZodTuple", (inst, def) => {
             else {
                 itemResults[i] = r;
                 if (abortEarly && !itemAborted && r.issues.length)
-                    itemAborted = aborted(r);
+                    itemAborted = schemas_util.aborted(r);
             }
         }
         // sound because rest is non-empty exactly when every fixed index is present, the one case handleTupleResults cannot discard an item's issues
@@ -62308,7 +63335,7 @@ const $ZodTuple = /*@__PURE__*/ $constructor("$ZodTuple", (inst, def) => {
             let seen = payload.issues.length;
             for (const el of rest) {
                 if (abortEarly && payload.issues.length !== seen) {
-                    if (aborted(payload, seen))
+                    if (schemas_util.aborted(payload, seen))
                         break;
                     seen = payload.issues.length;
                 }
@@ -62327,7 +63354,7 @@ const $ZodTuple = /*@__PURE__*/ $constructor("$ZodTuple", (inst, def) => {
         }
         return handleTupleResults(itemResults, payload, items, input, optoutStart);
     };
-});
+})));
 function getTupleOptStart(items, key) {
     for (let i = items.length - 1; i >= 0; i--) {
         // optin is a three-rung ladder so any rung above `undefined` permits an absent slot; optout stays two-valued.
@@ -62339,7 +63366,7 @@ function getTupleOptStart(items, key) {
 }
 function handleTupleResult(result, final, index) {
     if (result.issues.length) {
-        final.issues.push(...prefixIssues(index, result.issues));
+        final.issues.push(...schemas_util.prefixIssues(index, result.issues));
     }
     final.value[index] = result.value;
 }
@@ -62358,7 +63385,7 @@ function handleTupleResults(itemResults, final, items, input, optoutStart) {
                 final.value.length = i;
                 break;
             }
-            final.issues.push(...prefixIssues(i, r.issues));
+            final.issues.push(...schemas_util.prefixIssues(i, r.issues));
         }
         final.value[i] = r.value;
     }
@@ -62548,9 +63575,9 @@ const $ZodRecord = /*@__PURE__*/ $constructor("$ZodRecord", (inst, def) => {
         return payload;
     };
 });
-const $ZodMap = /*@__PURE__*/ (/* unused pure expression or super */ null && (core.$constructor("$ZodMap", (inst, def) => {
+const $ZodMap = /*@__PURE__*/ (/* unused pure expression or super */ null && (schemas_core.$constructor("$ZodMap", (inst, def) => {
     $ZodType.init(inst, def);
-    const memo = core.globalConfig.memoizer;
+    const memo = schemas_core.globalConfig.memoizer;
     memo?.attach(inst);
     inst._zod.parse = (payload, ctx) => {
         const input = payload.value;
@@ -62569,7 +63596,7 @@ const $ZodMap = /*@__PURE__*/ (/* unused pure expression or super */ null && (co
         let seen = payload.issues.length;
         for (const [key, value] of input) {
             if (abortEarly && payload.issues.length !== seen) {
-                if (util.aborted(payload, seen))
+                if (schemas_util.aborted(payload, seen))
                     break;
                 seen = payload.issues.length;
             }
@@ -62592,8 +63619,8 @@ const $ZodMap = /*@__PURE__*/ (/* unused pure expression or super */ null && (co
 })));
 function handleMapResult(keyResult, valueResult, final, key, input, inst, ctx) {
     if (keyResult.issues.length) {
-        if (util.propertyKeyTypes.has(typeof key)) {
-            final.issues.push(...util.prefixIssues(key, keyResult.issues));
+        if (schemas_util.propertyKeyTypes.has(typeof key)) {
+            final.issues.push(...schemas_util.prefixIssues(key, keyResult.issues));
         }
         else {
             final.issues.push({
@@ -62601,13 +63628,13 @@ function handleMapResult(keyResult, valueResult, final, key, input, inst, ctx) {
                 origin: "map",
                 input,
                 inst,
-                issues: keyResult.issues.map((iss) => util.finalizeIssue(iss, ctx, core.config())),
+                issues: keyResult.issues.map((iss) => schemas_util.finalizeIssue(iss, ctx, schemas_core.config())),
             });
         }
     }
     if (valueResult.issues.length) {
-        if (util.propertyKeyTypes.has(typeof key)) {
-            final.issues.push(...util.prefixIssues(key, valueResult.issues));
+        if (schemas_util.propertyKeyTypes.has(typeof key)) {
+            final.issues.push(...schemas_util.prefixIssues(key, valueResult.issues));
         }
         else {
             final.issues.push({
@@ -62616,15 +63643,15 @@ function handleMapResult(keyResult, valueResult, final, key, input, inst, ctx) {
                 input,
                 inst,
                 key: key,
-                issues: valueResult.issues.map((iss) => util.finalizeIssue(iss, ctx, core.config())),
+                issues: valueResult.issues.map((iss) => schemas_util.finalizeIssue(iss, ctx, schemas_core.config())),
             });
         }
     }
     final.value.set(keyResult.value, valueResult.value);
 }
-const $ZodSet = /*@__PURE__*/ (/* unused pure expression or super */ null && (core.$constructor("$ZodSet", (inst, def) => {
+const $ZodSet = /*@__PURE__*/ (/* unused pure expression or super */ null && (schemas_core.$constructor("$ZodSet", (inst, def) => {
     $ZodType.init(inst, def);
-    const memo = core.globalConfig.memoizer;
+    const memo = schemas_core.globalConfig.memoizer;
     memo?.attach(inst);
     inst._zod.parse = (payload, ctx) => {
         const input = payload.value;
@@ -62643,7 +63670,7 @@ const $ZodSet = /*@__PURE__*/ (/* unused pure expression or super */ null && (co
         let seen = payload.issues.length;
         for (const item of input) {
             if (abortEarly && payload.issues.length !== seen) {
-                if (util.aborted(payload, seen))
+                if (schemas_util.aborted(payload, seen))
                     break;
                 seen = payload.issues.length;
             }
@@ -62717,7 +63744,7 @@ const $ZodLiteral = /*@__PURE__*/ $constructor("$ZodLiteral", (inst, def) => {
         return payload;
     };
 });
-const $ZodFile = /*@__PURE__*/ (/* unused pure expression or super */ null && (core.$constructor("$ZodFile", (inst, def) => {
+const $ZodFile = /*@__PURE__*/ (/* unused pure expression or super */ null && (schemas_core.$constructor("$ZodFile", (inst, def) => {
     $ZodType.init(inst, def);
     inst._zod.parse = (payload, _ctx) => {
         const input = payload.value;
@@ -62888,11 +63915,11 @@ function handleNonOptionalResult(payload, inst) {
     }
     return payload;
 }
-const $ZodSuccess = /*@__PURE__*/ (/* unused pure expression or super */ null && (core.$constructor("$ZodSuccess", (inst, def) => {
+const $ZodSuccess = /*@__PURE__*/ (/* unused pure expression or super */ null && (schemas_core.$constructor("$ZodSuccess", (inst, def) => {
     $ZodType.init(inst, def);
     inst._zod.parse = (payload, ctx) => {
         if (ctx.direction === "backward") {
-            throw new core.$ZodEncodeError("ZodSuccess");
+            throw new schemas_core.$ZodEncodeError("ZodSuccess");
         }
         const result = def.innerType._zod.run(payload, ctx);
         if (result instanceof Promise) {
@@ -62941,7 +63968,7 @@ const $ZodCatch = /*@__PURE__*/ $constructor("$ZodCatch", (inst, def) => {
         return handleCatchResult(payload, result, def, ctx);
     };
 });
-const $ZodNaN = /*@__PURE__*/ (/* unused pure expression or super */ null && (core.$constructor("$ZodNaN", (inst, def) => {
+const $ZodNaN = /*@__PURE__*/ (/* unused pure expression or super */ null && (schemas_core.$constructor("$ZodNaN", (inst, def) => {
     $ZodType.init(inst, def);
     inst._zod.parse = (payload, _ctx) => {
         if (typeof payload.value !== "number" || !Number.isNaN(payload.value)) {
@@ -62986,12 +64013,12 @@ function handlePipeResult(left, next, ctx) {
     }
     return next._zod.run({ value: left.value, issues: left.issues }, ctx);
 }
-const $ZodCodec = /*@__PURE__*/ (/* unused pure expression or super */ null && (core.$constructor("$ZodCodec", (inst, def) => {
+const $ZodCodec = /*@__PURE__*/ (/* unused pure expression or super */ null && (schemas_core.$constructor("$ZodCodec", (inst, def) => {
     $ZodType.init(inst, def);
-    util.defineLazyInternal(inst, "values", (zod) => zod.def.in._zod.values);
-    util.defineLazyInternal(inst, "optin", (zod) => zod.def.in._zod.optin);
-    util.defineLazyInternal(inst, "optout", (zod) => zod.def.out._zod.optout);
-    util.defineLazyInternal(inst, "propValues", (zod) => zod.def.in._zod.propValues);
+    schemas_util.defineLazyInternal(inst, "values", (zod) => zod.def.in._zod.values);
+    schemas_util.defineLazyInternal(inst, "optin", (zod) => zod.def.in._zod.optin);
+    schemas_util.defineLazyInternal(inst, "optout", (zod) => zod.def.out._zod.optout);
+    schemas_util.defineLazyInternal(inst, "propValues", (zod) => zod.def.in._zod.propValues);
     inst._zod.parse = (payload, ctx) => {
         const direction = ctx.direction || "forward";
         if (direction === "forward") {
@@ -63105,18 +64132,18 @@ function partPattern(schema) {
         const before = inner._zod.pattern?.source;
         const after = partPattern(inner);
         if (own && before && after && after !== before) {
-            return own.replace(util.cleanRegex(before), () => util.cleanRegex(after));
+            return own.replace(schemas_util.cleanRegex(before), () => schemas_util.cleanRegex(after));
         }
         return own;
     }
     if (def.options) {
         const sources = def.options.map(partPattern);
         if (sources.every(Boolean))
-            return `^(${sources.map((s) => util.cleanRegex(s)).join("|")})$`;
+            return `^(${sources.map((s) => schemas_util.cleanRegex(s)).join("|")})$`;
     }
     return leafPattern(schema);
 }
-const $ZodTemplateLiteral = /*@__PURE__*/ (/* unused pure expression or super */ null && (core.$constructor("$ZodTemplateLiteral", (inst, def) => {
+const $ZodTemplateLiteral = /*@__PURE__*/ (/* unused pure expression or super */ null && (schemas_core.$constructor("$ZodTemplateLiteral", (inst, def) => {
     $ZodType.init(inst, def);
     const regexParts = [];
     for (const part of def.parts) {
@@ -63126,10 +64153,10 @@ const $ZodTemplateLiteral = /*@__PURE__*/ (/* unused pure expression or super */
             if (!source) {
                 throw new Error(`Invalid template literal part, no pattern found: ${[...part._zod.traits].shift()}`);
             }
-            regexParts.push(util.cleanRegex(source));
+            regexParts.push(schemas_util.cleanRegex(source));
         }
-        else if (part === null || util.primitiveTypes.has(typeof part)) {
-            regexParts.push(util.escapeRegex(`${part}`));
+        else if (part === null || schemas_util.primitiveTypes.has(typeof part)) {
+            regexParts.push(schemas_util.escapeRegex(`${part}`));
         }
         else {
             throw new Error(`Invalid template literal part: ${part}`);
@@ -63160,7 +64187,7 @@ const $ZodTemplateLiteral = /*@__PURE__*/ (/* unused pure expression or super */
         return payload;
     };
 })));
-const $ZodFunction = /*@__PURE__*/ (/* unused pure expression or super */ null && (core.$constructor("$ZodFunction", (inst, def) => {
+const $ZodFunction = /*@__PURE__*/ (/* unused pure expression or super */ null && (schemas_core.$constructor("$ZodFunction", (inst, def) => {
     $ZodType.init(inst, def);
     // Defined, not assigned: the classic prototype exposes `_def` as a getter with no setter.
     Object.defineProperty(inst, "_def", { value: def });
@@ -63171,10 +64198,10 @@ const $ZodFunction = /*@__PURE__*/ (/* unused pure expression or super */ null &
         }
         // Defined inline so the closure stays anonymous: binding it to a `const` first names it, which costs 256 bytes per implemented function.
         return Object.defineProperty(function (...args) {
-            const parsedArgs = inst._def.input ? parse(inst._def.input, args) : args;
+            const parsedArgs = inst._def.input ? schemas_parse(inst._def.input, args) : args;
             const result = Reflect.apply(func, this, parsedArgs);
             if (inst._def.output) {
-                return parse(inst._def.output, result);
+                return schemas_parse(inst._def.output, result);
             }
             return result;
         }, "_zod", { value: inst._zod, enumerable: false });
@@ -63184,10 +64211,10 @@ const $ZodFunction = /*@__PURE__*/ (/* unused pure expression or super */ null &
             throw new Error("implementAsync() must be called with a function");
         }
         return Object.defineProperty(async function (...args) {
-            const parsedArgs = inst._def.input ? await parseAsync(inst._def.input, args) : args;
+            const parsedArgs = inst._def.input ? await schemas_parseAsync(inst._def.input, args) : args;
             const result = await Reflect.apply(func, this, parsedArgs);
             if (inst._def.output) {
-                return await parseAsync(inst._def.output, result);
+                return await schemas_parseAsync(inst._def.output, result);
             }
             return result;
         }, "_zod", { value: inst._zod, enumerable: false });
@@ -63241,25 +64268,25 @@ const $ZodFunction = /*@__PURE__*/ (/* unused pure expression or super */ null &
     };
     return inst;
 })));
-const $ZodPromise = /*@__PURE__*/ (/* unused pure expression or super */ null && (core.$constructor("$ZodPromise", (inst, def) => {
+const $ZodPromise = /*@__PURE__*/ (/* unused pure expression or super */ null && (schemas_core.$constructor("$ZodPromise", (inst, def) => {
     $ZodType.init(inst, def);
     inst._zod.parse = (payload, ctx) => {
         return Promise.resolve(payload.value).then((inner) => def.innerType._zod.run({ value: inner, issues: [] }, ctx));
     };
 })));
-const $ZodLazy = /*@__PURE__*/ (/* unused pure expression or super */ null && (core.$constructor("$ZodLazy", (inst, def) => {
+const $ZodLazy = /*@__PURE__*/ (/* unused pure expression or super */ null && (schemas_core.$constructor("$ZodLazy", (inst, def) => {
     $ZodType.init(inst, def);
     // Cache the resolved inner type on the shared `def` so all clones of this lazy (e.g. via `.describe()`/`.meta()`) share the same inner instance, preserving identity for cycle detection on recursive schemas.
-    util.defineLazy(inst._zod, "innerType", () => {
+    schemas_util.defineLazy(inst._zod, "innerType", () => {
         const d = def;
         if (!d._cachedInner)
             d._cachedInner = def.getter();
         return d._cachedInner;
     });
-    util.defineLazyInternal(inst, "pattern", (zod) => zod.innerType?._zod?.pattern);
-    util.defineLazyInternal(inst, "propValues", (zod) => zod.innerType?._zod?.propValues);
-    util.defineLazyInternal(inst, "optin", (zod) => zod.innerType?._zod?.optin ?? undefined);
-    util.defineLazyInternal(inst, "optout", (zod) => zod.innerType?._zod?.optout ?? undefined);
+    schemas_util.defineLazyInternal(inst, "pattern", (zod) => zod.innerType?._zod?.pattern);
+    schemas_util.defineLazyInternal(inst, "propValues", (zod) => zod.innerType?._zod?.propValues);
+    schemas_util.defineLazyInternal(inst, "optin", (zod) => zod.innerType?._zod?.optin ?? undefined);
+    schemas_util.defineLazyInternal(inst, "optout", (zod) => zod.innerType?._zod?.optout ?? undefined);
     inst._zod.parse = (payload, ctx) => {
         const inner = inst._zod.innerType;
         return inner._zod.run(payload, ctx);
@@ -63297,7 +64324,7 @@ function handleRefineResult(result, payload, input, inst) {
     }
 }
 
-;// CONCATENATED MODULE: ./node_modules/zod/v4/core/registries.js
+;// ./node_modules/zod/v4/core/registries.js
 var registries_a;
 const $output = /*@__PURE__*/ (/* unused pure expression or super */ null && (Symbol("ZodOutput")));
 const $input = /*@__PURE__*/ (/* unused pure expression or super */ null && (Symbol("ZodInput")));
@@ -63350,7 +64377,10 @@ function registry() {
 (registries_a = globalThis).__zod_globalRegistry ?? (registries_a.__zod_globalRegistry = registry());
 const globalRegistry = globalThis.__zod_globalRegistry;
 
-;// CONCATENATED MODULE: ./node_modules/zod/v4/core/api.js
+;// ./node_modules/zod/v4/core/api.js
+/* unused harmony import specifier */ var api_checks;
+/* unused harmony import specifier */ var schemas;
+/* unused harmony import specifier */ var api_util;
 
 
 
@@ -63366,7 +64396,7 @@ function _string(Class, params) {
 }
 // @__NO_SIDE_EFFECTS__
 function _coercedString(Class, params) {
-    return new Class(snapshotChecks({ type: "string", coerce: true, ...util.normalizeParams(params) }));
+    return new Class(snapshotChecks({ type: "string", coerce: true, ...api_util.normalizeParams(params) }));
 }
 // @__NO_SIDE_EFFECTS__
 function _email(Class, params) {
@@ -63543,7 +64573,7 @@ function _mac(Class, params) {
         format: "mac",
         check: "string_format",
         abort: false,
-        ...util.normalizeParams(params),
+        ...api_util.normalizeParams(params),
     });
 }
 // @__NO_SIDE_EFFECTS__
@@ -63603,7 +64633,7 @@ function _creditCard(Class, params) {
         format: "credit_card",
         check: "string_format",
         abort: false,
-        ...util.normalizeParams(params),
+        ...api_util.normalizeParams(params),
     });
 }
 // @__NO_SIDE_EFFECTS__
@@ -63613,7 +64643,7 @@ function _iban(Class, params) {
         format: "iban",
         check: "string_format",
         abort: false,
-        ...util.normalizeParams(params),
+        ...api_util.normalizeParams(params),
     });
 }
 // @__NO_SIDE_EFFECTS__
@@ -63626,13 +64656,13 @@ function _jwt(Class, params) {
         ...normalizeParams(params),
     });
 }
-const TimePrecision = {
+const TimePrecision = (/* unused pure expression or super */ null && ({
     Any: null,
     Minute: -1,
     Second: 0,
     Millisecond: 3,
     Microsecond: 6,
-};
+}));
 // @__NO_SIDE_EFFECTS__
 function _isoDateTime(Class, params) {
     return new Class({
@@ -63698,7 +64728,7 @@ function _float32(Class, params) {
         check: "number_format",
         abort: false,
         format: "float32",
-        ...util.normalizeParams(params),
+        ...api_util.normalizeParams(params),
     });
 }
 // @__NO_SIDE_EFFECTS__
@@ -63708,7 +64738,7 @@ function _float64(Class, params) {
         check: "number_format",
         abort: false,
         format: "float64",
-        ...util.normalizeParams(params),
+        ...api_util.normalizeParams(params),
     });
 }
 // @__NO_SIDE_EFFECTS__
@@ -63718,7 +64748,7 @@ function _int32(Class, params) {
         check: "number_format",
         abort: false,
         format: "int32",
-        ...util.normalizeParams(params),
+        ...api_util.normalizeParams(params),
     });
 }
 // @__NO_SIDE_EFFECTS__
@@ -63728,7 +64758,7 @@ function _uint32(Class, params) {
         check: "number_format",
         abort: false,
         format: "uint32",
-        ...util.normalizeParams(params),
+        ...api_util.normalizeParams(params),
     });
 }
 // @__NO_SIDE_EFFECTS__
@@ -63743,14 +64773,14 @@ function _coercedBoolean(Class, params) {
     return new Class({
         type: "boolean",
         coerce: true,
-        ...util.normalizeParams(params),
+        ...api_util.normalizeParams(params),
     });
 }
 // @__NO_SIDE_EFFECTS__
 function _bigint(Class, params) {
     return new Class({
         type: "bigint",
-        ...util.normalizeParams(params),
+        ...api_util.normalizeParams(params),
     });
 }
 // @__NO_SIDE_EFFECTS__
@@ -63758,7 +64788,7 @@ function _coercedBigint(Class, params) {
     return new Class({
         type: "bigint",
         coerce: true,
-        ...util.normalizeParams(params),
+        ...api_util.normalizeParams(params),
     });
 }
 // @__NO_SIDE_EFFECTS__
@@ -63768,7 +64798,7 @@ function _int64(Class, params) {
         check: "bigint_format",
         abort: false,
         format: "int64",
-        ...util.normalizeParams(params),
+        ...api_util.normalizeParams(params),
     });
 }
 // @__NO_SIDE_EFFECTS__
@@ -63778,21 +64808,21 @@ function _uint64(Class, params) {
         check: "bigint_format",
         abort: false,
         format: "uint64",
-        ...util.normalizeParams(params),
+        ...api_util.normalizeParams(params),
     });
 }
 // @__NO_SIDE_EFFECTS__
 function _symbol(Class, params) {
     return new Class({
         type: "symbol",
-        ...util.normalizeParams(params),
+        ...api_util.normalizeParams(params),
     });
 }
 // @__NO_SIDE_EFFECTS__
 function api_undefined(Class, params) {
     return new Class({
         type: "undefined",
-        ...util.normalizeParams(params),
+        ...api_util.normalizeParams(params),
     });
 }
 // @__NO_SIDE_EFFECTS__
@@ -63825,14 +64855,14 @@ function _never(Class, params) {
 function _void(Class, params) {
     return new Class({
         type: "void",
-        ...util.normalizeParams(params),
+        ...api_util.normalizeParams(params),
     });
 }
 // @__NO_SIDE_EFFECTS__
 function _date(Class, params) {
     return new Class({
         type: "date",
-        ...util.normalizeParams(params),
+        ...api_util.normalizeParams(params),
     });
 }
 // @__NO_SIDE_EFFECTS__
@@ -63840,14 +64870,14 @@ function _coercedDate(Class, params) {
     return new Class({
         type: "date",
         coerce: true,
-        ...util.normalizeParams(params),
+        ...api_util.normalizeParams(params),
     });
 }
 // @__NO_SIDE_EFFECTS__
 function _nan(Class, params) {
     return new Class({
         type: "nan",
-        ...util.normalizeParams(params),
+        ...api_util.normalizeParams(params),
     });
 }
 // @__NO_SIDE_EFFECTS__
@@ -63917,25 +64947,25 @@ function _multipleOf(value, params) {
 }
 // @__NO_SIDE_EFFECTS__
 function _maxSize(maximum, params) {
-    return new checks.$ZodCheckMaxSize({
+    return new api_checks.$ZodCheckMaxSize({
         check: "max_size",
-        ...util.normalizeParams(params),
+        ...api_util.normalizeParams(params),
         maximum,
     });
 }
 // @__NO_SIDE_EFFECTS__
 function _minSize(minimum, params) {
-    return new checks.$ZodCheckMinSize({
+    return new api_checks.$ZodCheckMinSize({
         check: "min_size",
-        ...util.normalizeParams(params),
+        ...api_util.normalizeParams(params),
         minimum,
     });
 }
 // @__NO_SIDE_EFFECTS__
 function _size(size, params) {
-    return new checks.$ZodCheckSizeEquals({
+    return new api_checks.$ZodCheckSizeEquals({
         check: "size_equals",
-        ...util.normalizeParams(params),
+        ...api_util.normalizeParams(params),
         size,
     });
 }
@@ -64018,27 +65048,27 @@ function _endsWith(suffix, params) {
 }
 // @__NO_SIDE_EFFECTS__
 function _property(property, schema, params) {
-    return new checks.$ZodCheckProperty({
+    return new api_checks.$ZodCheckProperty({
         check: "property",
         property,
         schema,
-        ...util.normalizeParams(params),
+        ...api_util.normalizeParams(params),
     });
 }
 // @__NO_SIDE_EFFECTS__
 function _properties(shape, params) {
-    return new $ZodCheckProperties({
+    return new api_checks.$ZodCheckProperties({
         check: "properties",
         shape,
-        ...normalizeParams(params),
+        ...api_util.normalizeParams(params),
     });
 }
 // @__NO_SIDE_EFFECTS__
 function _mime(types, params) {
-    return new checks.$ZodCheckMimeType({
+    return new api_checks.$ZodCheckMimeType({
         check: "mime_type",
         mime: types,
-        ...util.normalizeParams(params),
+        ...api_util.normalizeParams(params),
     });
 }
 // @__NO_SIDE_EFFECTS__
@@ -64089,7 +65119,7 @@ function _union(Class, options, params) {
     return new Class({
         type: "union",
         options,
-        ...util.normalizeParams(params),
+        ...api_util.normalizeParams(params),
     });
 }
 function _xor(Class, options, params) {
@@ -64097,7 +65127,7 @@ function _xor(Class, options, params) {
         type: "union",
         options,
         inclusive: false,
-        ...util.normalizeParams(params),
+        ...api_util.normalizeParams(params),
     });
 }
 // @__NO_SIDE_EFFECTS__
@@ -64106,7 +65136,7 @@ function _discriminatedUnion(Class, discriminator, options, params) {
         type: "union",
         options: options,
         discriminator,
-        ...util.normalizeParams(params),
+        ...api_util.normalizeParams(params),
     });
 }
 // @__NO_SIDE_EFFECTS__
@@ -64131,7 +65161,7 @@ function _tuple(Class, items, _paramsOrRest, _params) {
         type: "tuple",
         items,
         rest,
-        ...util.normalizeParams(params),
+        ...api_util.normalizeParams(params),
     });
 }
 // @__NO_SIDE_EFFECTS__
@@ -64140,7 +65170,7 @@ function _record(Class, keyType, valueType, params) {
         type: "record",
         keyType,
         valueType,
-        ...util.normalizeParams(params),
+        ...api_util.normalizeParams(params),
     });
 }
 // @__NO_SIDE_EFFECTS__
@@ -64149,7 +65179,7 @@ function _map(Class, keyType, valueType, params) {
         type: "map",
         keyType,
         valueType,
-        ...util.normalizeParams(params),
+        ...api_util.normalizeParams(params),
     });
 }
 // @__NO_SIDE_EFFECTS__
@@ -64157,7 +65187,7 @@ function _set(Class, valueType, params) {
     return new Class({
         type: "set",
         valueType,
-        ...util.normalizeParams(params),
+        ...api_util.normalizeParams(params),
     });
 }
 // @__NO_SIDE_EFFECTS__
@@ -64177,7 +65207,7 @@ function _enum(Class, values, params) {
     return new Class({
         type: "enum",
         entries,
-        ...util.normalizeParams(params),
+        ...api_util.normalizeParams(params),
     });
 }
 // @__NO_SIDE_EFFECTS__
@@ -64192,7 +65222,7 @@ function _nativeEnum(Class, entries, params) {
     return new Class({
         type: "enum",
         entries,
-        ...util.normalizeParams(params),
+        ...api_util.normalizeParams(params),
     });
 }
 // @__NO_SIDE_EFFECTS__
@@ -64200,14 +65230,14 @@ function _literal(Class, value, params) {
     return new Class({
         type: "literal",
         values: Array.isArray(value) ? value : [value],
-        ...util.normalizeParams(params),
+        ...api_util.normalizeParams(params),
     });
 }
 // @__NO_SIDE_EFFECTS__
 function _file(Class, params) {
     return new Class({
         type: "file",
-        ...util.normalizeParams(params),
+        ...api_util.normalizeParams(params),
     });
 }
 // @__NO_SIDE_EFFECTS__
@@ -64237,7 +65267,7 @@ function _default(Class, innerType, defaultValue) {
         type: "default",
         innerType,
         get defaultValue() {
-            return typeof defaultValue === "function" ? defaultValue() : util.shallowClone(defaultValue);
+            return typeof defaultValue === "function" ? defaultValue() : api_util.shallowClone(defaultValue);
         },
     });
 }
@@ -64246,7 +65276,7 @@ function _nonoptional(Class, innerType, params) {
     return new Class({
         type: "nonoptional",
         innerType,
-        ...util.normalizeParams(params),
+        ...api_util.normalizeParams(params),
     });
 }
 // @__NO_SIDE_EFFECTS__
@@ -64261,7 +65291,7 @@ function _catch(Class, innerType, catchValue) {
     return new Class({
         type: "catch",
         innerType,
-        catchValue: (typeof catchValue === "function" ? catchValue : util.constantCatch(catchValue)),
+        catchValue: (typeof catchValue === "function" ? catchValue : api_util.constantCatch(catchValue)),
     });
 }
 // @__NO_SIDE_EFFECTS__
@@ -64284,7 +65314,7 @@ function _templateLiteral(Class, parts, params) {
     return new Class({
         type: "template_literal",
         parts,
-        ...util.normalizeParams(params),
+        ...api_util.normalizeParams(params),
     });
 }
 // @__NO_SIDE_EFFECTS__
@@ -64383,7 +65413,7 @@ function meta(metadata) {
 }
 // @__NO_SIDE_EFFECTS__
 function _stringbool(Classes, _params) {
-    const params = util.normalizeParams(_params);
+    const params = api_util.normalizeParams(_params);
     let truthyArray = params.truthy ?? ["true", "1", "yes", "on", "y", "enabled"];
     let falsyArray = params.falsy ?? ["false", "0", "no", "off", "n", "disabled"];
     if (params.case !== "sensitive") {
@@ -64440,7 +65470,7 @@ function _stringbool(Classes, _params) {
 }
 // @__NO_SIDE_EFFECTS__
 function _stringFormat(Class, format, fnOrRegex, _params = {}) {
-    const params = util.normalizeParams(_params);
+    const params = api_util.normalizeParams(_params);
     const def = {
         check: "string_format",
         type: "string",
@@ -64455,14 +65485,14 @@ function _stringFormat(Class, format, fnOrRegex, _params = {}) {
     return inst;
 }
 
-;// CONCATENATED MODULE: ./node_modules/zod/v4/core/to-json-schema.js
+;// ./node_modules/zod/v4/core/to-json-schema.js
 
 
 function assignProps(target, ...sources) {
     for (const source of sources) {
         for (const key of Reflect.ownKeys(source)) {
             if (Object.prototype.propertyIsEnumerable.call(source, key)) {
-                util_assignProp(target, key, source[key]);
+                assignProp(target, key, source[key]);
             }
         }
     }
@@ -64476,7 +65506,7 @@ function assignProps(target, ...sources) {
 //     unrepresentable: inputs.unrepresentable ?? "throw",
 //   };
 // }
-function to_json_schema_initializeContext(params) {
+function initializeContext(params) {
     // Normalize target: convert old non-hyphenated versions to hyphenated versions
     let target = params?.target ?? "draft-2020-12";
     if (target === "draft-4")
@@ -64518,7 +65548,7 @@ function handleUnrepresentable(schema, ctx, json, params, message) {
     return true;
 }
 // never rename this back to `process`: bundler polyfills inject a top-level `const process` that a lexical declaration of the same name collides with (#6397)
-function to_json_schema_processSchema(schema, ctx, _params = { path: [], schemaPath: [] }) {
+function processSchema(schema, ctx, _params = { path: [], schemaPath: [] }) {
     var _a;
     const def = schema._zod.def;
     // check for schema in seens
@@ -64564,7 +65594,7 @@ function to_json_schema_processSchema(schema, ctx, _params = { path: [], schemaP
             // Also set ref if processor didn't (for inheritance)
             if (!result.ref)
                 result.ref = parent;
-            to_json_schema_processSchema(parent, ctx, params);
+            processSchema(parent, ctx, params);
             ctx.seen.get(parent).isParent = true;
         }
     }
@@ -64591,7 +65621,7 @@ function to_json_schema_processSchema(schema, ctx, _params = { path: [], schemaP
 function encodeJSONPointerSegment(segment) {
     return segment.replace(/~/g, "~0").replace(/\//g, "~1");
 }
-function to_json_schema_extractDefs(ctx, schema
+function extractDefs(ctx, schema
 // params: EmitParams
 ) {
     // iterate over seen map;
@@ -64779,7 +65809,7 @@ function foldObjects(members) {
             const merged = parts.length === 1
                 ? parts[0]
                 : (foldObjects(parts) ?? { allOf: parts });
-            util_assignProp(properties, key, merged);
+            assignProp(properties, key, merged);
         }
         for (const key of object.required ?? [])
             required.add(key);
@@ -64844,7 +65874,7 @@ function foldIntersection(json) {
     delete json.allOf;
     assignProps(json, folded);
 }
-function to_json_schema_finalize(ctx, schema) {
+function finalize(ctx, schema) {
     const root = ctx.seen.get(schema);
     if (!root)
         throw new Error("Unprocessed schema. This is a bug in Zod.");
@@ -64991,7 +66021,7 @@ function to_json_schema_finalize(ctx, schema) {
             if (seen.def && seen.defId) {
                 if (seen.def.id === seen.defId)
                     delete seen.def.id;
-                util_assignProp(defs, seen.defId, seen.def);
+                assignProp(defs, seen.defId, seen.def);
             }
         }
     }
@@ -65095,20 +66125,26 @@ function isTransforming(_schema, _ctx) {
  * This encapsulates the logic of initializing context, processing, extracting defs, and finalizing.
  */
 const createToJSONSchemaMethod = (schema, processors = {}) => (params) => {
-    const ctx = to_json_schema_initializeContext({ ...params, processors });
-    to_json_schema_processSchema(schema, ctx);
-    to_json_schema_extractDefs(ctx, schema);
-    return to_json_schema_finalize(ctx, schema);
+    const ctx = initializeContext({ ...params, processors });
+    processSchema(schema, ctx);
+    extractDefs(ctx, schema);
+    return finalize(ctx, schema);
 };
 const createStandardJSONSchemaMethod = (schema, io, processors = {}) => (params) => {
     const { libraryOptions, target } = params ?? {};
-    const ctx = to_json_schema_initializeContext({ ...(libraryOptions ?? {}), target, io, processors });
-    to_json_schema_processSchema(schema, ctx);
-    to_json_schema_extractDefs(ctx, schema);
-    return to_json_schema_finalize(ctx, schema);
+    const ctx = initializeContext({ ...(libraryOptions ?? {}), target, io, processors });
+    processSchema(schema, ctx);
+    extractDefs(ctx, schema);
+    return finalize(ctx, schema);
 };
 
-;// CONCATENATED MODULE: ./node_modules/zod/v4/core/json-schema-processors.js
+;// ./node_modules/zod/v4/core/json-schema-processors.js
+/* unused harmony import specifier */ var json_schema_processors_handleUnrepresentable;
+/* unused harmony import specifier */ var json_schema_processors_processSchema;
+/* unused harmony import specifier */ var json_schema_processors_initializeContext;
+/* unused harmony import specifier */ var json_schema_processors_extractDefs;
+/* unused harmony import specifier */ var json_schema_processors_finalize;
+/* unused harmony import specifier */ var json_schema_processors_assignProp;
 
 
 
@@ -65309,10 +66345,10 @@ const booleanProcessor = (_schema, _ctx, json, _params) => {
     json.type = "boolean";
 };
 const bigintProcessor = (schema, ctx, json, params) => {
-    handleUnrepresentable(schema, ctx, json, params, "BigInt cannot be represented in JSON Schema");
+    json_schema_processors_handleUnrepresentable(schema, ctx, json, params, "BigInt cannot be represented in JSON Schema");
 };
 const symbolProcessor = (schema, ctx, json, params) => {
-    handleUnrepresentable(schema, ctx, json, params, "Symbols cannot be represented in JSON Schema");
+    json_schema_processors_handleUnrepresentable(schema, ctx, json, params, "Symbols cannot be represented in JSON Schema");
 };
 const nullProcessor = (_schema, ctx, json, _params) => {
     if (ctx.target === "openapi-3.0") {
@@ -65325,10 +66361,10 @@ const nullProcessor = (_schema, ctx, json, _params) => {
     }
 };
 const undefinedProcessor = (schema, ctx, json, params) => {
-    handleUnrepresentable(schema, ctx, json, params, "Undefined cannot be represented in JSON Schema");
+    json_schema_processors_handleUnrepresentable(schema, ctx, json, params, "Undefined cannot be represented in JSON Schema");
 };
 const voidProcessor = (schema, ctx, json, params) => {
-    handleUnrepresentable(schema, ctx, json, params, "Void cannot be represented in JSON Schema");
+    json_schema_processors_handleUnrepresentable(schema, ctx, json, params, "Void cannot be represented in JSON Schema");
 };
 const neverProcessor = (_schema, _ctx, json, _params) => {
     json.not = {};
@@ -65340,7 +66376,7 @@ const unknownProcessor = (_schema, _ctx, _json, _params) => {
     // empty schema accepts anything
 };
 const dateProcessor = (schema, ctx, json, params) => {
-    handleUnrepresentable(schema, ctx, json, params, "Date cannot be represented in JSON Schema");
+    json_schema_processors_handleUnrepresentable(schema, ctx, json, params, "Date cannot be represented in JSON Schema");
 };
 const enumProcessor = (schema, _ctx, json, _params) => {
     const def = schema._zod.def;
@@ -65407,7 +66443,7 @@ const literalProcessor = (schema, ctx, json, params) => {
     }
 };
 const nanProcessor = (schema, ctx, json, params) => {
-    handleUnrepresentable(schema, ctx, json, params, "NaN cannot be represented in JSON Schema");
+    json_schema_processors_handleUnrepresentable(schema, ctx, json, params, "NaN cannot be represented in JSON Schema");
 };
 const templateLiteralProcessor = (schema, _ctx, json, _params) => {
     const _json = json;
@@ -65445,16 +66481,16 @@ const customProcessor = (schema, ctx, json, params) => {
     handleUnrepresentable(schema, ctx, json, params, "Custom types cannot be represented in JSON Schema");
 };
 const functionProcessor = (schema, ctx, json, params) => {
-    handleUnrepresentable(schema, ctx, json, params, "Function types cannot be represented in JSON Schema");
+    json_schema_processors_handleUnrepresentable(schema, ctx, json, params, "Function types cannot be represented in JSON Schema");
 };
 const transformProcessor = (schema, ctx, json, params) => {
     handleUnrepresentable(schema, ctx, json, params, "Transforms cannot be represented in JSON Schema");
 };
 const mapProcessor = (schema, ctx, json, params) => {
-    handleUnrepresentable(schema, ctx, json, params, "Map cannot be represented in JSON Schema");
+    json_schema_processors_handleUnrepresentable(schema, ctx, json, params, "Map cannot be represented in JSON Schema");
 };
 const setProcessor = (schema, ctx, json, params) => {
-    handleUnrepresentable(schema, ctx, json, params, "Set cannot be represented in JSON Schema");
+    json_schema_processors_handleUnrepresentable(schema, ctx, json, params, "Set cannot be represented in JSON Schema");
 };
 // ==================== COMPOSITE TYPE PROCESSORS ====================
 const arrayProcessor = (schema, ctx, _json, params) => {
@@ -65466,7 +66502,7 @@ const arrayProcessor = (schema, ctx, _json, params) => {
     if (typeof maximum === "number")
         json.maxItems = maximum;
     json.type = "array";
-    json.items = to_json_schema_processSchema(def.element, ctx, {
+    json.items = processSchema(def.element, ctx, {
         ...params,
         path: [...params.path, "items"],
     });
@@ -65500,7 +66536,7 @@ const objectProcessor = (schema, ctx, _json, params) => {
     json.properties = {};
     for (const key in shape) {
         // assignProp so a __proto__ key becomes an own property instead of hitting the inherited setter on the plain {} we build into
-        util_assignProp(json.properties, key, to_json_schema_processSchema(shape[key], ctx, {
+        assignProp(json.properties, key, processSchema(shape[key], ctx, {
             ...params,
             path: [...params.path, "properties", key],
         }));
@@ -65527,7 +66563,7 @@ const objectProcessor = (schema, ctx, _json, params) => {
             json.additionalProperties = false;
     }
     else if (def.catchall) {
-        json.additionalProperties = to_json_schema_processSchema(def.catchall, ctx, {
+        json.additionalProperties = processSchema(def.catchall, ctx, {
             ...params,
             path: [...params.path, "additionalProperties"],
         });
@@ -65537,7 +66573,7 @@ const unionProcessor = (schema, ctx, json, params) => {
     const def = schema._zod.def;
     // Exclusive unions (inclusive === false) use oneOf (exactly one match) instead of anyOf (one or more matches). This includes both z.xor() and discriminated unions
     const isExclusive = def.inclusive === false;
-    const options = def.options.map((x, i) => to_json_schema_processSchema(x, ctx, {
+    const options = def.options.map((x, i) => processSchema(x, ctx, {
         ...params,
         path: [...params.path, isExclusive ? "oneOf" : "anyOf", i],
     }));
@@ -65550,11 +66586,11 @@ const unionProcessor = (schema, ctx, json, params) => {
 };
 const intersectionProcessor = (schema, ctx, json, params) => {
     const def = schema._zod.def;
-    const a = to_json_schema_processSchema(def.left, ctx, {
+    const a = processSchema(def.left, ctx, {
         ...params,
         path: [...params.path, "allOf", 0],
     });
-    const b = to_json_schema_processSchema(def.right, ctx, {
+    const b = processSchema(def.right, ctx, {
         ...params,
         path: [...params.path, "allOf", 1],
     });
@@ -65573,12 +66609,12 @@ const tupleProcessor = (schema, ctx, _json, params) => {
     json.type = "array";
     const prefixPath = ctx.target === "draft-2020-12" ? "prefixItems" : "items";
     const restPath = ctx.target === "draft-2020-12" ? "items" : ctx.target === "openapi-3.0" ? "items" : "additionalItems";
-    const prefixItems = def.items.map((x, i) => to_json_schema_processSchema(x, ctx, {
+    const prefixItems = def.items.map((x, i) => json_schema_processors_processSchema(x, ctx, {
         ...params,
         path: [...params.path, prefixPath, i],
     }));
     const rest = def.rest
-        ? to_json_schema_processSchema(def.rest, ctx, {
+        ? json_schema_processors_processSchema(def.rest, ctx, {
             ...params,
             path: [...params.path, restPath, ...(ctx.target === "openapi-3.0" ? [def.items.length] : [])],
         })
@@ -65728,19 +66764,19 @@ const recordProcessor = (schema, ctx, _json, params) => {
     const patterns = aggregateChecks(keyType).patterns;
     if (def.mode === "loose" && patterns && patterns.size > 0) {
         // Use patternProperties for looseRecord with regex patterns
-        const valueSchema = to_json_schema_processSchema(def.valueType, ctx, {
+        const valueSchema = processSchema(def.valueType, ctx, {
             ...params,
             path: [...params.path, "patternProperties", "*"],
         });
         json.patternProperties = {};
         for (const pattern of patterns) {
-            util_assignProp(json.patternProperties, exactPattern(pattern).source, valueSchema);
+            assignProp(json.patternProperties, exactPattern(pattern).source, valueSchema);
         }
     }
     else {
         // Default behavior: use propertyNames + additionalProperties
         if (ctx.target === "draft-07" || ctx.target === "draft-2020-12") {
-            json.propertyNames = to_json_schema_processSchema(def.keyType, ctx, {
+            json.propertyNames = processSchema(def.keyType, ctx, {
                 ...params,
                 path: [...params.path, "propertyNames"],
             });
@@ -65752,7 +66788,7 @@ const recordProcessor = (schema, ctx, _json, params) => {
             }
             pending.push(schema);
         }
-        json.additionalProperties = to_json_schema_processSchema(def.valueType, ctx, {
+        json.additionalProperties = processSchema(def.valueType, ctx, {
             ...params,
             path: [...params.path, "additionalProperties"],
         });
@@ -65770,7 +66806,7 @@ const recordProcessor = (schema, ctx, _json, params) => {
 };
 const nullableProcessor = (schema, ctx, json, params) => {
     const def = schema._zod.def;
-    const inner = to_json_schema_processSchema(def.innerType, ctx, params);
+    const inner = processSchema(def.innerType, ctx, params);
     const seen = ctx.seen.get(schema);
     if (ctx.target === "openapi-3.0") {
         seen.ref = def.innerType;
@@ -65782,7 +66818,7 @@ const nullableProcessor = (schema, ctx, json, params) => {
 };
 const nonoptionalProcessor = (schema, ctx, _json, params) => {
     const def = schema._zod.def;
-    to_json_schema_processSchema(def.innerType, ctx, params);
+    processSchema(def.innerType, ctx, params);
     const seen = ctx.seen.get(schema);
     seen.ref = def.innerType;
 };
@@ -65805,7 +66841,7 @@ function serializeDefaultValue(value, schema, ctx, json, params) {
 }
 const defaultProcessor = (schema, ctx, json, params) => {
     const def = schema._zod.def;
-    to_json_schema_processSchema(def.innerType, ctx, params);
+    processSchema(def.innerType, ctx, params);
     const seen = ctx.seen.get(schema);
     seen.ref = def.innerType;
     const value = serializeDefaultValue(def.defaultValue, schema, ctx, json, params);
@@ -65814,7 +66850,7 @@ const defaultProcessor = (schema, ctx, json, params) => {
 };
 const prefaultProcessor = (schema, ctx, json, params) => {
     const def = schema._zod.def;
-    to_json_schema_processSchema(def.innerType, ctx, params);
+    processSchema(def.innerType, ctx, params);
     const seen = ctx.seen.get(schema);
     seen.ref = def.innerType;
     if (ctx.io !== "input")
@@ -65825,7 +66861,7 @@ const prefaultProcessor = (schema, ctx, json, params) => {
 };
 const catchProcessor = (schema, ctx, json, params) => {
     const def = schema._zod.def;
-    to_json_schema_processSchema(def.innerType, ctx, params);
+    processSchema(def.innerType, ctx, params);
     const seen = ctx.seen.get(schema);
     seen.ref = def.innerType;
     let catchValue;
@@ -65842,37 +66878,37 @@ const pipeProcessor = (schema, ctx, _json, params) => {
     const def = schema._zod.def;
     const inIsTransform = def.in._zod.traits.has("$ZodTransform");
     const innerType = ctx.io === "input" ? (inIsTransform ? def.out : def.in) : def.out;
-    to_json_schema_processSchema(innerType, ctx, params);
+    processSchema(innerType, ctx, params);
     const seen = ctx.seen.get(schema);
     seen.ref = innerType;
 };
 const readonlyProcessor = (schema, ctx, json, params) => {
     const def = schema._zod.def;
-    to_json_schema_processSchema(def.innerType, ctx, params);
+    processSchema(def.innerType, ctx, params);
     const seen = ctx.seen.get(schema);
     seen.ref = def.innerType;
     json.readOnly = true;
 };
 const promiseProcessor = (schema, ctx, _json, params) => {
     const def = schema._zod.def;
-    to_json_schema_processSchema(def.innerType, ctx, params);
+    json_schema_processors_processSchema(def.innerType, ctx, params);
     const seen = ctx.seen.get(schema);
     seen.ref = def.innerType;
 };
 const optionalProcessor = (schema, ctx, _json, params) => {
     const def = schema._zod.def;
-    to_json_schema_processSchema(def.innerType, ctx, params);
+    processSchema(def.innerType, ctx, params);
     const seen = ctx.seen.get(schema);
     seen.ref = def.innerType;
 };
 const lazyProcessor = (schema, ctx, _json, params) => {
     const innerType = schema._zod.innerType;
-    to_json_schema_processSchema(innerType, ctx, params);
+    json_schema_processors_processSchema(innerType, ctx, params);
     const seen = ctx.seen.get(schema);
     seen.ref = innerType;
 };
 // ==================== ALL PROCESSORS ====================
-const allProcessors = {
+const allProcessors = (/* unused pure expression or super */ null && ({
     string: stringProcessor,
     number: numberProcessor,
     boolean: booleanProcessor,
@@ -65912,17 +66948,17 @@ const allProcessors = {
     promise: promiseProcessor,
     optional: optionalProcessor,
     lazy: lazyProcessor,
-};
+}));
 function toJSONSchema(input, params) {
     if ("_idmap" in input) {
         // Registry case
         const registry = input;
-        const ctx = initializeContext({ ...params, processors: allProcessors });
+        const ctx = json_schema_processors_initializeContext({ ...params, processors: allProcessors });
         const defs = {};
         // First pass: process all schemas to build the seen map
         for (const entry of registry._idmap.entries()) {
             const [_, schema] = entry;
-            processSchema(schema, ctx);
+            json_schema_processors_processSchema(schema, ctx);
         }
         const schemas = {};
         const external = {
@@ -65935,8 +66971,8 @@ function toJSONSchema(input, params) {
         // Second pass: emit each schema
         for (const entry of registry._idmap.entries()) {
             const [key, schema] = entry;
-            extractDefs(ctx, schema);
-            assignProp(schemas, key, finalize(ctx, schema));
+            json_schema_processors_extractDefs(ctx, schema);
+            json_schema_processors_assignProp(schemas, key, json_schema_processors_finalize(ctx, schema));
         }
         if (Object.keys(defs).length > 0) {
             const defsSegment = ctx.target === "draft-2020-12" ? "$defs" : "definitions";
@@ -65947,13 +66983,13 @@ function toJSONSchema(input, params) {
         return { schemas };
     }
     // Single schema case
-    const ctx = initializeContext({ ...params, processors: allProcessors });
-    processSchema(input, ctx);
-    extractDefs(ctx, input);
-    return finalize(ctx, input);
+    const ctx = json_schema_processors_initializeContext({ ...params, processors: allProcessors });
+    json_schema_processors_processSchema(input, ctx);
+    json_schema_processors_extractDefs(ctx, input);
+    return json_schema_processors_finalize(ctx, input);
 }
 
-;// CONCATENATED MODULE: ./node_modules/zod/v4/locales/en.js
+;// ./node_modules/zod/v4/locales/en.js
 
 const error = () => {
     const Sizable = {
@@ -66080,7 +67116,8 @@ const error = () => {
     };
 }
 
-;// CONCATENATED MODULE: ./node_modules/zod/v4/classic/errors.js
+;// ./node_modules/zod/v4/classic/errors.js
+/* unused harmony import specifier */ var errors_core;
 
 
 
@@ -66132,18 +67169,18 @@ const errors_initializer = (inst, issues) => {
         },
     });
 };
-const ZodError = /*@__PURE__*/ (/* unused pure expression or super */ null && (core.$constructor("ZodError", errors_initializer)));
+const ZodError = /*@__PURE__*/ (/* unused pure expression or super */ null && (errors_core.$constructor("ZodError", errors_initializer)));
 const ZodRealError = /*@__PURE__*/ $constructor("ZodError", errors_initializer, undefined, {
     Parent: Error,
 });
 // /** @deprecated Use `z.core.$ZodErrorMapCtx` instead. */
 // export type ErrorMapCtx = core.$ZodErrorMapCtx;
 
-;// CONCATENATED MODULE: ./node_modules/zod/v4/classic/parse.js
+;// ./node_modules/zod/v4/classic/parse.js
 
 
-const classic_parse_parse = /* @__PURE__ */ _parse(ZodRealError);
-const classic_parse_parseAsync = /* @__PURE__ */ _parseAsync(ZodRealError);
+const parse_parse = /* @__PURE__ */ _parse(ZodRealError);
+const parse_parseAsync = /* @__PURE__ */ _parseAsync(ZodRealError);
 const parse_safeParse = /* @__PURE__ */ _safeParse(ZodRealError);
 const parse_safeParseAsync = /* @__PURE__ */ _safeParseAsync(ZodRealError);
 
@@ -66157,7 +67194,12 @@ const parse_safeDecode = /* @__PURE__ */ _safeDecode(ZodRealError);
 const parse_safeEncodeAsync = /* @__PURE__ */ _safeEncodeAsync(ZodRealError);
 const parse_safeDecodeAsync = /* @__PURE__ */ _safeDecodeAsync(ZodRealError);
 
-;// CONCATENATED MODULE: ./node_modules/zod/v4/classic/schemas.js
+;// ./node_modules/zod/v4/classic/schemas.js
+/* unused harmony import specifier */ var classic_schemas_core;
+/* unused harmony import specifier */ var classic_schemas_util;
+/* unused harmony import specifier */ var processors;
+/* unused harmony import specifier */ var schemas_regexes;
+/* unused harmony import specifier */ var schemas_checks;
 
 
 
@@ -66292,10 +67334,10 @@ const ZodType = /*@__PURE__*/ $constructor("ZodType", (inst, def) => {
         own(this, "~standard", value);
     },
     parse: function _parse(data, params) {
-        return classic_parse_parse(this, data, params, { callee: _parse });
+        return parse_parse(this, data, params, { callee: _parse });
     },
     parseAsync: async function _parseAsync(data, params) {
-        return await classic_parse_parseAsync(this, data, params, { callee: _parseAsync });
+        return await parse_parseAsync(this, data, params, { callee: _parseAsync });
     },
     safeParse(data, params) {
         return parse_safeParse(this, data, params);
@@ -66483,13 +67525,13 @@ const ZodString = /*@__PURE__*/ $constructor("ZodString", (inst, def) => {
         return this.check(_isoDateTime(ZodISODateTime, params));
     },
     date(params) {
-        return this.check(_isoDate(schemas_ZodISODate, params));
+        return this.check(_isoDate(ZodISODate, params));
     },
     time(params) {
-        return this.check(_isoTime(schemas_ZodISOTime, params));
+        return this.check(_isoTime(ZodISOTime, params));
     },
     duration(params) {
-        return this.check(_isoDuration(schemas_ZodISODuration, params));
+        return this.check(_isoDuration(ZodISODuration, params));
     },
 });
 function schemas_string(params) {
@@ -66503,15 +67545,15 @@ const ZodISODateTime = /*@__PURE__*/ $constructor("ZodISODateTime", (inst, def) 
     $ZodISODateTime.init(inst, def);
     ZodStringFormat.init(inst, def);
 });
-const schemas_ZodISODate = /*@__PURE__*/ $constructor("ZodISODate", (inst, def) => {
+const ZodISODate = /*@__PURE__*/ $constructor("ZodISODate", (inst, def) => {
     $ZodISODate.init(inst, def);
     ZodStringFormat.init(inst, def);
 });
-const schemas_ZodISOTime = /*@__PURE__*/ $constructor("ZodISOTime", (inst, def) => {
+const ZodISOTime = /*@__PURE__*/ $constructor("ZodISOTime", (inst, def) => {
     $ZodISOTime.init(inst, def);
     ZodStringFormat.init(inst, def);
 });
-const schemas_ZodISODuration = /*@__PURE__*/ $constructor("ZodISODuration", (inst, def) => {
+const ZodISODuration = /*@__PURE__*/ $constructor("ZodISODuration", (inst, def) => {
     $ZodISODuration.init(inst, def);
     ZodStringFormat.init(inst, def);
 });
@@ -66521,7 +67563,7 @@ const ZodEmail = /*@__PURE__*/ $constructor("ZodEmail", (inst, def) => {
     ZodStringFormat.init(inst, def);
 });
 function schemas_email(params) {
-    return core._email(ZodEmail, params);
+    return classic_schemas_core._email(ZodEmail, params);
 }
 const ZodGUID = /*@__PURE__*/ $constructor("ZodGUID", (inst, def) => {
     // ZodStringFormat.init(inst, def);
@@ -66529,7 +67571,7 @@ const ZodGUID = /*@__PURE__*/ $constructor("ZodGUID", (inst, def) => {
     ZodStringFormat.init(inst, def);
 });
 function schemas_guid(params) {
-    return core._guid(ZodGUID, params);
+    return classic_schemas_core._guid(ZodGUID, params);
 }
 const ZodUUID = /*@__PURE__*/ $constructor("ZodUUID", (inst, def) => {
     // ZodStringFormat.init(inst, def);
@@ -66537,18 +67579,18 @@ const ZodUUID = /*@__PURE__*/ $constructor("ZodUUID", (inst, def) => {
     ZodStringFormat.init(inst, def);
 });
 function schemas_uuid(params) {
-    return core._uuid(ZodUUID, params);
+    return classic_schemas_core._uuid(ZodUUID, params);
 }
 function uuidv4(params) {
-    return core._uuidv4(ZodUUID, params);
+    return classic_schemas_core._uuidv4(ZodUUID, params);
 }
 // ZodUUIDv6
 function uuidv6(params) {
-    return core._uuidv6(ZodUUID, params);
+    return classic_schemas_core._uuidv6(ZodUUID, params);
 }
 // ZodUUIDv7
 function uuidv7(params) {
-    return core._uuidv7(ZodUUID, params);
+    return classic_schemas_core._uuidv7(ZodUUID, params);
 }
 const ZodURL = /*@__PURE__*/ $constructor("ZodURL", (inst, def) => {
     // ZodStringFormat.init(inst, def);
@@ -66559,10 +67601,10 @@ function url(params) {
     return _url(ZodURL, params);
 }
 function httpUrl(params) {
-    return core._url(ZodURL, {
-        protocol: regexes.httpProtocol,
-        hostname: regexes.domain,
-        ...util.normalizeParams(params),
+    return classic_schemas_core._url(ZodURL, {
+        protocol: schemas_regexes.httpProtocol,
+        hostname: schemas_regexes.domain,
+        ...classic_schemas_util.normalizeParams(params),
     });
 }
 const ZodEmoji = /*@__PURE__*/ $constructor("ZodEmoji", (inst, def) => {
@@ -66571,7 +67613,7 @@ const ZodEmoji = /*@__PURE__*/ $constructor("ZodEmoji", (inst, def) => {
     ZodStringFormat.init(inst, def);
 });
 function schemas_emoji(params) {
-    return core._emoji(ZodEmoji, params);
+    return classic_schemas_core._emoji(ZodEmoji, params);
 }
 const ZodNanoID = /*@__PURE__*/ $constructor("ZodNanoID", (inst, def) => {
     // ZodStringFormat.init(inst, def);
@@ -66579,7 +67621,7 @@ const ZodNanoID = /*@__PURE__*/ $constructor("ZodNanoID", (inst, def) => {
     ZodStringFormat.init(inst, def);
 });
 function schemas_nanoid(params) {
-    return core._nanoid(ZodNanoID, params);
+    return classic_schemas_core._nanoid(ZodNanoID, params);
 }
 /**
  * @deprecated CUID v1 is deprecated by its authors due to information leakage
@@ -66599,7 +67641,7 @@ const ZodCUID = /*@__PURE__*/ $constructor("ZodCUID", (inst, def) => {
  * See https://github.com/paralleldrive/cuid.
  */
 function schemas_cuid(params) {
-    return core._cuid(ZodCUID, params);
+    return classic_schemas_core._cuid(ZodCUID, params);
 }
 const ZodCUID2 = /*@__PURE__*/ $constructor("ZodCUID2", (inst, def) => {
     // ZodStringFormat.init(inst, def);
@@ -66607,7 +67649,7 @@ const ZodCUID2 = /*@__PURE__*/ $constructor("ZodCUID2", (inst, def) => {
     ZodStringFormat.init(inst, def);
 });
 function schemas_cuid2(params) {
-    return core._cuid2(ZodCUID2, params);
+    return classic_schemas_core._cuid2(ZodCUID2, params);
 }
 const ZodULID = /*@__PURE__*/ $constructor("ZodULID", (inst, def) => {
     // ZodStringFormat.init(inst, def);
@@ -66615,7 +67657,7 @@ const ZodULID = /*@__PURE__*/ $constructor("ZodULID", (inst, def) => {
     ZodStringFormat.init(inst, def);
 });
 function schemas_ulid(params) {
-    return core._ulid(ZodULID, params);
+    return classic_schemas_core._ulid(ZodULID, params);
 }
 const ZodXID = /*@__PURE__*/ $constructor("ZodXID", (inst, def) => {
     // ZodStringFormat.init(inst, def);
@@ -66623,7 +67665,7 @@ const ZodXID = /*@__PURE__*/ $constructor("ZodXID", (inst, def) => {
     ZodStringFormat.init(inst, def);
 });
 function schemas_xid(params) {
-    return core._xid(ZodXID, params);
+    return classic_schemas_core._xid(ZodXID, params);
 }
 const ZodKSUID = /*@__PURE__*/ $constructor("ZodKSUID", (inst, def) => {
     // ZodStringFormat.init(inst, def);
@@ -66631,7 +67673,7 @@ const ZodKSUID = /*@__PURE__*/ $constructor("ZodKSUID", (inst, def) => {
     ZodStringFormat.init(inst, def);
 });
 function schemas_ksuid(params) {
-    return core._ksuid(ZodKSUID, params);
+    return classic_schemas_core._ksuid(ZodKSUID, params);
 }
 const ZodIPv4 = /*@__PURE__*/ $constructor("ZodIPv4", (inst, def) => {
     // ZodStringFormat.init(inst, def);
@@ -66639,15 +67681,15 @@ const ZodIPv4 = /*@__PURE__*/ $constructor("ZodIPv4", (inst, def) => {
     ZodStringFormat.init(inst, def);
 });
 function schemas_ipv4(params) {
-    return core._ipv4(ZodIPv4, params);
+    return classic_schemas_core._ipv4(ZodIPv4, params);
 }
-const ZodMAC = /*@__PURE__*/ (/* unused pure expression or super */ null && (core.$constructor("ZodMAC", (inst, def) => {
+const ZodMAC = /*@__PURE__*/ (/* unused pure expression or super */ null && (classic_schemas_core.$constructor("ZodMAC", (inst, def) => {
     // ZodStringFormat.init(inst, def);
-    core.$ZodMAC.init(inst, def);
+    classic_schemas_core.$ZodMAC.init(inst, def);
     ZodStringFormat.init(inst, def);
 })));
 function schemas_mac(params) {
-    return core._mac(ZodMAC, params);
+    return classic_schemas_core._mac(ZodMAC, params);
 }
 const ZodIPv6 = /*@__PURE__*/ $constructor("ZodIPv6", (inst, def) => {
     // ZodStringFormat.init(inst, def);
@@ -66655,21 +67697,21 @@ const ZodIPv6 = /*@__PURE__*/ $constructor("ZodIPv6", (inst, def) => {
     ZodStringFormat.init(inst, def);
 });
 function schemas_ipv6(params) {
-    return core._ipv6(ZodIPv6, params);
+    return classic_schemas_core._ipv6(ZodIPv6, params);
 }
 const ZodCIDRv4 = /*@__PURE__*/ $constructor("ZodCIDRv4", (inst, def) => {
     $ZodCIDRv4.init(inst, def);
     ZodStringFormat.init(inst, def);
 });
 function schemas_cidrv4(params) {
-    return core._cidrv4(ZodCIDRv4, params);
+    return classic_schemas_core._cidrv4(ZodCIDRv4, params);
 }
 const ZodCIDRv6 = /*@__PURE__*/ $constructor("ZodCIDRv6", (inst, def) => {
     $ZodCIDRv6.init(inst, def);
     ZodStringFormat.init(inst, def);
 });
 function schemas_cidrv6(params) {
-    return core._cidrv6(ZodCIDRv6, params);
+    return classic_schemas_core._cidrv6(ZodCIDRv6, params);
 }
 const ZodBase64 = /*@__PURE__*/ $constructor("ZodBase64", (inst, def) => {
     // ZodStringFormat.init(inst, def);
@@ -66677,7 +67719,7 @@ const ZodBase64 = /*@__PURE__*/ $constructor("ZodBase64", (inst, def) => {
     ZodStringFormat.init(inst, def);
 });
 function schemas_base64(params) {
-    return core._base64(ZodBase64, params);
+    return classic_schemas_core._base64(ZodBase64, params);
 }
 const ZodBase64URL = /*@__PURE__*/ $constructor("ZodBase64URL", (inst, def) => {
     // ZodStringFormat.init(inst, def);
@@ -66685,7 +67727,7 @@ const ZodBase64URL = /*@__PURE__*/ $constructor("ZodBase64URL", (inst, def) => {
     ZodStringFormat.init(inst, def);
 });
 function schemas_base64url(params) {
-    return core._base64url(ZodBase64URL, params);
+    return classic_schemas_core._base64url(ZodBase64URL, params);
 }
 const ZodE164 = /*@__PURE__*/ $constructor("ZodE164", (inst, def) => {
     // ZodStringFormat.init(inst, def);
@@ -66693,21 +67735,21 @@ const ZodE164 = /*@__PURE__*/ $constructor("ZodE164", (inst, def) => {
     ZodStringFormat.init(inst, def);
 });
 function schemas_e164(params) {
-    return core._e164(ZodE164, params);
+    return classic_schemas_core._e164(ZodE164, params);
 }
-const ZodCreditCard = /*@__PURE__*/ (/* unused pure expression or super */ null && (core.$constructor("ZodCreditCard", (inst, def) => {
-    core.$ZodCreditCard.init(inst, def);
+const ZodCreditCard = /*@__PURE__*/ (/* unused pure expression or super */ null && (classic_schemas_core.$constructor("ZodCreditCard", (inst, def) => {
+    classic_schemas_core.$ZodCreditCard.init(inst, def);
     ZodStringFormat.init(inst, def);
 })));
 function schemas_creditCard(params) {
-    return core._creditCard(ZodCreditCard, params);
+    return classic_schemas_core._creditCard(ZodCreditCard, params);
 }
-const ZodIBAN = /*@__PURE__*/ (/* unused pure expression or super */ null && (core.$constructor("ZodIBAN", (inst, def) => {
-    core.$ZodIBAN.init(inst, def);
+const ZodIBAN = /*@__PURE__*/ (/* unused pure expression or super */ null && (classic_schemas_core.$constructor("ZodIBAN", (inst, def) => {
+    classic_schemas_core.$ZodIBAN.init(inst, def);
     ZodStringFormat.init(inst, def);
 })));
 function schemas_iban(params) {
-    return core._iban(ZodIBAN, params);
+    return classic_schemas_core._iban(ZodIBAN, params);
 }
 const ZodJWT = /*@__PURE__*/ $constructor("ZodJWT", (inst, def) => {
     // ZodStringFormat.init(inst, def);
@@ -66715,32 +67757,32 @@ const ZodJWT = /*@__PURE__*/ $constructor("ZodJWT", (inst, def) => {
     ZodStringFormat.init(inst, def);
 });
 function jwt(params) {
-    return core._jwt(ZodJWT, params);
+    return classic_schemas_core._jwt(ZodJWT, params);
 }
-const ZodCustomStringFormat = /*@__PURE__*/ (/* unused pure expression or super */ null && (core.$constructor("ZodCustomStringFormat", (inst, def) => {
+const ZodCustomStringFormat = /*@__PURE__*/ (/* unused pure expression or super */ null && (classic_schemas_core.$constructor("ZodCustomStringFormat", (inst, def) => {
     // ZodStringFormat.init(inst, def);
-    core.$ZodCustomStringFormat.init(inst, def);
+    classic_schemas_core.$ZodCustomStringFormat.init(inst, def);
     ZodStringFormat.init(inst, def);
 })));
 function stringFormat(format, fnOrRegex, _params = {}) {
-    return core._stringFormat(ZodCustomStringFormat, format, fnOrRegex, _params);
+    return classic_schemas_core._stringFormat(ZodCustomStringFormat, format, fnOrRegex, _params);
 }
 function schemas_hostname(_params) {
-    return core._stringFormat(ZodCustomStringFormat, "hostname", regexes.hostname, _params);
+    return classic_schemas_core._stringFormat(ZodCustomStringFormat, "hostname", schemas_regexes.hostname, _params);
 }
 function schemas_hex(_params) {
-    return core._stringFormat(ZodCustomStringFormat, "hex", regexes.hex, _params);
+    return classic_schemas_core._stringFormat(ZodCustomStringFormat, "hex", schemas_regexes.hex, _params);
 }
 function schemas_currencyCode(_params) {
-    return core._stringFormat(ZodCustomStringFormat, "currency_code", regexes.currencyCode, _params);
+    return classic_schemas_core._stringFormat(ZodCustomStringFormat, "currency_code", schemas_regexes.currencyCode, _params);
 }
 function hash(alg, params) {
     const enc = params?.enc ?? "hex";
     const format = `${alg}_${enc}`;
-    const regex = core.regexes[format];
+    const regex = classic_schemas_core.regexes[format];
     if (!regex)
         throw new Error(`Unrecognized hash format: ${format}`);
-    return core._stringFormat(ZodCustomStringFormat, format, regex, params);
+    return classic_schemas_core._stringFormat(ZodCustomStringFormat, format, regex, params);
 }
 const ZodNumber = /*@__PURE__*/ $constructor("ZodNumber", (inst, def) => {
     $ZodNumber.init(inst, def);
@@ -66820,16 +67862,16 @@ function schemas_int(params) {
     return _int(ZodNumberFormat, params);
 }
 function float32(params) {
-    return core._float32(ZodNumberFormat, params);
+    return classic_schemas_core._float32(ZodNumberFormat, params);
 }
 function float64(params) {
-    return core._float64(ZodNumberFormat, params);
+    return classic_schemas_core._float64(ZodNumberFormat, params);
 }
 function int32(params) {
-    return core._int32(ZodNumberFormat, params);
+    return classic_schemas_core._int32(ZodNumberFormat, params);
 }
 function uint32(params) {
-    return core._uint32(ZodNumberFormat, params);
+    return classic_schemas_core._uint32(ZodNumberFormat, params);
 }
 const ZodBoolean = /*@__PURE__*/ $constructor("ZodBoolean", (inst, def) => {
     $ZodBoolean.init(inst, def);
@@ -66839,78 +67881,78 @@ const ZodBoolean = /*@__PURE__*/ $constructor("ZodBoolean", (inst, def) => {
 function schemas_boolean(params) {
     return _boolean(ZodBoolean, params);
 }
-const ZodBigInt = /*@__PURE__*/ $constructor("ZodBigInt", (inst, def) => {
-    $ZodBigInt.init(inst, def);
+const ZodBigInt = /*@__PURE__*/ (/* unused pure expression or super */ null && (classic_schemas_core.$constructor("ZodBigInt", (inst, def) => {
+    classic_schemas_core.$ZodBigInt.init(inst, def);
     ZodType.init(inst, def);
-    inst._zod.processJSONSchema = (ctx, json, params) => bigintProcessor(inst, ctx, json, params);
+    inst._zod.processJSONSchema = (ctx, json, params) => processors.bigintProcessor(inst, ctx, json, params);
 }, 
-/*@__PURE__*/ derived({
-    minValue: (inst) => aggregateChecks(inst).minimum ?? null,
-    maxValue: (inst) => aggregateChecks(inst).maximum ?? null,
-    format: (inst) => aggregateChecks(inst).format ?? null,
+/*@__PURE__*/ classic_schemas_util.derived({
+    minValue: (inst) => processors.aggregateChecks(inst).minimum ?? null,
+    maxValue: (inst) => processors.aggregateChecks(inst).maximum ?? null,
+    format: (inst) => processors.aggregateChecks(inst).format ?? null,
 }, {
     gte(value, params) {
-        return this.check(_gte(value, params));
+        return this.check(schemas_checks.gte(value, params));
     },
     min(value, params) {
-        return this.check(_gte(value, params));
+        return this.check(schemas_checks.gte(value, params));
     },
     gt(value, params) {
-        return this.check(_gt(value, params));
+        return this.check(schemas_checks.gt(value, params));
     },
     lt(value, params) {
-        return this.check(_lt(value, params));
+        return this.check(schemas_checks.lt(value, params));
     },
     lte(value, params) {
-        return this.check(_lte(value, params));
+        return this.check(schemas_checks.lte(value, params));
     },
     max(value, params) {
-        return this.check(_lte(value, params));
+        return this.check(schemas_checks.lte(value, params));
     },
     positive(params) {
-        return this.check(_gt(BigInt(0), params));
+        return this.check(schemas_checks.gt(BigInt(0), params));
     },
     negative(params) {
-        return this.check(_lt(BigInt(0), params));
+        return this.check(schemas_checks.lt(BigInt(0), params));
     },
     nonpositive(params) {
-        return this.check(_lte(BigInt(0), params));
+        return this.check(schemas_checks.lte(BigInt(0), params));
     },
     nonnegative(params) {
-        return this.check(_gte(BigInt(0), params));
+        return this.check(schemas_checks.gte(BigInt(0), params));
     },
     multipleOf(value, params) {
-        return this.check(_multipleOf(value, params));
+        return this.check(schemas_checks.multipleOf(value, params));
     },
-}));
+}))));
 function schemas_bigint(params) {
-    return core._bigint(ZodBigInt, params);
+    return classic_schemas_core._bigint(ZodBigInt, params);
 }
-const ZodBigIntFormat = /*@__PURE__*/ (/* unused pure expression or super */ null && (core.$constructor("ZodBigIntFormat", (inst, def) => {
-    core.$ZodBigIntFormat.init(inst, def);
+const ZodBigIntFormat = /*@__PURE__*/ (/* unused pure expression or super */ null && (classic_schemas_core.$constructor("ZodBigIntFormat", (inst, def) => {
+    classic_schemas_core.$ZodBigIntFormat.init(inst, def);
     ZodBigInt.init(inst, def);
 })));
 function int64(params) {
-    return core._int64(ZodBigIntFormat, params);
+    return classic_schemas_core._int64(ZodBigIntFormat, params);
 }
 function uint64(params) {
-    return core._uint64(ZodBigIntFormat, params);
+    return classic_schemas_core._uint64(ZodBigIntFormat, params);
 }
-const ZodSymbol = /*@__PURE__*/ (/* unused pure expression or super */ null && (core.$constructor("ZodSymbol", (inst, def) => {
-    core.$ZodSymbol.init(inst, def);
+const ZodSymbol = /*@__PURE__*/ (/* unused pure expression or super */ null && (classic_schemas_core.$constructor("ZodSymbol", (inst, def) => {
+    classic_schemas_core.$ZodSymbol.init(inst, def);
     ZodType.init(inst, def);
     inst._zod.processJSONSchema = (ctx, json, params) => processors.symbolProcessor(inst, ctx, json, params);
 })));
 function symbol(params) {
-    return core._symbol(ZodSymbol, params);
+    return classic_schemas_core._symbol(ZodSymbol, params);
 }
-const ZodUndefined = /*@__PURE__*/ (/* unused pure expression or super */ null && (core.$constructor("ZodUndefined", (inst, def) => {
-    core.$ZodUndefined.init(inst, def);
+const ZodUndefined = /*@__PURE__*/ (/* unused pure expression or super */ null && (classic_schemas_core.$constructor("ZodUndefined", (inst, def) => {
+    classic_schemas_core.$ZodUndefined.init(inst, def);
     ZodType.init(inst, def);
     inst._zod.processJSONSchema = (ctx, json, params) => processors.undefinedProcessor(inst, ctx, json, params);
 })));
 function schemas_undefined(params) {
-    return core._undefined(ZodUndefined, params);
+    return classic_schemas_core._undefined(ZodUndefined, params);
 }
 
 const ZodNull = /*@__PURE__*/ $constructor("ZodNull", (inst, def) => {
@@ -66946,34 +67988,34 @@ const ZodNever = /*@__PURE__*/ $constructor("ZodNever", (inst, def) => {
 function never(params) {
     return _never(ZodNever, params);
 }
-const ZodVoid = /*@__PURE__*/ (/* unused pure expression or super */ null && (core.$constructor("ZodVoid", (inst, def) => {
-    core.$ZodVoid.init(inst, def);
+const ZodVoid = /*@__PURE__*/ (/* unused pure expression or super */ null && (classic_schemas_core.$constructor("ZodVoid", (inst, def) => {
+    classic_schemas_core.$ZodVoid.init(inst, def);
     ZodType.init(inst, def);
     inst._zod.processJSONSchema = (ctx, json, params) => processors.voidProcessor(inst, ctx, json, params);
 })));
 function schemas_void(params) {
-    return core._void(ZodVoid, params);
+    return classic_schemas_core._void(ZodVoid, params);
 }
 
-const ZodDate = /*@__PURE__*/ $constructor("ZodDate", (inst, def) => {
-    $ZodDate.init(inst, def);
+const ZodDate = /*@__PURE__*/ (/* unused pure expression or super */ null && (classic_schemas_core.$constructor("ZodDate", (inst, def) => {
+    classic_schemas_core.$ZodDate.init(inst, def);
     ZodType.init(inst, def);
-    inst._zod.processJSONSchema = (ctx, json, params) => dateProcessor(inst, ctx, json, params);
-    inst.min = (value, params) => inst.check(_gte(value, params));
-    inst.max = (value, params) => inst.check(_lte(value, params));
+    inst._zod.processJSONSchema = (ctx, json, params) => processors.dateProcessor(inst, ctx, json, params);
+    inst.min = (value, params) => inst.check(schemas_checks.gte(value, params));
+    inst.max = (value, params) => inst.check(schemas_checks.lte(value, params));
 }, 
-/*@__PURE__*/ derived({
+/*@__PURE__*/ classic_schemas_util.derived({
     minDate: (inst) => {
-        const { minimum } = aggregateChecks(inst);
+        const { minimum } = processors.aggregateChecks(inst);
         return minimum ? new Date(minimum) : null;
     },
     maxDate: (inst) => {
-        const { maximum } = aggregateChecks(inst);
+        const { maximum } = processors.aggregateChecks(inst);
         return maximum ? new Date(maximum) : null;
     },
-}, {}));
+}, {}))));
 function schemas_date(params) {
-    return core._date(ZodDate, params);
+    return classic_schemas_core._date(ZodDate, params);
 }
 const ZodArray = /*@__PURE__*/ $constructor("ZodArray", (inst, def) => {
     _ensureDefaultMemoizer();
@@ -67071,7 +68113,7 @@ function strictObject(shape, params) {
         type: "object",
         shape,
         catchall: never(),
-        ...util.normalizeParams(params),
+        ...classic_schemas_util.normalizeParams(params),
     });
 }
 // looseObject
@@ -67096,9 +68138,9 @@ function union(options, params) {
         ...normalizeParams(params),
     });
 }
-const ZodXor = /*@__PURE__*/ (/* unused pure expression or super */ null && (core.$constructor("ZodXor", (inst, def) => {
+const ZodXor = /*@__PURE__*/ (/* unused pure expression or super */ null && (classic_schemas_core.$constructor("ZodXor", (inst, def) => {
     ZodUnion.init(inst, def);
-    core.$ZodXor.init(inst, def);
+    classic_schemas_core.$ZodXor.init(inst, def);
     inst._zod.processJSONSchema = (ctx, json, params) => processors.unionProcessor(inst, ctx, json, params);
     inst.options = def.options;
 })));
@@ -67110,7 +68152,7 @@ function xor(options, params) {
         type: "union",
         options: options,
         inclusive: false,
-        ...util.normalizeParams(params),
+        ...classic_schemas_util.normalizeParams(params),
     });
 }
 const ZodDiscriminatedUnion = /*@__PURE__*/ $constructor("ZodDiscriminatedUnion", (inst, def) => {
@@ -67138,11 +68180,11 @@ function intersection(left, right) {
         right: right,
     });
 }
-const ZodTuple = /*@__PURE__*/ $constructor("ZodTuple", (inst, def) => {
+const ZodTuple = /*@__PURE__*/ (/* unused pure expression or super */ null && (classic_schemas_core.$constructor("ZodTuple", (inst, def) => {
     _ensureDefaultMemoizer();
-    $ZodTuple.init(inst, def);
+    classic_schemas_core.$ZodTuple.init(inst, def);
     ZodType.init(inst, def);
-    inst._zod.processJSONSchema = (ctx, json, params) => tupleProcessor(inst, ctx, json, params);
+    inst._zod.processJSONSchema = (ctx, json, params) => processors.tupleProcessor(inst, ctx, json, params);
 }, {
     rest(rest) {
         return this.clone({
@@ -67160,16 +68202,16 @@ const ZodTuple = /*@__PURE__*/ $constructor("ZodTuple", (inst, def) => {
             items: def.items.map((item) => new ZodOptional({ type: "optional", innerType: item })),
         });
     },
-});
+})));
 function tuple(items, _paramsOrRest, _params) {
-    const hasRest = _paramsOrRest instanceof core.$ZodType;
+    const hasRest = _paramsOrRest instanceof classic_schemas_core.$ZodType;
     const params = hasRest ? _params : _paramsOrRest;
     const rest = hasRest ? _paramsOrRest : null;
     return new ZodTuple({
         type: "tuple",
         items: items,
         rest,
-        ...util.normalizeParams(params),
+        ...classic_schemas_util.normalizeParams(params),
     });
 }
 const ZodRecord = /*@__PURE__*/ $constructor("ZodRecord", (inst, def) => {
@@ -67203,7 +68245,7 @@ function partialRecord(keyType, valueType, params) {
         type: "record",
         keyType,
         valueType: valueType,
-        ...util.normalizeParams(params),
+        ...classic_schemas_util.normalizeParams(params),
         partial: true,
     });
 }
@@ -67213,44 +68255,44 @@ function looseRecord(keyType, valueType, params) {
         keyType,
         valueType: valueType,
         mode: "loose",
-        ...util.normalizeParams(params),
+        ...classic_schemas_util.normalizeParams(params),
     });
 }
-const ZodMap = /*@__PURE__*/ (/* unused pure expression or super */ null && (core.$constructor("ZodMap", (inst, def) => {
+const ZodMap = /*@__PURE__*/ (/* unused pure expression or super */ null && (classic_schemas_core.$constructor("ZodMap", (inst, def) => {
     _ensureDefaultMemoizer();
-    core.$ZodMap.init(inst, def);
+    classic_schemas_core.$ZodMap.init(inst, def);
     ZodType.init(inst, def);
     inst._zod.processJSONSchema = (ctx, json, params) => processors.mapProcessor(inst, ctx, json, params);
     inst.keyType = def.keyType;
     inst.valueType = def.valueType;
-    inst.min = (...args) => inst.check(core._minSize(...args));
-    inst.nonempty = (params) => inst.check(core._minSize(1, params));
-    inst.max = (...args) => inst.check(core._maxSize(...args));
-    inst.size = (...args) => inst.check(core._size(...args));
+    inst.min = (...args) => inst.check(classic_schemas_core._minSize(...args));
+    inst.nonempty = (params) => inst.check(classic_schemas_core._minSize(1, params));
+    inst.max = (...args) => inst.check(classic_schemas_core._maxSize(...args));
+    inst.size = (...args) => inst.check(classic_schemas_core._size(...args));
 })));
 function map(keyType, valueType, params) {
     return new ZodMap({
         type: "map",
         keyType: keyType,
         valueType: valueType,
-        ...util.normalizeParams(params),
+        ...classic_schemas_util.normalizeParams(params),
     });
 }
-const ZodSet = /*@__PURE__*/ (/* unused pure expression or super */ null && (core.$constructor("ZodSet", (inst, def) => {
+const ZodSet = /*@__PURE__*/ (/* unused pure expression or super */ null && (classic_schemas_core.$constructor("ZodSet", (inst, def) => {
     _ensureDefaultMemoizer();
-    core.$ZodSet.init(inst, def);
+    classic_schemas_core.$ZodSet.init(inst, def);
     ZodType.init(inst, def);
     inst._zod.processJSONSchema = (ctx, json, params) => processors.setProcessor(inst, ctx, json, params);
-    inst.min = (...args) => inst.check(core._minSize(...args));
-    inst.nonempty = (params) => inst.check(core._minSize(1, params));
-    inst.max = (...args) => inst.check(core._maxSize(...args));
-    inst.size = (...args) => inst.check(core._size(...args));
+    inst.min = (...args) => inst.check(classic_schemas_core._minSize(...args));
+    inst.nonempty = (params) => inst.check(classic_schemas_core._minSize(1, params));
+    inst.max = (...args) => inst.check(classic_schemas_core._maxSize(...args));
+    inst.size = (...args) => inst.check(classic_schemas_core._size(...args));
 })));
 function set(valueType, params) {
     return new ZodSet({
         type: "set",
         valueType: valueType,
-        ...util.normalizeParams(params),
+        ...classic_schemas_util.normalizeParams(params),
     });
 }
 const ZodEnum = /*@__PURE__*/ $constructor("ZodEnum", (inst, def) => {
@@ -67314,7 +68356,7 @@ function nativeEnum(entries, params) {
     return new ZodEnum({
         type: "enum",
         entries,
-        ...util.normalizeParams(params),
+        ...classic_schemas_util.normalizeParams(params),
     });
 }
 const ZodLiteral = /*@__PURE__*/ $constructor("ZodLiteral", (inst, def) => {
@@ -67338,16 +68380,16 @@ function literal(value, params) {
         ...normalizeParams(params),
     });
 }
-const ZodFile = /*@__PURE__*/ (/* unused pure expression or super */ null && (core.$constructor("ZodFile", (inst, def) => {
-    core.$ZodFile.init(inst, def);
+const ZodFile = /*@__PURE__*/ (/* unused pure expression or super */ null && (classic_schemas_core.$constructor("ZodFile", (inst, def) => {
+    classic_schemas_core.$ZodFile.init(inst, def);
     ZodType.init(inst, def);
     inst._zod.processJSONSchema = (ctx, json, params) => processors.fileProcessor(inst, ctx, json, params);
-    inst.min = (size, params) => inst.check(core._minSize(size, params));
-    inst.max = (size, params) => inst.check(core._maxSize(size, params));
-    inst.mime = (types, params) => inst.check(core._mime(Array.isArray(types) ? types : [types], params));
+    inst.min = (size, params) => inst.check(classic_schemas_core._minSize(size, params));
+    inst.max = (size, params) => inst.check(classic_schemas_core._maxSize(size, params));
+    inst.mime = (types, params) => inst.check(classic_schemas_core._mime(Array.isArray(types) ? types : [types], params));
 })));
 function file(params) {
-    return core._file(ZodFile, params);
+    return classic_schemas_core._file(ZodFile, params);
 }
 const ZodTransform = /*@__PURE__*/ $constructor("ZodTransform", (inst, def) => {
     _ensureDefaultMemoizer();
@@ -67476,8 +68518,8 @@ function nonoptional(innerType, params) {
         ...normalizeParams(params),
     });
 }
-const ZodSuccess = /*@__PURE__*/ (/* unused pure expression or super */ null && (core.$constructor("ZodSuccess", (inst, def) => {
-    core.$ZodSuccess.init(inst, def);
+const ZodSuccess = /*@__PURE__*/ (/* unused pure expression or super */ null && (classic_schemas_core.$constructor("ZodSuccess", (inst, def) => {
+    classic_schemas_core.$ZodSuccess.init(inst, def);
     ZodType.init(inst, def);
     inst._zod.processJSONSchema = (ctx, json, params) => processors.successProcessor(inst, ctx, json, params);
     inst.unwrap = () => inst._zod.def.innerType;
@@ -67503,13 +68545,13 @@ function schemas_catch(innerType, catchValue) {
     });
 }
 
-const ZodNaN = /*@__PURE__*/ (/* unused pure expression or super */ null && (core.$constructor("ZodNaN", (inst, def) => {
-    core.$ZodNaN.init(inst, def);
+const ZodNaN = /*@__PURE__*/ (/* unused pure expression or super */ null && (classic_schemas_core.$constructor("ZodNaN", (inst, def) => {
+    classic_schemas_core.$ZodNaN.init(inst, def);
     ZodType.init(inst, def);
     inst._zod.processJSONSchema = (ctx, json, params) => processors.nanProcessor(inst, ctx, json, params);
 })));
 function nan(params) {
-    return core._nan(ZodNaN, params);
+    return classic_schemas_core._nan(ZodNaN, params);
 }
 const ZodPipe = /*@__PURE__*/ $constructor("ZodPipe", (inst, def) => {
     $ZodPipe.init(inst, def);
@@ -67526,9 +68568,9 @@ function pipe(in_, out) {
         // ...util.normalizeParams(params),
     });
 }
-const ZodCodec = /*@__PURE__*/ (/* unused pure expression or super */ null && (core.$constructor("ZodCodec", (inst, def) => {
+const ZodCodec = /*@__PURE__*/ (/* unused pure expression or super */ null && (classic_schemas_core.$constructor("ZodCodec", (inst, def) => {
     ZodPipe.init(inst, def);
-    core.$ZodCodec.init(inst, def);
+    classic_schemas_core.$ZodCodec.init(inst, def);
 })));
 function codec(in_, out, params) {
     return new ZodCodec({
@@ -67565,8 +68607,8 @@ function readonly(innerType) {
         innerType: innerType,
     });
 }
-const ZodTemplateLiteral = /*@__PURE__*/ (/* unused pure expression or super */ null && (core.$constructor("ZodTemplateLiteral", (inst, def) => {
-    core.$ZodTemplateLiteral.init(inst, def);
+const ZodTemplateLiteral = /*@__PURE__*/ (/* unused pure expression or super */ null && (classic_schemas_core.$constructor("ZodTemplateLiteral", (inst, def) => {
+    classic_schemas_core.$ZodTemplateLiteral.init(inst, def);
     ZodType.init(inst, def);
     inst._zod.processJSONSchema = (ctx, json, params) => processors.templateLiteralProcessor(inst, ctx, json, params);
 })));
@@ -67574,11 +68616,11 @@ function templateLiteral(parts, params) {
     return new ZodTemplateLiteral({
         type: "template_literal",
         parts,
-        ...util.normalizeParams(params),
+        ...classic_schemas_util.normalizeParams(params),
     });
 }
-const ZodLazy = /*@__PURE__*/ (/* unused pure expression or super */ null && (core.$constructor("ZodLazy", (inst, def) => {
-    core.$ZodLazy.init(inst, def);
+const ZodLazy = /*@__PURE__*/ (/* unused pure expression or super */ null && (classic_schemas_core.$constructor("ZodLazy", (inst, def) => {
+    classic_schemas_core.$ZodLazy.init(inst, def);
     ZodType.init(inst, def);
     inst._zod.processJSONSchema = (ctx, json, params) => processors.lazyProcessor(inst, ctx, json, params);
     inst.unwrap = () => inst._zod.def.getter();
@@ -67589,8 +68631,8 @@ function lazy(getter) {
         getter: getter,
     });
 }
-const ZodPromise = /*@__PURE__*/ (/* unused pure expression or super */ null && (core.$constructor("ZodPromise", (inst, def) => {
-    core.$ZodPromise.init(inst, def);
+const ZodPromise = /*@__PURE__*/ (/* unused pure expression or super */ null && (classic_schemas_core.$constructor("ZodPromise", (inst, def) => {
+    classic_schemas_core.$ZodPromise.init(inst, def);
     ZodType.init(inst, def);
     inst._zod.processJSONSchema = (ctx, json, params) => processors.promiseProcessor(inst, ctx, json, params);
     inst.unwrap = () => inst._zod.def.innerType;
@@ -67601,8 +68643,8 @@ function promise(innerType) {
         innerType: innerType,
     });
 }
-const ZodFunction = /*@__PURE__*/ (/* unused pure expression or super */ null && (core.$constructor("ZodFunction", (inst, def) => {
-    core.$ZodFunction.init(inst, def);
+const ZodFunction = /*@__PURE__*/ (/* unused pure expression or super */ null && (classic_schemas_core.$constructor("ZodFunction", (inst, def) => {
+    classic_schemas_core.$ZodFunction.init(inst, def);
     ZodType.init(inst, def);
     inst._zod.processJSONSchema = (ctx, json, params) => processors.functionProcessor(inst, ctx, json, params);
 })));
@@ -67621,7 +68663,7 @@ const ZodCustom = /*@__PURE__*/ $constructor("ZodCustom", (inst, def) => {
 });
 // custom checks
 function check(fn) {
-    const ch = new core.$ZodCheck({
+    const ch = new classic_schemas_core.$ZodCheck({
         check: "custom",
         // ...util.normalizeParams(params),
     });
@@ -67641,21 +68683,21 @@ function superRefine(fn, params) {
 // Re-export describe and meta from core
 const schemas_describe = describe;
 const schemas_meta = meta;
-const ZodInstanceOf = /*@__PURE__*/ $constructor("ZodInstanceOf", (inst, def) => {
+const ZodInstanceOf = /*@__PURE__*/ (/* unused pure expression or super */ null && (classic_schemas_core.$constructor("ZodInstanceOf", (inst, def) => {
     ZodCustom.init(inst, def);
 }, {
     properties(shape, params) {
         // asserts in place, so the narrowed output type is truthful without a wrapper
-        return this.check(_properties(shape, params));
+        return this.check(classic_schemas_core._properties(shape, params));
     },
-});
+})));
 function _instanceof(cls, params = {}) {
     const inst = new ZodInstanceOf({
         type: "custom",
         check: "custom",
         fn: (data) => data instanceof cls,
         abort: true,
-        ...util.normalizeParams(params),
+        ...classic_schemas_util.normalizeParams(params),
     });
     inst._zod.bag.Class = cls;
     // Override check to emit invalid_type instead of custom
@@ -67674,7 +68716,7 @@ function _instanceof(cls, params = {}) {
 }
 
 // stringbool
-const stringbool = (...args) => core._stringbool({
+const stringbool = (...args) => classic_schemas_core._stringbool({
     Codec: ZodCodec,
     Boolean: ZodBoolean,
     String: ZodString,
@@ -67694,7 +68736,11 @@ function preprocess(fn, schema) {
     });
 }
 
-;// CONCATENATED MODULE: ./node_modules/zod/v4/classic/iso.js
+;// ./node_modules/zod/v4/classic/iso.js
+/* unused harmony import specifier */ var iso_core;
+/* unused harmony import specifier */ var iso_ZodISODate;
+/* unused harmony import specifier */ var iso_ZodISOTime;
+/* unused harmony import specifier */ var iso_ZodISODuration;
 
 
 
@@ -67702,20 +68748,20 @@ function iso_datetime(params) {
     return _isoDateTime(ZodISODateTime, params);
 }
 function iso_date(params) {
-    return core._isoDate(ZodISODate, params);
+    return iso_core._isoDate(iso_ZodISODate, params);
 }
 function iso_time(params) {
-    return core._isoTime(ZodISOTime, params);
+    return iso_core._isoTime(iso_ZodISOTime, params);
 }
 function iso_duration(params) {
-    return core._isoDuration(ZodISODuration, params);
+    return iso_core._isoDuration(iso_ZodISODuration, params);
 }
 
-;// CONCATENATED MODULE: ./node_modules/@modelcontextprotocol/sdk/dist/esm/types.js
+;// ./node_modules/@modelcontextprotocol/sdk/dist/esm/types.js
 
-const types_LATEST_PROTOCOL_VERSION = '2025-11-25';
+const LATEST_PROTOCOL_VERSION = '2025-11-25';
 const DEFAULT_NEGOTIATED_PROTOCOL_VERSION = '2025-03-26';
-const SUPPORTED_PROTOCOL_VERSIONS = [types_LATEST_PROTOCOL_VERSION, '2025-06-18', '2025-03-26', '2024-11-05', '2024-10-07'];
+const SUPPORTED_PROTOCOL_VERSIONS = [LATEST_PROTOCOL_VERSION, '2025-06-18', '2025-03-26', '2024-11-05', '2024-10-07'];
 const RELATED_TASK_META_KEY = 'io.modelcontextprotocol/related-task';
 /* JSON-RPC types */
 const JSONRPC_VERSION = '2.0';
@@ -69760,7 +70806,7 @@ class UrlElicitationRequiredError extends McpError {
     }
 }
 //# sourceMappingURL=types.js.map
-;// CONCATENATED MODULE: ./node_modules/@modelcontextprotocol/sdk/dist/esm/experimental/tasks/interfaces.js
+;// ./node_modules/@modelcontextprotocol/sdk/dist/esm/experimental/tasks/interfaces.js
 /**
  * Experimental task interfaces for MCP SDK.
  * WARNING: These APIs are experimental and may change without notice.
@@ -69777,8 +70823,8 @@ function isTerminal(status) {
     return status === 'completed' || status === 'failed' || status === 'cancelled';
 }
 //# sourceMappingURL=interfaces.js.map
-;// CONCATENATED MODULE: ./node_modules/zod-to-json-schema/dist/esm/Options.js
-const Options_ignoreOverride = Symbol("Let zodToJsonSchema decide on which parser to use");
+;// ./node_modules/zod-to-json-schema/dist/esm/Options.js
+const ignoreOverride = Symbol("Let zodToJsonSchema decide on which parser to use");
 const jsonDescription = (jsonSchema, def) => {
     if (def.description) {
         try {
@@ -69791,7 +70837,7 @@ const jsonDescription = (jsonSchema, def) => {
     }
     return jsonSchema;
 };
-const defaultOptions = {
+const defaultOptions = (/* unused pure expression or super */ null && ({
     name: undefined,
     $refStrategy: "root",
     basePath: ["#"],
@@ -69814,8 +70860,8 @@ const defaultOptions = {
     base64Strategy: "contentEncoding:base64",
     nameStrategy: "ref",
     openAiAnyTypeName: "OpenAiAnyType"
-};
-const Options_getDefaultOptions = (options) => (typeof options === "string"
+}));
+const getDefaultOptions = (options) => (typeof options === "string"
     ? {
         ...defaultOptions,
         name: options,
@@ -69825,10 +70871,11 @@ const Options_getDefaultOptions = (options) => (typeof options === "string"
         ...options,
     });
 
-;// CONCATENATED MODULE: ./node_modules/zod-to-json-schema/dist/esm/Refs.js
+;// ./node_modules/zod-to-json-schema/dist/esm/Refs.js
+/* unused harmony import specifier */ var Refs_getDefaultOptions;
 
-const Refs_getRefs = (options) => {
-    const _options = getDefaultOptions(options);
+const getRefs = (options) => {
+    const _options = Refs_getDefaultOptions(options);
     const currentPath = _options.name !== undefined
         ? [..._options.basePath, _options.definitionPath, _options.name]
         : _options.basePath;
@@ -69849,11 +70896,14 @@ const Refs_getRefs = (options) => {
     };
 };
 
-;// CONCATENATED MODULE: ./node_modules/zod-to-json-schema/dist/esm/parsers/array.js
+;// ./node_modules/zod-to-json-schema/dist/esm/parsers/array.js
+/* unused harmony import specifier */ var ZodFirstPartyTypeKind;
+/* unused harmony import specifier */ var setResponseValueAndErrors;
+/* unused harmony import specifier */ var parseDef;
 
 
 
-function array_parseArrayDef(def, refs) {
+function parseArrayDef(def, refs) {
     const res = {
         type: "array",
     };
@@ -69877,50 +70927,56 @@ function array_parseArrayDef(def, refs) {
     return res;
 }
 
-;// CONCATENATED MODULE: ./node_modules/zod-to-json-schema/dist/esm/parsers/branded.js
+;// ./node_modules/zod-to-json-schema/dist/esm/parsers/branded.js
+/* unused harmony import specifier */ var branded_parseDef;
 
-function branded_parseBrandedDef(_def, refs) {
-    return parseDef(_def.type._def, refs);
+function parseBrandedDef(_def, refs) {
+    return branded_parseDef(_def.type._def, refs);
 }
 
-;// CONCATENATED MODULE: ./node_modules/zod-to-json-schema/dist/esm/parsers/catch.js
+;// ./node_modules/zod-to-json-schema/dist/esm/parsers/catch.js
+/* unused harmony import specifier */ var catch_parseDef;
 
-const catch_parseCatchDef = (def, refs) => {
-    return parseDef(def.innerType._def, refs);
+const parseCatchDef = (def, refs) => {
+    return catch_parseDef(def.innerType._def, refs);
 };
 
-;// CONCATENATED MODULE: ./node_modules/zod-to-json-schema/dist/esm/parsers/default.js
+;// ./node_modules/zod-to-json-schema/dist/esm/parsers/default.js
+/* unused harmony import specifier */ var default_parseDef;
 
-function default_parseDefaultDef(_def, refs) {
+function parseDefaultDef(_def, refs) {
     return {
-        ...parseDef(_def.innerType._def, refs),
+        ...default_parseDef(_def.innerType._def, refs),
         default: _def.defaultValue(),
     };
 }
 
-;// CONCATENATED MODULE: ./node_modules/zod-to-json-schema/dist/esm/parsers/effects.js
+;// ./node_modules/zod-to-json-schema/dist/esm/parsers/effects.js
+/* unused harmony import specifier */ var effects_parseDef;
+/* unused harmony import specifier */ var parseAnyDef;
 
 
-function effects_parseEffectsDef(_def, refs) {
+function parseEffectsDef(_def, refs) {
     return refs.effectStrategy === "input"
-        ? parseDef(_def.schema._def, refs)
+        ? effects_parseDef(_def.schema._def, refs)
         : parseAnyDef(refs);
 }
 
-;// CONCATENATED MODULE: ./node_modules/zod-to-json-schema/dist/esm/parsers/intersection.js
+;// ./node_modules/zod-to-json-schema/dist/esm/parsers/intersection.js
+/* unused harmony import specifier */ var intersection_parseDef;
 
 const isJsonSchema7AllOfType = (type) => {
     if ("type" in type && type.type === "string")
         return false;
     return "allOf" in type;
 };
-function intersection_parseIntersectionDef(def, refs) {
+function parseIntersectionDef(def, refs) {
     const allOf = [
-        parseDef(def.left._def, {
+        intersection_parseDef(def.left._def, {
             ...refs,
             currentPath: [...refs.currentPath, "allOf", "0"],
         }),
-        parseDef(def.right._def, {
+        intersection_parseDef(def.right._def, {
             ...refs,
             currentPath: [...refs.currentPath, "allOf", "1"],
         }),
@@ -69961,16 +71017,17 @@ function intersection_parseIntersectionDef(def, refs) {
         : undefined;
 }
 
-;// CONCATENATED MODULE: ./node_modules/zod-to-json-schema/dist/esm/parsers/string.js
+;// ./node_modules/zod-to-json-schema/dist/esm/parsers/string.js
+/* unused harmony import specifier */ var string_setResponseValueAndErrors;
 
-let emojiRegex = undefined;
+let emojiRegex = (/* unused pure expression or super */ null && (undefined));
 /**
  * Generated from the regular expressions found here as of 2024-05-22:
  * https://github.com/colinhacks/zod/blob/master/src/types.ts.
  *
  * Expressions with /i flag have been changed accordingly.
  */
-const zodPatterns = {
+const zodPatterns = (/* unused pure expression or super */ null && ({
     /**
      * `c` was changed to `[cC]` to replicate /i flag
      */
@@ -70016,8 +71073,8 @@ const zodPatterns = {
     base64url: /^([0-9a-zA-Z-_]{4})*(([0-9a-zA-Z-_]{2}(==)?)|([0-9a-zA-Z-_]{3}(=)?))?$/,
     nanoid: /^[a-zA-Z0-9_-]{21}$/,
     jwt: /^[A-Za-z0-9-_]+\.[A-Za-z0-9-_]+\.[A-Za-z0-9-_]*$/,
-};
-function string_parseStringDef(def, refs) {
+}));
+function parseStringDef(def, refs) {
     const res = {
         type: "string",
     };
@@ -70025,12 +71082,12 @@ function string_parseStringDef(def, refs) {
         for (const check of def.checks) {
             switch (check.kind) {
                 case "min":
-                    setResponseValueAndErrors(res, "minLength", typeof res.minLength === "number"
+                    string_setResponseValueAndErrors(res, "minLength", typeof res.minLength === "number"
                         ? Math.max(res.minLength, check.value)
                         : check.value, check.message, refs);
                     break;
                 case "max":
-                    setResponseValueAndErrors(res, "maxLength", typeof res.maxLength === "number"
+                    string_setResponseValueAndErrors(res, "maxLength", typeof res.maxLength === "number"
                         ? Math.min(res.maxLength, check.value)
                         : check.value, check.message, refs);
                     break;
@@ -70081,10 +71138,10 @@ function string_parseStringDef(def, refs) {
                     addFormat(res, "duration", check.message, refs);
                     break;
                 case "length":
-                    setResponseValueAndErrors(res, "minLength", typeof res.minLength === "number"
+                    string_setResponseValueAndErrors(res, "minLength", typeof res.minLength === "number"
                         ? Math.max(res.minLength, check.value)
                         : check.value, check.message, refs);
-                    setResponseValueAndErrors(res, "maxLength", typeof res.maxLength === "number"
+                    string_setResponseValueAndErrors(res, "maxLength", typeof res.maxLength === "number"
                         ? Math.min(res.maxLength, check.value)
                         : check.value, check.message, refs);
                     break;
@@ -70130,7 +71187,7 @@ function string_parseStringDef(def, refs) {
                             break;
                         }
                         case "contentEncoding:base64": {
-                            setResponseValueAndErrors(res, "contentEncoding", "base64", check.message, refs);
+                            string_setResponseValueAndErrors(res, "contentEncoding", "base64", check.message, refs);
                             break;
                         }
                         case "pattern:zod": {
@@ -70199,7 +71256,7 @@ function addFormat(schema, value, message, refs) {
         });
     }
     else {
-        setResponseValueAndErrors(schema, "format", value, message, refs);
+        string_setResponseValueAndErrors(schema, "format", value, message, refs);
     }
 }
 // Adds a "pattern" keyword to the schema. If a pattern exists, both patterns will be joined in an allOf-node, along with subsequent ones.
@@ -70231,7 +71288,7 @@ function string_addPattern(schema, regex, message, refs) {
         });
     }
     else {
-        setResponseValueAndErrors(schema, "pattern", stringifyRegExpWithFlags(regex, refs), message, refs);
+        string_setResponseValueAndErrors(schema, "pattern", stringifyRegExpWithFlags(regex, refs), message, refs);
     }
 }
 // Mutate z.string.regex() in a best attempt to accommodate for regex flags when applyRegexFlags is true
@@ -70315,34 +71372,39 @@ function stringifyRegExpWithFlags(regex, refs) {
     return pattern;
 }
 
-;// CONCATENATED MODULE: ./node_modules/zod-to-json-schema/dist/esm/parsers/record.js
+;// ./node_modules/zod-to-json-schema/dist/esm/parsers/record.js
+/* unused harmony import specifier */ var record_ZodFirstPartyTypeKind;
+/* unused harmony import specifier */ var record_parseDef;
+/* unused harmony import specifier */ var record_parseStringDef;
+/* unused harmony import specifier */ var record_parseBrandedDef;
+/* unused harmony import specifier */ var record_parseAnyDef;
 
 
 
 
 
-function record_parseRecordDef(def, refs) {
+function parseRecordDef(def, refs) {
     if (refs.target === "openAi") {
         console.warn("Warning: OpenAI may not support records in schemas! Try an array of key-value pairs instead.");
     }
     if (refs.target === "openApi3" &&
-        def.keyType?._def.typeName === ZodFirstPartyTypeKind.ZodEnum) {
+        def.keyType?._def.typeName === record_ZodFirstPartyTypeKind.ZodEnum) {
         return {
             type: "object",
             required: def.keyType._def.values,
             properties: def.keyType._def.values.reduce((acc, key) => ({
                 ...acc,
-                [key]: parseDef(def.valueType._def, {
+                [key]: record_parseDef(def.valueType._def, {
                     ...refs,
                     currentPath: [...refs.currentPath, "properties", key],
-                }) ?? parseAnyDef(refs),
+                }) ?? record_parseAnyDef(refs),
             }), {}),
             additionalProperties: refs.rejectedAdditionalProperties,
         };
     }
     const schema = {
         type: "object",
-        additionalProperties: parseDef(def.valueType._def, {
+        additionalProperties: record_parseDef(def.valueType._def, {
             ...refs,
             currentPath: [...refs.currentPath, "additionalProperties"],
         }) ?? refs.allowedAdditionalProperties,
@@ -70350,15 +71412,15 @@ function record_parseRecordDef(def, refs) {
     if (refs.target === "openApi3") {
         return schema;
     }
-    if (def.keyType?._def.typeName === ZodFirstPartyTypeKind.ZodString &&
+    if (def.keyType?._def.typeName === record_ZodFirstPartyTypeKind.ZodString &&
         def.keyType._def.checks?.length) {
-        const { type, ...keyType } = parseStringDef(def.keyType._def, refs);
+        const { type, ...keyType } = record_parseStringDef(def.keyType._def, refs);
         return {
             ...schema,
             propertyNames: keyType,
         };
     }
-    else if (def.keyType?._def.typeName === ZodFirstPartyTypeKind.ZodEnum) {
+    else if (def.keyType?._def.typeName === record_ZodFirstPartyTypeKind.ZodEnum) {
         return {
             ...schema,
             propertyNames: {
@@ -70366,10 +71428,10 @@ function record_parseRecordDef(def, refs) {
             },
         };
     }
-    else if (def.keyType?._def.typeName === ZodFirstPartyTypeKind.ZodBranded &&
-        def.keyType._def.type._def.typeName === ZodFirstPartyTypeKind.ZodString &&
+    else if (def.keyType?._def.typeName === record_ZodFirstPartyTypeKind.ZodBranded &&
+        def.keyType._def.type._def.typeName === record_ZodFirstPartyTypeKind.ZodString &&
         def.keyType._def.type._def.checks?.length) {
-        const { type, ...keyType } = parseBrandedDef(def.keyType._def, refs);
+        const { type, ...keyType } = record_parseBrandedDef(def.keyType._def, refs);
         return {
             ...schema,
             propertyNames: keyType,
@@ -70378,22 +71440,25 @@ function record_parseRecordDef(def, refs) {
     return schema;
 }
 
-;// CONCATENATED MODULE: ./node_modules/zod-to-json-schema/dist/esm/parsers/map.js
+;// ./node_modules/zod-to-json-schema/dist/esm/parsers/map.js
+/* unused harmony import specifier */ var map_parseDef;
+/* unused harmony import specifier */ var map_parseRecordDef;
+/* unused harmony import specifier */ var map_parseAnyDef;
 
 
 
-function map_parseMapDef(def, refs) {
+function parseMapDef(def, refs) {
     if (refs.mapStrategy === "record") {
-        return parseRecordDef(def, refs);
+        return map_parseRecordDef(def, refs);
     }
-    const keys = parseDef(def.keyType._def, {
+    const keys = map_parseDef(def.keyType._def, {
         ...refs,
         currentPath: [...refs.currentPath, "items", "items", "0"],
-    }) || parseAnyDef(refs);
-    const values = parseDef(def.valueType._def, {
+    }) || map_parseAnyDef(refs);
+    const values = map_parseDef(def.valueType._def, {
         ...refs,
         currentPath: [...refs.currentPath, "items", "items", "1"],
-    }) || parseAnyDef(refs);
+    }) || map_parseAnyDef(refs);
     return {
         type: "array",
         maxItems: 125,
@@ -70406,25 +71471,26 @@ function map_parseMapDef(def, refs) {
     };
 }
 
-;// CONCATENATED MODULE: ./node_modules/zod-to-json-schema/dist/esm/parsers/union.js
+;// ./node_modules/zod-to-json-schema/dist/esm/parsers/union.js
+/* unused harmony import specifier */ var union_parseDef;
 
-const union_primitiveMappings = {
+const primitiveMappings = (/* unused pure expression or super */ null && ({
     ZodString: "string",
     ZodNumber: "number",
     ZodBigInt: "integer",
     ZodBoolean: "boolean",
     ZodNull: "null",
-};
-function union_parseUnionDef(def, refs) {
+}));
+function parseUnionDef(def, refs) {
     if (refs.target === "openApi3")
         return asAnyOf(def, refs);
     const options = def.options instanceof Map ? Array.from(def.options.values()) : def.options;
     // This blocks tries to look ahead a bit to produce nicer looking schemas with type array instead of anyOf.
-    if (options.every((x) => x._def.typeName in union_primitiveMappings &&
+    if (options.every((x) => x._def.typeName in primitiveMappings &&
         (!x._def.checks || !x._def.checks.length))) {
         // all types in union are primitive and lack checks, so might as well squash into {type: [...]}
         const types = options.reduce((types, x) => {
-            const type = union_primitiveMappings[x._def.typeName]; //Can be safely casted due to row 43
+            const type = primitiveMappings[x._def.typeName]; //Can be safely casted due to row 43
             return type && !types.includes(type) ? [...types, type] : types;
         }, []);
         return {
@@ -70478,7 +71544,7 @@ const asAnyOf = (def, refs) => {
     const anyOf = (def.options instanceof Map
         ? Array.from(def.options.values())
         : def.options)
-        .map((x, i) => parseDef(x._def, {
+        .map((x, i) => union_parseDef(x._def, {
         ...refs,
         currentPath: [...refs.currentPath, "anyOf", `${i}`],
     }))
@@ -70488,27 +71554,29 @@ const asAnyOf = (def, refs) => {
     return anyOf.length ? { anyOf } : undefined;
 };
 
-;// CONCATENATED MODULE: ./node_modules/zod-to-json-schema/dist/esm/parsers/nullable.js
+;// ./node_modules/zod-to-json-schema/dist/esm/parsers/nullable.js
+/* unused harmony import specifier */ var nullable_parseDef;
+/* unused harmony import specifier */ var nullable_primitiveMappings;
 
 
-function nullable_parseNullableDef(def, refs) {
+function parseNullableDef(def, refs) {
     if (["ZodString", "ZodNumber", "ZodBigInt", "ZodBoolean", "ZodNull"].includes(def.innerType._def.typeName) &&
         (!def.innerType._def.checks || !def.innerType._def.checks.length)) {
         if (refs.target === "openApi3") {
             return {
-                type: primitiveMappings[def.innerType._def.typeName],
+                type: nullable_primitiveMappings[def.innerType._def.typeName],
                 nullable: true,
             };
         }
         return {
             type: [
-                primitiveMappings[def.innerType._def.typeName],
+                nullable_primitiveMappings[def.innerType._def.typeName],
                 "null",
             ],
         };
     }
     if (refs.target === "openApi3") {
-        const base = parseDef(def.innerType._def, {
+        const base = nullable_parseDef(def.innerType._def, {
             ...refs,
             currentPath: [...refs.currentPath],
         });
@@ -70516,16 +71584,17 @@ function nullable_parseNullableDef(def, refs) {
             return { allOf: [base], nullable: true };
         return base && { ...base, nullable: true };
     }
-    const base = parseDef(def.innerType._def, {
+    const base = nullable_parseDef(def.innerType._def, {
         ...refs,
         currentPath: [...refs.currentPath, "anyOf", "0"],
     });
     return base && { anyOf: [base, { type: "null" }] };
 }
 
-;// CONCATENATED MODULE: ./node_modules/zod-to-json-schema/dist/esm/parsers/object.js
+;// ./node_modules/zod-to-json-schema/dist/esm/parsers/object.js
+/* unused harmony import specifier */ var object_parseDef;
 
-function object_parseObjectDef(def, refs) {
+function parseObjectDef(def, refs) {
     const forceOptionalIntoNullable = refs.target === "openAi";
     const result = {
         type: "object",
@@ -70548,7 +71617,7 @@ function object_parseObjectDef(def, refs) {
             }
             propOptional = false;
         }
-        const parsedDef = parseDef(propDef._def, {
+        const parsedDef = object_parseDef(propDef._def, {
             ...refs,
             currentPath: [...refs.currentPath, "properties", propName],
             propertyPath: [...refs.currentPath, "properties", propName],
@@ -70572,7 +71641,7 @@ function object_parseObjectDef(def, refs) {
 }
 function decideAdditionalProperties(def, refs) {
     if (def.catchall._def.typeName !== "ZodNever") {
-        return parseDef(def.catchall._def, {
+        return object_parseDef(def.catchall._def, {
             ...refs,
             currentPath: [...refs.currentPath, "additionalProperties"],
         });
@@ -70597,14 +71666,16 @@ function safeIsOptional(schema) {
     }
 }
 
-;// CONCATENATED MODULE: ./node_modules/zod-to-json-schema/dist/esm/parsers/optional.js
+;// ./node_modules/zod-to-json-schema/dist/esm/parsers/optional.js
+/* unused harmony import specifier */ var optional_parseDef;
+/* unused harmony import specifier */ var optional_parseAnyDef;
 
 
-const optional_parseOptionalDef = (def, refs) => {
+const parseOptionalDef = (def, refs) => {
     if (refs.currentPath.toString() === refs.propertyPath?.toString()) {
-        return parseDef(def.innerType._def, refs);
+        return optional_parseDef(def.innerType._def, refs);
     }
-    const innerSchema = parseDef(def.innerType._def, {
+    const innerSchema = optional_parseDef(def.innerType._def, {
         ...refs,
         currentPath: [...refs.currentPath, "anyOf", "1"],
     });
@@ -70612,28 +71683,29 @@ const optional_parseOptionalDef = (def, refs) => {
         ? {
             anyOf: [
                 {
-                    not: parseAnyDef(refs),
+                    not: optional_parseAnyDef(refs),
                 },
                 innerSchema,
             ],
         }
-        : parseAnyDef(refs);
+        : optional_parseAnyDef(refs);
 };
 
-;// CONCATENATED MODULE: ./node_modules/zod-to-json-schema/dist/esm/parsers/pipeline.js
+;// ./node_modules/zod-to-json-schema/dist/esm/parsers/pipeline.js
+/* unused harmony import specifier */ var pipeline_parseDef;
 
-const pipeline_parsePipelineDef = (def, refs) => {
+const parsePipelineDef = (def, refs) => {
     if (refs.pipeStrategy === "input") {
-        return parseDef(def.in._def, refs);
+        return pipeline_parseDef(def.in._def, refs);
     }
     else if (refs.pipeStrategy === "output") {
-        return parseDef(def.out._def, refs);
+        return pipeline_parseDef(def.out._def, refs);
     }
-    const a = parseDef(def.in._def, {
+    const a = pipeline_parseDef(def.in._def, {
         ...refs,
         currentPath: [...refs.currentPath, "allOf", "0"],
     });
-    const b = parseDef(def.out._def, {
+    const b = pipeline_parseDef(def.out._def, {
         ...refs,
         currentPath: [...refs.currentPath, "allOf", a ? "1" : "0"],
     });
@@ -70642,17 +71714,20 @@ const pipeline_parsePipelineDef = (def, refs) => {
     };
 };
 
-;// CONCATENATED MODULE: ./node_modules/zod-to-json-schema/dist/esm/parsers/promise.js
+;// ./node_modules/zod-to-json-schema/dist/esm/parsers/promise.js
+/* unused harmony import specifier */ var promise_parseDef;
 
-function promise_parsePromiseDef(def, refs) {
-    return parseDef(def.type._def, refs);
+function parsePromiseDef(def, refs) {
+    return promise_parseDef(def.type._def, refs);
 }
 
-;// CONCATENATED MODULE: ./node_modules/zod-to-json-schema/dist/esm/parsers/set.js
+;// ./node_modules/zod-to-json-schema/dist/esm/parsers/set.js
+/* unused harmony import specifier */ var set_setResponseValueAndErrors;
+/* unused harmony import specifier */ var set_parseDef;
 
 
-function set_parseSetDef(def, refs) {
-    const items = parseDef(def.valueType._def, {
+function parseSetDef(def, refs) {
+    const items = set_parseDef(def.valueType._def, {
         ...refs,
         currentPath: [...refs.currentPath, "items"],
     });
@@ -70662,28 +71737,29 @@ function set_parseSetDef(def, refs) {
         items,
     };
     if (def.minSize) {
-        setResponseValueAndErrors(schema, "minItems", def.minSize.value, def.minSize.message, refs);
+        set_setResponseValueAndErrors(schema, "minItems", def.minSize.value, def.minSize.message, refs);
     }
     if (def.maxSize) {
-        setResponseValueAndErrors(schema, "maxItems", def.maxSize.value, def.maxSize.message, refs);
+        set_setResponseValueAndErrors(schema, "maxItems", def.maxSize.value, def.maxSize.message, refs);
     }
     return schema;
 }
 
-;// CONCATENATED MODULE: ./node_modules/zod-to-json-schema/dist/esm/parsers/tuple.js
+;// ./node_modules/zod-to-json-schema/dist/esm/parsers/tuple.js
+/* unused harmony import specifier */ var tuple_parseDef;
 
-function tuple_parseTupleDef(def, refs) {
+function parseTupleDef(def, refs) {
     if (def.rest) {
         return {
             type: "array",
             minItems: def.items.length,
             items: def.items
-                .map((x, i) => parseDef(x._def, {
+                .map((x, i) => tuple_parseDef(x._def, {
                 ...refs,
                 currentPath: [...refs.currentPath, "items", `${i}`],
             }))
                 .reduce((acc, x) => (x === undefined ? acc : [...acc, x]), []),
-            additionalItems: parseDef(def.rest._def, {
+            additionalItems: tuple_parseDef(def.rest._def, {
                 ...refs,
                 currentPath: [...refs.currentPath, "additionalItems"],
             }),
@@ -70695,7 +71771,7 @@ function tuple_parseTupleDef(def, refs) {
             minItems: def.items.length,
             maxItems: def.items.length,
             items: def.items
-                .map((x, i) => parseDef(x._def, {
+                .map((x, i) => tuple_parseDef(x._def, {
                 ...refs,
                 currentPath: [...refs.currentPath, "items", `${i}`],
             }))
@@ -70704,13 +71780,45 @@ function tuple_parseTupleDef(def, refs) {
     }
 }
 
-;// CONCATENATED MODULE: ./node_modules/zod-to-json-schema/dist/esm/parsers/readonly.js
+;// ./node_modules/zod-to-json-schema/dist/esm/parsers/readonly.js
+/* unused harmony import specifier */ var readonly_parseDef;
 
-const readonly_parseReadonlyDef = (def, refs) => {
-    return parseDef(def.innerType._def, refs);
+const parseReadonlyDef = (def, refs) => {
+    return readonly_parseDef(def.innerType._def, refs);
 };
 
-;// CONCATENATED MODULE: ./node_modules/zod-to-json-schema/dist/esm/selectParser.js
+;// ./node_modules/zod-to-json-schema/dist/esm/selectParser.js
+/* unused harmony import specifier */ var selectParser_ZodFirstPartyTypeKind;
+/* unused harmony import specifier */ var selectParser_parseAnyDef;
+/* unused harmony import specifier */ var selectParser_parseArrayDef;
+/* unused harmony import specifier */ var parseBigintDef;
+/* unused harmony import specifier */ var parseBooleanDef;
+/* unused harmony import specifier */ var selectParser_parseBrandedDef;
+/* unused harmony import specifier */ var selectParser_parseCatchDef;
+/* unused harmony import specifier */ var parseDateDef;
+/* unused harmony import specifier */ var selectParser_parseDefaultDef;
+/* unused harmony import specifier */ var selectParser_parseEffectsDef;
+/* unused harmony import specifier */ var parseEnumDef;
+/* unused harmony import specifier */ var selectParser_parseIntersectionDef;
+/* unused harmony import specifier */ var parseLiteralDef;
+/* unused harmony import specifier */ var selectParser_parseMapDef;
+/* unused harmony import specifier */ var parseNativeEnumDef;
+/* unused harmony import specifier */ var parseNeverDef;
+/* unused harmony import specifier */ var parseNullDef;
+/* unused harmony import specifier */ var selectParser_parseNullableDef;
+/* unused harmony import specifier */ var parseNumberDef;
+/* unused harmony import specifier */ var selectParser_parseObjectDef;
+/* unused harmony import specifier */ var selectParser_parseOptionalDef;
+/* unused harmony import specifier */ var selectParser_parsePipelineDef;
+/* unused harmony import specifier */ var selectParser_parsePromiseDef;
+/* unused harmony import specifier */ var selectParser_parseRecordDef;
+/* unused harmony import specifier */ var selectParser_parseSetDef;
+/* unused harmony import specifier */ var selectParser_parseStringDef;
+/* unused harmony import specifier */ var selectParser_parseTupleDef;
+/* unused harmony import specifier */ var parseUndefinedDef;
+/* unused harmony import specifier */ var selectParser_parseUnionDef;
+/* unused harmony import specifier */ var parseUnknownDef;
+/* unused harmony import specifier */ var selectParser_parseReadonlyDef;
 
 
 
@@ -70742,82 +71850,86 @@ const readonly_parseReadonlyDef = (def, refs) => {
 
 
 
-const selectParser_selectParser = (def, typeName, refs) => {
+const selectParser = (def, typeName, refs) => {
     switch (typeName) {
-        case ZodFirstPartyTypeKind.ZodString:
-            return parseStringDef(def, refs);
-        case ZodFirstPartyTypeKind.ZodNumber:
+        case selectParser_ZodFirstPartyTypeKind.ZodString:
+            return selectParser_parseStringDef(def, refs);
+        case selectParser_ZodFirstPartyTypeKind.ZodNumber:
             return parseNumberDef(def, refs);
-        case ZodFirstPartyTypeKind.ZodObject:
-            return parseObjectDef(def, refs);
-        case ZodFirstPartyTypeKind.ZodBigInt:
+        case selectParser_ZodFirstPartyTypeKind.ZodObject:
+            return selectParser_parseObjectDef(def, refs);
+        case selectParser_ZodFirstPartyTypeKind.ZodBigInt:
             return parseBigintDef(def, refs);
-        case ZodFirstPartyTypeKind.ZodBoolean:
+        case selectParser_ZodFirstPartyTypeKind.ZodBoolean:
             return parseBooleanDef();
-        case ZodFirstPartyTypeKind.ZodDate:
+        case selectParser_ZodFirstPartyTypeKind.ZodDate:
             return parseDateDef(def, refs);
-        case ZodFirstPartyTypeKind.ZodUndefined:
+        case selectParser_ZodFirstPartyTypeKind.ZodUndefined:
             return parseUndefinedDef(refs);
-        case ZodFirstPartyTypeKind.ZodNull:
+        case selectParser_ZodFirstPartyTypeKind.ZodNull:
             return parseNullDef(refs);
-        case ZodFirstPartyTypeKind.ZodArray:
-            return parseArrayDef(def, refs);
-        case ZodFirstPartyTypeKind.ZodUnion:
-        case ZodFirstPartyTypeKind.ZodDiscriminatedUnion:
-            return parseUnionDef(def, refs);
-        case ZodFirstPartyTypeKind.ZodIntersection:
-            return parseIntersectionDef(def, refs);
-        case ZodFirstPartyTypeKind.ZodTuple:
-            return parseTupleDef(def, refs);
-        case ZodFirstPartyTypeKind.ZodRecord:
-            return parseRecordDef(def, refs);
-        case ZodFirstPartyTypeKind.ZodLiteral:
+        case selectParser_ZodFirstPartyTypeKind.ZodArray:
+            return selectParser_parseArrayDef(def, refs);
+        case selectParser_ZodFirstPartyTypeKind.ZodUnion:
+        case selectParser_ZodFirstPartyTypeKind.ZodDiscriminatedUnion:
+            return selectParser_parseUnionDef(def, refs);
+        case selectParser_ZodFirstPartyTypeKind.ZodIntersection:
+            return selectParser_parseIntersectionDef(def, refs);
+        case selectParser_ZodFirstPartyTypeKind.ZodTuple:
+            return selectParser_parseTupleDef(def, refs);
+        case selectParser_ZodFirstPartyTypeKind.ZodRecord:
+            return selectParser_parseRecordDef(def, refs);
+        case selectParser_ZodFirstPartyTypeKind.ZodLiteral:
             return parseLiteralDef(def, refs);
-        case ZodFirstPartyTypeKind.ZodEnum:
+        case selectParser_ZodFirstPartyTypeKind.ZodEnum:
             return parseEnumDef(def);
-        case ZodFirstPartyTypeKind.ZodNativeEnum:
+        case selectParser_ZodFirstPartyTypeKind.ZodNativeEnum:
             return parseNativeEnumDef(def);
-        case ZodFirstPartyTypeKind.ZodNullable:
-            return parseNullableDef(def, refs);
-        case ZodFirstPartyTypeKind.ZodOptional:
-            return parseOptionalDef(def, refs);
-        case ZodFirstPartyTypeKind.ZodMap:
-            return parseMapDef(def, refs);
-        case ZodFirstPartyTypeKind.ZodSet:
-            return parseSetDef(def, refs);
-        case ZodFirstPartyTypeKind.ZodLazy:
+        case selectParser_ZodFirstPartyTypeKind.ZodNullable:
+            return selectParser_parseNullableDef(def, refs);
+        case selectParser_ZodFirstPartyTypeKind.ZodOptional:
+            return selectParser_parseOptionalDef(def, refs);
+        case selectParser_ZodFirstPartyTypeKind.ZodMap:
+            return selectParser_parseMapDef(def, refs);
+        case selectParser_ZodFirstPartyTypeKind.ZodSet:
+            return selectParser_parseSetDef(def, refs);
+        case selectParser_ZodFirstPartyTypeKind.ZodLazy:
             return () => def.getter()._def;
-        case ZodFirstPartyTypeKind.ZodPromise:
-            return parsePromiseDef(def, refs);
-        case ZodFirstPartyTypeKind.ZodNaN:
-        case ZodFirstPartyTypeKind.ZodNever:
+        case selectParser_ZodFirstPartyTypeKind.ZodPromise:
+            return selectParser_parsePromiseDef(def, refs);
+        case selectParser_ZodFirstPartyTypeKind.ZodNaN:
+        case selectParser_ZodFirstPartyTypeKind.ZodNever:
             return parseNeverDef(refs);
-        case ZodFirstPartyTypeKind.ZodEffects:
-            return parseEffectsDef(def, refs);
-        case ZodFirstPartyTypeKind.ZodAny:
-            return parseAnyDef(refs);
-        case ZodFirstPartyTypeKind.ZodUnknown:
+        case selectParser_ZodFirstPartyTypeKind.ZodEffects:
+            return selectParser_parseEffectsDef(def, refs);
+        case selectParser_ZodFirstPartyTypeKind.ZodAny:
+            return selectParser_parseAnyDef(refs);
+        case selectParser_ZodFirstPartyTypeKind.ZodUnknown:
             return parseUnknownDef(refs);
-        case ZodFirstPartyTypeKind.ZodDefault:
-            return parseDefaultDef(def, refs);
-        case ZodFirstPartyTypeKind.ZodBranded:
-            return parseBrandedDef(def, refs);
-        case ZodFirstPartyTypeKind.ZodReadonly:
-            return parseReadonlyDef(def, refs);
-        case ZodFirstPartyTypeKind.ZodCatch:
-            return parseCatchDef(def, refs);
-        case ZodFirstPartyTypeKind.ZodPipeline:
-            return parsePipelineDef(def, refs);
-        case ZodFirstPartyTypeKind.ZodFunction:
-        case ZodFirstPartyTypeKind.ZodVoid:
-        case ZodFirstPartyTypeKind.ZodSymbol:
+        case selectParser_ZodFirstPartyTypeKind.ZodDefault:
+            return selectParser_parseDefaultDef(def, refs);
+        case selectParser_ZodFirstPartyTypeKind.ZodBranded:
+            return selectParser_parseBrandedDef(def, refs);
+        case selectParser_ZodFirstPartyTypeKind.ZodReadonly:
+            return selectParser_parseReadonlyDef(def, refs);
+        case selectParser_ZodFirstPartyTypeKind.ZodCatch:
+            return selectParser_parseCatchDef(def, refs);
+        case selectParser_ZodFirstPartyTypeKind.ZodPipeline:
+            return selectParser_parsePipelineDef(def, refs);
+        case selectParser_ZodFirstPartyTypeKind.ZodFunction:
+        case selectParser_ZodFirstPartyTypeKind.ZodVoid:
+        case selectParser_ZodFirstPartyTypeKind.ZodSymbol:
             return undefined;
         default:
             return ((_) => undefined)(typeName);
     }
 };
 
-;// CONCATENATED MODULE: ./node_modules/zod-to-json-schema/dist/esm/parseDef.js
+;// ./node_modules/zod-to-json-schema/dist/esm/parseDef.js
+/* unused harmony import specifier */ var parseDef_ignoreOverride;
+/* unused harmony import specifier */ var parseDef_selectParser;
+/* unused harmony import specifier */ var getRelativePath;
+/* unused harmony import specifier */ var parseDef_parseAnyDef;
 
 
 
@@ -70826,7 +71938,7 @@ function parseDef_parseDef(def, refs, forceResolution = false) {
     const seenItem = refs.seen.get(def);
     if (refs.override) {
         const overrideResult = refs.override?.(def, refs, seenItem, forceResolution);
-        if (overrideResult !== ignoreOverride) {
+        if (overrideResult !== parseDef_ignoreOverride) {
             return overrideResult;
         }
     }
@@ -70838,7 +71950,7 @@ function parseDef_parseDef(def, refs, forceResolution = false) {
     }
     const newItem = { def, path: refs.currentPath, jsonSchema: undefined };
     refs.seen.set(def, newItem);
-    const jsonSchemaOrGetter = selectParser(def, def.typeName, refs);
+    const jsonSchemaOrGetter = parseDef_selectParser(def, def.typeName, refs);
     // If the return was a function, then the inner definition needs to be extracted before a call to parseDef (recursive)
     const jsonSchema = typeof jsonSchemaOrGetter === "function"
         ? parseDef_parseDef(jsonSchemaOrGetter(), refs)
@@ -70865,9 +71977,9 @@ const get$ref = (item, refs) => {
             if (item.path.length < refs.currentPath.length &&
                 item.path.every((value, index) => refs.currentPath[index] === value)) {
                 console.warn(`Recursive reference detected at ${refs.currentPath.join("/")}! Defaulting to any`);
-                return parseAnyDef(refs);
+                return parseDef_parseAnyDef(refs);
             }
-            return refs.$refStrategy === "seen" ? parseAnyDef(refs) : undefined;
+            return refs.$refStrategy === "seen" ? parseDef_parseAnyDef(refs) : undefined;
         }
     }
 };
@@ -70881,19 +71993,22 @@ const addMeta = (def, refs, jsonSchema) => {
     return jsonSchema;
 };
 
-;// CONCATENATED MODULE: ./node_modules/zod-to-json-schema/dist/esm/zodToJsonSchema.js
+;// ./node_modules/zod-to-json-schema/dist/esm/zodToJsonSchema.js
+/* unused harmony import specifier */ var zodToJsonSchema_parseDef;
+/* unused harmony import specifier */ var zodToJsonSchema_getRefs;
+/* unused harmony import specifier */ var zodToJsonSchema_parseAnyDef;
 
 
 
-const zodToJsonSchema_zodToJsonSchema = (schema, options) => {
-    const refs = getRefs(options);
+const zodToJsonSchema = (schema, options) => {
+    const refs = zodToJsonSchema_getRefs(options);
     let definitions = typeof options === "object" && options.definitions
         ? Object.entries(options.definitions).reduce((acc, [name, schema]) => ({
             ...acc,
-            [name]: parseDef(schema._def, {
+            [name]: zodToJsonSchema_parseDef(schema._def, {
                 ...refs,
                 currentPath: [...refs.basePath, refs.definitionPath, name],
-            }, true) ?? parseAnyDef(refs),
+            }, true) ?? zodToJsonSchema_parseAnyDef(refs),
         }), {})
         : undefined;
     const name = typeof options === "string"
@@ -70901,12 +72016,12 @@ const zodToJsonSchema_zodToJsonSchema = (schema, options) => {
         : options?.nameStrategy === "title"
             ? undefined
             : options?.name;
-    const main = parseDef(schema._def, name === undefined
+    const main = zodToJsonSchema_parseDef(schema._def, name === undefined
         ? refs
         : {
             ...refs,
             currentPath: [...refs.basePath, refs.definitionPath, name],
-        }, false) ?? parseAnyDef(refs);
+        }, false) ?? zodToJsonSchema_parseAnyDef(refs);
     const title = typeof options === "object" &&
         options.name !== undefined &&
         options.nameStrategy === "title"
@@ -70970,7 +72085,8 @@ const zodToJsonSchema_zodToJsonSchema = (schema, options) => {
 };
 
 
-;// CONCATENATED MODULE: ./node_modules/zod-to-json-schema/dist/esm/index.js
+;// ./node_modules/zod-to-json-schema/dist/esm/index.js
+/* unused harmony import specifier */ var esm_zodToJsonSchema;
 
 
 
@@ -71010,9 +72126,12 @@ const zodToJsonSchema_zodToJsonSchema = (schema, options) => {
 
 
 
-/* harmony default export */ const esm = ((/* unused pure expression or super */ null && (zodToJsonSchema)));
+/* harmony default export */ const esm = ((/* unused pure expression or super */ null && (esm_zodToJsonSchema)));
 
-;// CONCATENATED MODULE: ./node_modules/@modelcontextprotocol/sdk/dist/esm/server/zod-json-schema-compat.js
+;// ./node_modules/@modelcontextprotocol/sdk/dist/esm/server/zod-json-schema-compat.js
+/* unused harmony import specifier */ var zod_json_schema_compat_z4mini;
+/* unused harmony import specifier */ var zod_json_schema_compat_isZ4Schema;
+/* unused harmony import specifier */ var zod_json_schema_compat_zodToJsonSchema;
 // zod-json-schema-compat.ts
 // ----------------------------------------------------
 // JSON Schema conversion for both Zod v3 and Zod v4 (Mini)
@@ -71031,15 +72150,15 @@ function mapMiniTarget(t) {
     return 'draft-7'; // fallback
 }
 function toJsonSchemaCompat(schema, opts) {
-    if (isZ4Schema(schema)) {
+    if (zod_json_schema_compat_isZ4Schema(schema)) {
         // v4 branch — use Mini's built-in toJSONSchema
-        return z4mini.toJSONSchema(schema, {
+        return zod_json_schema_compat_z4mini.toJSONSchema(schema, {
             target: mapMiniTarget(opts?.target),
             io: opts?.pipeStrategy ?? 'input'
         });
     }
     // v3 branch — use vendored converter
-    return zodToJsonSchema(schema, {
+    return zod_json_schema_compat_zodToJsonSchema(schema, {
         strictUnions: opts?.strictUnions ?? true,
         pipeStrategy: opts?.pipeStrategy ?? 'input'
     });
@@ -71064,7 +72183,7 @@ function parseWithCompat(schema, data) {
     return result.data;
 }
 //# sourceMappingURL=zod-json-schema-compat.js.map
-;// CONCATENATED MODULE: ./node_modules/@modelcontextprotocol/sdk/dist/esm/shared/protocol.js
+;// ./node_modules/@modelcontextprotocol/sdk/dist/esm/shared/protocol.js
 
 
 
@@ -72206,7 +73325,7 @@ function mergeCapabilities(base, additional) {
 var dist_ajv = __nccwpck_require__(2463);
 // EXTERNAL MODULE: ./node_modules/ajv-formats/dist/index.js
 var dist = __nccwpck_require__(2815);
-;// CONCATENATED MODULE: ./node_modules/@modelcontextprotocol/sdk/dist/esm/validation/ajv-provider.js
+;// ./node_modules/@modelcontextprotocol/sdk/dist/esm/validation/ajv-provider.js
 /**
  * AJV-based JSON Schema validator provider
  */
@@ -72294,7 +73413,7 @@ class AjvJsonSchemaValidator {
     }
 }
 //# sourceMappingURL=ajv-provider.js.map
-;// CONCATENATED MODULE: ./node_modules/@modelcontextprotocol/sdk/dist/esm/experimental/tasks/client.js
+;// ./node_modules/@modelcontextprotocol/sdk/dist/esm/experimental/tasks/client.js
 /**
  * Experimental client task features for MCP SDK.
  * WARNING: These APIs are experimental and may change without notice.
@@ -72479,7 +73598,7 @@ class ExperimentalClientTasks {
     }
 }
 //# sourceMappingURL=client.js.map
-;// CONCATENATED MODULE: ./node_modules/@modelcontextprotocol/sdk/dist/esm/experimental/tasks/helpers.js
+;// ./node_modules/@modelcontextprotocol/sdk/dist/esm/experimental/tasks/helpers.js
 /**
  * Experimental task capability assertion helpers.
  * WARNING: These APIs are experimental and may change without notice.
@@ -72544,7 +73663,7 @@ function assertClientRequestTaskCapability(requests, method, entityName) {
     }
 }
 //# sourceMappingURL=helpers.js.map
-;// CONCATENATED MODULE: ./node_modules/@modelcontextprotocol/sdk/dist/esm/client/index.js
+;// ./node_modules/@modelcontextprotocol/sdk/dist/esm/client/index.js
 
 
 
@@ -72829,7 +73948,7 @@ class Client extends Protocol {
             const result = await this.request({
                 method: 'initialize',
                 params: {
-                    protocolVersion: types_LATEST_PROTOCOL_VERSION,
+                    protocolVersion: LATEST_PROTOCOL_VERSION,
                     capabilities: this._capabilities,
                     clientInfo: this._clientInfo
                 }
@@ -73160,11 +74279,11 @@ class Client extends Protocol {
 //# sourceMappingURL=index.js.map
 // EXTERNAL MODULE: ./node_modules/cross-spawn/index.js
 var cross_spawn = __nccwpck_require__(546);
-;// CONCATENATED MODULE: external "node:process"
-const external_node_process_namespaceObject = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("node:process");
-// EXTERNAL MODULE: external "node:stream"
-var external_node_stream_ = __nccwpck_require__(7075);
-;// CONCATENATED MODULE: ./node_modules/@modelcontextprotocol/sdk/dist/esm/shared/stdio.js
+;// external "node:process"
+
+;// external "node:stream"
+
+;// ./node_modules/@modelcontextprotocol/sdk/dist/esm/shared/stdio.js
 
 const STDIO_DEFAULT_MAX_BUFFER_SIZE = 10 * 1024 * 1024;
 /**
@@ -73205,7 +74324,7 @@ function serializeMessage(message) {
     return JSON.stringify(message) + '\n';
 }
 //# sourceMappingURL=stdio.js.map
-;// CONCATENATED MODULE: ./node_modules/@modelcontextprotocol/sdk/dist/esm/client/stdio.js
+;// ./node_modules/@modelcontextprotocol/sdk/dist/esm/client/stdio.js
 
 
 
@@ -73213,7 +74332,7 @@ function serializeMessage(message) {
 /**
  * Environment variables to inherit by default, if an environment is not explicitly given.
  */
-const DEFAULT_INHERITED_ENV_VARS = external_node_process_namespaceObject.platform === 'win32'
+const DEFAULT_INHERITED_ENV_VARS = __WEBPACK_EXTERNAL_MODULE_node_process_8d178d73_default__.platform === 'win32'
     ? [
         'APPDATA',
         'HOMEDRIVE',
@@ -73236,7 +74355,7 @@ const DEFAULT_INHERITED_ENV_VARS = external_node_process_namespaceObject.platfor
 function getDefaultEnvironment() {
     const env = {};
     for (const key of DEFAULT_INHERITED_ENV_VARS) {
-        const value = external_node_process_namespaceObject.env[key];
+        const value = __WEBPACK_EXTERNAL_MODULE_node_process_8d178d73_default__.env[key];
         if (value === undefined) {
             continue;
         }
@@ -73259,7 +74378,7 @@ class StdioClientTransport {
         this._serverParams = server;
         this._readBuffer = new ReadBuffer({ maxBufferSize: server.maxBufferSize });
         if (server.stderr === 'pipe' || server.stderr === 'overlapped') {
-            this._stderrStream = new external_node_stream_.PassThrough();
+            this._stderrStream = new __WEBPACK_EXTERNAL_MODULE_node_stream_62980834_PassThrough__();
         }
     }
     /**
@@ -73278,7 +74397,7 @@ class StdioClientTransport {
                 },
                 stdio: ['pipe', 'pipe', this._serverParams.stderr ?? 'inherit'],
                 shell: false,
-                windowsHide: external_node_process_namespaceObject.platform === 'win32',
+                windowsHide: __WEBPACK_EXTERNAL_MODULE_node_process_8d178d73_default__.platform === 'win32',
                 cwd: this._serverParams.cwd
             });
             this._process.on('error', error => {
@@ -73402,7 +74521,7 @@ class StdioClientTransport {
 //# sourceMappingURL=stdio.js.map
 // EXTERNAL MODULE: ./node_modules/content-type/index.js
 var content_type = __nccwpck_require__(756);
-;// CONCATENATED MODULE: ./node_modules/@modelcontextprotocol/sdk/dist/esm/shared/mediaType.js
+;// ./node_modules/@modelcontextprotocol/sdk/dist/esm/shared/mediaType.js
 
 /**
  * Extracts the media type (the lowercased `type/subtype` pair, without
@@ -73460,7 +74579,7 @@ function isJsonContentType(header) {
     return mediaTypeEssence(header) === 'application/json';
 }
 //# sourceMappingURL=mediaType.js.map
-;// CONCATENATED MODULE: ./node_modules/@modelcontextprotocol/sdk/dist/esm/shared/transport.js
+;// ./node_modules/@modelcontextprotocol/sdk/dist/esm/shared/transport.js
 /**
  * Normalizes HeadersInit to a plain Record<string, string> for manipulation.
  * Handles Headers objects, arrays of tuples, and plain objects.
@@ -73572,12 +74691,12 @@ function unfollowedRedirect(response, requestUrl) {
     return `Redirect to ${target.href} not followed`;
 }
 //# sourceMappingURL=transport.js.map
-;// CONCATENATED MODULE: ./node_modules/pkce-challenge/dist/index.node.js
+;// ./node_modules/pkce-challenge/dist/index.node.js
 let index_node_crypto;
 index_node_crypto =
     globalThis.crypto?.webcrypto ?? // Node.js [18-16] REPL
         globalThis.crypto ?? // Node.js >18
-        Promise.resolve(/* import() */).then(__nccwpck_require__.t.bind(__nccwpck_require__, 7598, 19)).then(m => m.webcrypto); // Node.js <18 Non-REPL
+        Promise.resolve(/* import() */).then(__nccwpck_require__.bind(__nccwpck_require__, 1190)).then(m => m.webcrypto); // Node.js <18 Non-REPL
 /**
  * Creates an array of length `size` of random bytes
  * @param size
@@ -73652,7 +74771,8 @@ async function verifyChallenge(code_verifier, expectedChallenge) {
     return actualChallenge === expectedChallenge;
 }
 
-;// CONCATENATED MODULE: ./node_modules/zod/v4/classic/compat.js
+;// ./node_modules/zod/v4/classic/compat.js
+/* unused harmony import specifier */ var compat_core;
 // Zod 3 compat layer
 
 /** @deprecated Use the raw string literal codes instead, e.g. "invalid_type". */
@@ -73672,39 +74792,41 @@ const ZodIssueCode = {
 
 /** @deprecated Use `z.config(params)` instead. */
 function setErrorMap(map) {
-    core.config({
+    compat_core.config({
         customError: map,
     });
 }
 /** @deprecated Use `z.config()` instead. */
 function getErrorMap() {
-    return core.config().customError;
+    return compat_core.config().customError;
 }
 /** @deprecated Do not use. Stub definition, only included for zod-to-json-schema compatibility. */
 var compat_ZodFirstPartyTypeKind;
 (function (ZodFirstPartyTypeKind) {
 })(compat_ZodFirstPartyTypeKind || (compat_ZodFirstPartyTypeKind = {}));
 
-;// CONCATENATED MODULE: ./node_modules/zod/v4/classic/coerce.js
+;// ./node_modules/zod/v4/classic/coerce.js
+/* unused harmony import specifier */ var coerce_core;
+/* unused harmony import specifier */ var coerce_schemas;
 
 
 function coerce_string(params) {
-    return core._coercedString(schemas.ZodString, params);
+    return coerce_core._coercedString(coerce_schemas.ZodString, params);
 }
 function coerce_number(params) {
     return _coercedNumber(ZodNumber, params);
 }
 function coerce_boolean(params) {
-    return core._coercedBoolean(schemas.ZodBoolean, params);
+    return coerce_core._coercedBoolean(coerce_schemas.ZodBoolean, params);
 }
 function coerce_bigint(params) {
-    return core._coercedBigint(schemas.ZodBigInt, params);
+    return coerce_core._coercedBigint(coerce_schemas.ZodBigInt, params);
 }
 function coerce_date(params) {
-    return core._coercedDate(schemas.ZodDate, params);
+    return coerce_core._coercedDate(coerce_schemas.ZodDate, params);
 }
 
-;// CONCATENATED MODULE: ./node_modules/@modelcontextprotocol/sdk/dist/esm/shared/auth.js
+;// ./node_modules/@modelcontextprotocol/sdk/dist/esm/shared/auth.js
 
 /**
  * Reusable URL validation that disallows javascript: scheme
@@ -73746,7 +74868,7 @@ const OAuthProtectedResourceMetadataSchema = looseObject({
 /**
  * RFC 8414 OAuth 2.0 Authorization Server Metadata
  */
-const auth_OAuthMetadataSchema = looseObject({
+const OAuthMetadataSchema = looseObject({
     issuer: schemas_string(),
     authorization_endpoint: SafeUrlSchema,
     token_endpoint: SafeUrlSchema,
@@ -73816,7 +74938,7 @@ const OpenIdProviderMetadataSchema = looseObject({
  */
 const OpenIdProviderDiscoveryMetadataSchema = object({
     ...OpenIdProviderMetadataSchema.shape,
-    ...auth_OAuthMetadataSchema.pick({
+    ...OAuthMetadataSchema.pick({
         code_challenge_methods_supported: true
     }).shape
 });
@@ -73907,7 +75029,7 @@ const OAuthTokenRevocationRequestSchema = object({
 })
     .strip();
 //# sourceMappingURL=auth.js.map
-;// CONCATENATED MODULE: ./node_modules/@modelcontextprotocol/sdk/dist/esm/shared/auth-utils.js
+;// ./node_modules/@modelcontextprotocol/sdk/dist/esm/shared/auth-utils.js
 /**
  * Utilities for handling OAuth resource URIs.
  */
@@ -73952,7 +75074,7 @@ function checkResourceAllowed({ requestedResource, configuredResource }) {
     return requestedPath.startsWith(configuredPath);
 }
 //# sourceMappingURL=auth-utils.js.map
-;// CONCATENATED MODULE: ./node_modules/@modelcontextprotocol/sdk/dist/esm/server/auth/errors.js
+;// ./node_modules/@modelcontextprotocol/sdk/dist/esm/server/auth/errors.js
 /**
  * Base class for all OAuth errors
  */
@@ -74133,7 +75255,9 @@ const OAUTH_ERRORS = {
     [InvalidTargetError.errorCode]: InvalidTargetError
 };
 //# sourceMappingURL=errors.js.map
-;// CONCATENATED MODULE: ./node_modules/@modelcontextprotocol/sdk/dist/esm/client/auth.js
+;// ./node_modules/@modelcontextprotocol/sdk/dist/esm/client/auth.js
+/* unused harmony import specifier */ var auth_LATEST_PROTOCOL_VERSION;
+/* unused harmony import specifier */ var auth_OAuthMetadataSchema;
 
 
 
@@ -74714,7 +75838,7 @@ function shouldAttemptFallback(response, pathname) {
  */
 async function discoverMetadataWithFallback(serverUrl, wellKnownType, fetchFn, opts) {
     const issuer = new URL(serverUrl);
-    const protocolVersion = opts?.protocolVersion ?? types_LATEST_PROTOCOL_VERSION;
+    const protocolVersion = opts?.protocolVersion ?? LATEST_PROTOCOL_VERSION;
     let url;
     if (opts?.metadataUrl) {
         url = new URL(opts.metadataUrl);
@@ -74751,7 +75875,7 @@ async function discoverOAuthMetadata(issuer, { authorizationServerUrl, protocolV
     if (typeof authorizationServerUrl === 'string') {
         authorizationServerUrl = new URL(authorizationServerUrl);
     }
-    protocolVersion ?? (protocolVersion = LATEST_PROTOCOL_VERSION);
+    protocolVersion ?? (protocolVersion = auth_LATEST_PROTOCOL_VERSION);
     const response = await discoverMetadataWithFallback(authorizationServerUrl, 'oauth-authorization-server', fetchFn, {
         protocolVersion,
         metadataServerUrl: authorizationServerUrl
@@ -74764,7 +75888,7 @@ async function discoverOAuthMetadata(issuer, { authorizationServerUrl, protocolV
         await response.body?.cancel();
         throw new Error(`HTTP ${response.status} trying to load well-known OAuth metadata`);
     }
-    return OAuthMetadataSchema.parse(await response.json());
+    return auth_OAuthMetadataSchema.parse(await response.json());
 }
 /**
  * Builds a list of discovery URLs to try for authorization server metadata.
@@ -74829,7 +75953,7 @@ function buildDiscoveryUrls(authorizationServerUrl) {
  * @param options.protocolVersion - MCP protocol version to use, defaults to LATEST_PROTOCOL_VERSION
  * @returns Promise resolving to authorization server metadata, or undefined if discovery fails
  */
-async function discoverAuthorizationServerMetadata(authorizationServerUrl, { fetchFn = fetch, protocolVersion = types_LATEST_PROTOCOL_VERSION } = {}) {
+async function discoverAuthorizationServerMetadata(authorizationServerUrl, { fetchFn = fetch, protocolVersion = LATEST_PROTOCOL_VERSION } = {}) {
     const headers = {
         'MCP-Protocol-Version': protocolVersion,
         Accept: 'application/json'
@@ -74856,7 +75980,7 @@ async function discoverAuthorizationServerMetadata(authorizationServerUrl, { fet
         }
         // Parse and validate based on type
         if (type === 'oauth') {
-            return auth_OAuthMetadataSchema.parse(await response.json());
+            return OAuthMetadataSchema.parse(await response.json());
         }
         else {
             return OpenIdProviderDiscoveryMetadataSchema.parse(await response.json());
@@ -75155,7 +76279,7 @@ async function registerClient(authorizationServerUrl, { metadata, clientMetadata
     return RegistrationResponseSchema.parse(await response.json());
 }
 //# sourceMappingURL=auth.js.map
-;// CONCATENATED MODULE: ./node_modules/eventsource-parser/dist/index.js
+;// ./node_modules/eventsource-parser/dist/index.js
 class ParseError extends Error {
   constructor(message, options) {
     super(message), this.name = "ParseError", this.type = options.type, this.field = options.field, this.value = options.value, this.line = options.line;
@@ -75331,7 +76455,7 @@ function isEventPrefix(chunk, i, firstCharCode) {
 
 //# sourceMappingURL=index.js.map
 
-;// CONCATENATED MODULE: ./node_modules/eventsource-parser/dist/stream.js
+;// ./node_modules/eventsource-parser/dist/stream.js
 
 
 class EventSourceParserStream extends TransformStream {
@@ -75360,7 +76484,7 @@ class EventSourceParserStream extends TransformStream {
 
 //# sourceMappingURL=stream.js.map
 
-;// CONCATENATED MODULE: ./node_modules/@modelcontextprotocol/sdk/dist/esm/client/streamableHttp.js
+;// ./node_modules/@modelcontextprotocol/sdk/dist/esm/client/streamableHttp.js
 
 
 
@@ -75853,11 +76977,11 @@ class StreamableHTTPClientTransport {
     }
 }
 //# sourceMappingURL=streamableHttp.js.map
-;// CONCATENATED MODULE: external "node:child_process"
-const external_node_child_process_namespaceObject = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("node:child_process");
-;// CONCATENATED MODULE: external "node:readline"
-const external_node_readline_namespaceObject = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("node:readline");
-;// CONCATENATED MODULE: ./src/logger.ts
+;// external "node:child_process"
+
+;// external "node:readline"
+
+;// ./src/logger.ts
 /**
  * Logger abstraction - works in both CLI and GitHub Actions contexts
  */
@@ -75929,7 +77053,7 @@ const log = {
     debug: (message) => currentLogger.debug(message),
 };
 
-;// CONCATENATED MODULE: ./src/client-capabilities.ts
+;// ./src/client-capabilities.ts
 /**
  * Interface-discovery profile used when callers do not provide an override.
  *
@@ -76030,9 +77154,9 @@ function resolveClientCapabilities(capabilities) {
         : validateClientCapabilities(capabilities);
 }
 
-;// CONCATENATED MODULE: ./package.json
+;// ./package.json
 const package_namespaceObject = {"rE":"3.0.0"};
-;// CONCATENATED MODULE: ./src/version.ts
+;// ./src/version.ts
 /**
  * Single source of truth for the package version, read from package.json
  * at build time. ncc inlines the JSON into the bundle, so the constant is
@@ -76049,7 +77173,7 @@ const package_namespaceObject = {"rE":"3.0.0"};
 
 const PACKAGE_VERSION = package_namespaceObject.rE;
 
-;// CONCATENATED MODULE: ./src/probe.ts
+;// ./src/probe.ts
 /**
  * MCP Server Probe
  *
@@ -76192,7 +77316,7 @@ function openStatelessHttp(url, baseHeaders, protocolVersion, clientCapabilities
  * SEP-2243 HTTP headers over stdio — only the reserved `_meta` on params.
  */
 function openStatelessStdio(command, args, env, workingDir, protocolVersion, clientCapabilities, timeoutMs) {
-    const child = (0,external_node_child_process_namespaceObject.spawn)(command, args, {
+    const child = __WEBPACK_EXTERNAL_MODULE_node_child_process_7aa195c7_spawn__(command, args, {
         env,
         cwd: workingDir,
         stdio: ["pipe", "pipe", "pipe"],
@@ -76201,7 +77325,7 @@ function openStatelessStdio(command, args, env, workingDir, protocolVersion, cli
     child.stderr.on("data", (chunk) => {
         log.debug(`  [stdio stderr] ${chunk.toString("utf8").trimEnd()}`);
     });
-    const rl = (0,external_node_readline_namespaceObject.createInterface)({ input: child.stdout, crlfDelay: Infinity });
+    const rl = __WEBPACK_EXTERNAL_MODULE_node_readline_153c82ca_createInterface__({ input: child.stdout, crlfDelay: Infinity });
     const pending = new Map();
     rl.on("line", (line) => {
         const trimmed = line.trim();
@@ -76972,7 +78096,7 @@ function probeResultToFiles(result) {
     return files;
 }
 
-;// CONCATENATED MODULE: ./src/runner.ts
+;// ./src/runner.ts
 /**
  * Test runner for MCP server diff
  */
@@ -77108,11 +78232,11 @@ async function runBuild(dir, inputs) {
     const options = { cwd: dir };
     if (inputs.installCommand) {
         info(`  Running install: ${inputs.installCommand}`);
-        await exec_exec("sh", ["-c", inputs.installCommand], options);
+        await exec("sh", ["-c", inputs.installCommand], options);
     }
     if (inputs.buildCommand) {
         info(`  Running build: ${inputs.buildCommand}`);
-        await exec_exec("sh", ["-c", inputs.buildCommand], options);
+        await exec("sh", ["-c", inputs.buildCommand], options);
     }
 }
 /**
@@ -77140,7 +78264,7 @@ async function startHttpServer(config, workDir, envVars) {
     for (const [key, value] of Object.entries(envVars)) {
         env[key] = value;
     }
-    const serverProcess = (0,external_child_process_.spawn)("sh", ["-c", config.start_command], {
+    const serverProcess = __WEBPACK_EXTERNAL_MODULE_child_process_spawn__("sh", ["-c", config.start_command], {
         cwd: workDir,
         env,
         detached: true,
@@ -77189,7 +78313,7 @@ function stopHttpServer(serverProcess) {
 async function runPreTestCommand(config, workDir) {
     if (config.pre_test_command) {
         info(`  Running pre-test command: ${config.pre_test_command}`);
-        await exec_exec("sh", ["-c", config.pre_test_command], { cwd: workDir });
+        await exec("sh", ["-c", config.pre_test_command], { cwd: workDir });
         if (config.pre_test_wait_ms && config.pre_test_wait_ms > 0) {
             info(`  Waiting ${config.pre_test_wait_ms}ms for service to be ready...`);
             await sleep(config.pre_test_wait_ms);
@@ -77203,7 +78327,7 @@ async function runPostTestCommand(config, workDir) {
     if (config.post_test_command) {
         info(`  Running post-test command: ${config.post_test_command}`);
         try {
-            await exec_exec("sh", ["-c", config.post_test_command], { cwd: workDir });
+            await exec("sh", ["-c", config.post_test_command], { cwd: workDir });
         }
         catch (error) {
             // Log but don't fail - cleanup errors shouldn't break the test
@@ -77560,7 +78684,7 @@ async function startSharedHttpServer(command, workDir, waitMs, envVars) {
     for (const [key, value] of Object.entries(envVars)) {
         env[key] = value;
     }
-    const serverProcess = (0,external_child_process_.spawn)("sh", ["-c", command], {
+    const serverProcess = __WEBPACK_EXTERNAL_MODULE_child_process_spawn__("sh", ["-c", command], {
         cwd: workDir,
         env,
         detached: true,
@@ -77698,7 +78822,7 @@ async function runAllTests(ctx) {
     // PHASE 2b: Probe configs needing git checkout
     if (configsNeedingGit.length > 0) {
         info(`\n🔄 Phase 2b: Testing comparison ref: ${ctx.compareRef}...`);
-        const worktreePath = external_path_.join(ctx.workDir, ".mcp-diff-base");
+        const worktreePath = __WEBPACK_EXTERNAL_MODULE_path_join__(ctx.workDir, ".mcp-diff-base");
         let useWorktree = false;
         try {
             // Set up comparison ref
@@ -77800,9 +78924,9 @@ async function runAllTests(ctx) {
             info(`✅ Configuration ${config.name}: no changes`);
         }
         // Save individual result
-        const resultPath = external_path_.join(ctx.workDir, ".mcp-diff-results", `${config.name}.json`);
-        external_fs_.mkdirSync(external_path_.dirname(resultPath), { recursive: true });
-        external_fs_.writeFileSync(resultPath, JSON.stringify({
+        const resultPath = __WEBPACK_EXTERNAL_MODULE_path_join__(ctx.workDir, ".mcp-diff-results", `${config.name}.json`);
+        __WEBPACK_EXTERNAL_MODULE_fs_mkdirSync__(__WEBPACK_EXTERNAL_MODULE_path_dirname__(resultPath), { recursive: true });
+        __WEBPACK_EXTERNAL_MODULE_fs_writeFileSync__(resultPath, JSON.stringify({
             ...result,
             diffs: Object.fromEntries(result.diffs),
         }, null, 2));
@@ -77811,7 +78935,7 @@ async function runAllTests(ctx) {
     return results;
 }
 
-;// CONCATENATED MODULE: ./src/reporter.ts
+;// ./src/reporter.ts
 /**
  * Report generator for MCP server diff
  */
@@ -78047,11 +79171,11 @@ function formatProtocolVersionBanner(result) {
  */
 function saveReport(report, markdown, outputDir) {
     // Ensure output directory exists
-    const reportDir = external_path_.join(outputDir, "mcp-diff-report");
-    external_fs_.mkdirSync(reportDir, { recursive: true });
+    const reportDir = __WEBPACK_EXTERNAL_MODULE_path_join__(outputDir, "mcp-diff-report");
+    __WEBPACK_EXTERNAL_MODULE_fs_mkdirSync__(reportDir, { recursive: true });
     // Save JSON report
-    const jsonPath = external_path_.join(reportDir, "mcp-diff-report.json");
-    external_fs_.writeFileSync(jsonPath, JSON.stringify({
+    const jsonPath = __WEBPACK_EXTERNAL_MODULE_path_join__(reportDir, "mcp-diff-report.json");
+    __WEBPACK_EXTERNAL_MODULE_fs_writeFileSync__(jsonPath, JSON.stringify({
         ...report,
         results: report.results.map((r) => ({
             ...r,
@@ -78060,20 +79184,20 @@ function saveReport(report, markdown, outputDir) {
     }, null, 2));
     info(`📄 JSON report saved to: ${jsonPath}`);
     // Save markdown report
-    const mdPath = external_path_.join(reportDir, "MCP_DIFF_REPORT.md");
-    external_fs_.writeFileSync(mdPath, markdown);
+    const mdPath = __WEBPACK_EXTERNAL_MODULE_path_join__(reportDir, "MCP_DIFF_REPORT.md");
+    __WEBPACK_EXTERNAL_MODULE_fs_writeFileSync__(mdPath, markdown);
     info(`📄 Markdown report saved to: ${mdPath}`);
     // Set outputs using GITHUB_OUTPUT file (for composite actions)
     const githubOutput = process.env.GITHUB_OUTPUT;
     if (githubOutput) {
         const status = report.diffCount > 0 ? "differences" : "passed";
-        external_fs_.appendFileSync(githubOutput, `status=${status}\n`);
-        external_fs_.appendFileSync(githubOutput, `report_path=${mdPath}\n`);
-        external_fs_.appendFileSync(githubOutput, `json_report_path=${jsonPath}\n`);
-        external_fs_.appendFileSync(githubOutput, `has_differences=${report.diffCount > 0}\n`);
-        external_fs_.appendFileSync(githubOutput, `passed_count=${report.passedCount}\n`);
-        external_fs_.appendFileSync(githubOutput, `diff_count=${report.diffCount}\n`);
-        external_fs_.appendFileSync(githubOutput, `total_configs=${report.results.length}\n`);
+        __WEBPACK_EXTERNAL_MODULE_fs_appendFileSync__(githubOutput, `status=${status}\n`);
+        __WEBPACK_EXTERNAL_MODULE_fs_appendFileSync__(githubOutput, `report_path=${mdPath}\n`);
+        __WEBPACK_EXTERNAL_MODULE_fs_appendFileSync__(githubOutput, `json_report_path=${jsonPath}\n`);
+        __WEBPACK_EXTERNAL_MODULE_fs_appendFileSync__(githubOutput, `has_differences=${report.diffCount > 0}\n`);
+        __WEBPACK_EXTERNAL_MODULE_fs_appendFileSync__(githubOutput, `passed_count=${report.passedCount}\n`);
+        __WEBPACK_EXTERNAL_MODULE_fs_appendFileSync__(githubOutput, `diff_count=${report.diffCount}\n`);
+        __WEBPACK_EXTERNAL_MODULE_fs_appendFileSync__(githubOutput, `total_configs=${report.results.length}\n`);
     }
     // Also set via core for compatibility
     setOutput("report_path", mdPath);
@@ -78161,7 +79285,7 @@ function generatePRSummary(report) {
     return lines.join("\n");
 }
 
-;// CONCATENATED MODULE: ./src/index.ts
+;// ./src/index.ts
 /**
  * MCP Server Diff - Main Entry Point
  *
@@ -78251,7 +79375,7 @@ async function setupLanguages(inputs) {
     if (inputs.setupNode) {
         try {
             let output = "";
-            await exec_exec("node", ["--version"], {
+            await exec("node", ["--version"], {
                 silent: true,
                 listeners: {
                     stdout: (data) => {
@@ -78268,7 +79392,7 @@ async function setupLanguages(inputs) {
     if (inputs.setupPython) {
         try {
             let output = "";
-            await exec_exec("python", ["--version"], {
+            await exec("python", ["--version"], {
                 silent: true,
                 listeners: {
                     stdout: (data) => {
@@ -78285,7 +79409,7 @@ async function setupLanguages(inputs) {
     if (inputs.setupGo) {
         try {
             let output = "";
-            await exec_exec("go", ["version"], {
+            await exec("go", ["version"], {
                 silent: true,
                 listeners: {
                     stdout: (data) => {
@@ -78302,7 +79426,7 @@ async function setupLanguages(inputs) {
     if (inputs.setupRust) {
         try {
             let output = "";
-            await exec_exec("rustc", ["--version"], {
+            await exec("rustc", ["--version"], {
                 silent: true,
                 listeners: {
                     stdout: (data) => {
@@ -78319,7 +79443,7 @@ async function setupLanguages(inputs) {
     if (inputs.setupDotnet) {
         try {
             let output = "";
-            await exec_exec("dotnet", ["--version"], {
+            await exec("dotnet", ["--version"], {
                 silent: true,
                 listeners: {
                     stdout: (data) => {
@@ -78341,11 +79465,11 @@ async function runInitialBuild(inputs) {
     info("🔨 Running initial build...");
     if (inputs.installCommand) {
         info(`  Install: ${inputs.installCommand}`);
-        await exec_exec("sh", ["-c", inputs.installCommand]);
+        await exec("sh", ["-c", inputs.installCommand]);
     }
     if (inputs.buildCommand) {
         info(`  Build: ${inputs.buildCommand}`);
-        await exec_exec("sh", ["-c", inputs.buildCommand]);
+        await exec("sh", ["-c", inputs.buildCommand]);
     }
 }
 /**
