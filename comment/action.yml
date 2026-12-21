@@ -23,6 +23,25 @@ inputs:
     description: 'Optional URL to the uploaded report artifact'
     required: false
     default: ''
+  json_report_path:
+    description: 'Path to the JSON report, used for the summary comment. Defaults to mcp-diff-report.json next to report_path.'
+    required: false
+    default: ''
+  pr_artifact:
+    description: 'Also publish the full report as a pull request artifact (public preview) and keep the comment to a short summary. Failures only log a warning.'
+    required: false
+    default: 'false'
+  pr_artifact_name:
+    description: 'Name of the pull request artifact. Defaults to comment_key, or mcp-diff.'
+    required: false
+    default: ''
+  head_sha:
+    description: 'Commit to associate with the pull request artifact. Defaults to the PR head from the pull_request event.'
+    required: false
+    default: ''
+outputs:
+  pr_artifact_url:
+    description: 'URL of the published pull request artifact, if one was published'
 runs:
   using: 'node24'
   main: 'dist/index.js'
