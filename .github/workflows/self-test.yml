@@ -68,7 +68,8 @@ jobs:
           echo "Testing GitHub MCP Server v0.26.0 vs v0.29.0 to verify diff detection." >> $GITHUB_STEP_SUMMARY
 
   # Posts the self-test report as a sticky PR comment using the comment action
-  # at HEAD, so every PR exercises comment_key and report_artifact_name end to end.
+  # at HEAD, so every PR exercises comment_key, report_artifact_name and
+  # pr_artifact end to end.
   #
   # Fork and Dependabot PRs are skipped by the `if:` below: on `pull_request`
   # events GitHub gives them a read-only token, so commenting would fail. They
@@ -112,3 +113,7 @@ jobs:
           report_path: ${{ runner.temp }}/mcp-diff-report/MCP_DIFF_REPORT.md
           artifact_url: ${{ needs.self-test.outputs.artifact_url }}
           comment_key: self-test
+          # Publishes the full report as a pull request artifact (public preview)
+          # and keeps the comment to a short summary. If publishing fails, the
+          # action warns and posts the full report in the comment instead.
+          pr_artifact: true

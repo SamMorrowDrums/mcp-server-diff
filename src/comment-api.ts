@@ -39,6 +39,7 @@ export interface PullRequestCommentOptions {
 export interface CommentLinks {
   runUrl: string;
   artifactUrl?: string;
+  prArtifactUrl?: string;
 }
 
 function repositoryPath(repository: string): string {
@@ -104,6 +105,9 @@ export function buildCommentBody(report: string, links: CommentLinks, commentKey
   if (marker !== COMMENT_MARKER) {
     lines.push(`**MCP server diff: \`${commentKey?.trim()}\`**`, "");
   }
+  if (links.prArtifactUrl) {
+    lines.push(`[View the full report on the pull request](${links.prArtifactUrl})`);
+  }
   lines.push(`[View the Actions run and summary](${links.runUrl})`);
   if (links.artifactUrl) {
     lines.push(`[Download the full report artifact](${links.artifactUrl})`);
@@ -153,4 +157,104 @@ export async function upsertPullRequestComment(options: PullRequestCommentOption
     body: JSON.stringify({ body: options.body }),
   });
   await assertResponse(response);
+}
+
+/** REST API version for the pull request artifacts preview endpoints. */
+export const PR_ARTIFACTS_API_VERSION = "2026-03-10";
+const DEFAULT_PR_ARTIFACT_NAME = "mcp-diff";
+
+/**
+ * Returns a pull request artifact name the API accepts: it must start with a
+ * letter or number, end with a letter, number or combining mark, and contain
+ * only letters, numbers, combining marks, spaces, periods, hyphens and
+ * underscores (up to 231 characters). Names made up only of digits are read as
+ * artifact numbers, so they get a prefix.
+ */
+export function prArtifactName(name?: string, commentKey?: string): string {
+  const raw = name?.trim() || commentKey?.trim() || DEFAULT_PR_ARTIFACT_NAME;
+  const trimEnds = (value: string) =>
+    value.replace(/^[^\p{L}\p{N}]+/u, "").replace(/[^\p{L}\p{N}\p{M}]+$/u, "");
+  let cleaned = trimEnds(raw.replace(/[^\p{L}\p{N}\p{M} ._-]/gu, ""));
+  if (/^[0-9]+$/.test(cleaned)) cleaned = `${DEFAULT_PR_ARTIFACT_NAME}-${cleaned}`;
+  cleaned = trimEnds(cleaned.slice(0, 231));
+  if (!cleaned) {
+    throw new Error(`Pull request artifact name "${raw}" has no usable characters`);
+  }
+  return cleaned;
+}
+
+export interface PullRequestArtifactOptions {
+  token: string;
+  repository: string;
+  pullRequestNumber: number;
+  name: string;
+  body: string;
+  commitOid?: string;
+  apiUrl: string;
+  serverUrl: string;
+  fetchImpl?: typeof fetch;
+}
+
+export interface PublishedPullRequestArtifact {
+  number: number;
+  url: string;
+  created: boolean;
+}
+
+/**
+ * Creates or updates the caller's Markdown artifact with this name on a pull
+ * request. Pull request artifacts are a public preview, so callers should treat
+ * failures as non-fatal. Errors include the permissions GitHub says it accepts.
+ */
+export async function publishPullRequestArtifact(
+  options: PullRequestArtifactOptions
+): Promise<PublishedPullRequestArtifact> {
+  if (!options.token) throw new Error("A GitHub token is required");
+  if (!Number.isSafeInteger(options.pullRequestNumber) || options.pullRequestNumber < 1) {
+    throw new Error("Pull request number must be a positive integer");
+  }
+  if (!options.body.trim()) throw new Error("Pull request artifact body must not be blank");
+
+  const fetchImpl = options.fetchImpl ?? fetch;
+  const repo = repositoryPath(options.repository);
+  const url = endpoint(
+    options.apiUrl,
+    `repos/${repo}/pulls/${options.pullRequestNumber}/artifacts/${encodeURIComponent(options.name)}`
+  );
+  const commitOid =
+    options.commitOid && /^[0-9a-f]{40}([0-9a-f]{24})?$/i.test(options.commitOid)
+      ? options.commitOid
+      : undefined;
+  const response = await fetchImpl(url, {
+    method: "PUT",
+    headers: {
+      Accept: "application/vnd.github+json",
+      Authorization: `Bearer ${options.token}`,
+      "X-GitHub-Api-Version": PR_ARTIFACTS_API_VERSION,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      type: "generic",
+      body: options.body,
+      ...(commitOid ? { commit_oid: commitOid } : {}),
+    }),
+  });
+  if (!response.ok) {
+    const detail = (await response.text()).slice(0, 300);
+    const accepted = response.headers.get("x-accepted-github-permissions");
+    throw new Error(
+      `GitHub API request failed (${response.status})${detail ? `: ${detail}` : ""}` +
+        (accepted ? ` [accepted permissions: ${accepted}]` : "")
+    );
+  }
+  const artifact = (await response.json()) as { number?: unknown };
+  if (typeof artifact.number !== "number") {
+    throw new Error("GitHub API returned an invalid pull request artifact");
+  }
+  const serverUrl = options.serverUrl.replace(/\/+$/, "");
+  return {
+    number: artifact.number,
+    url: `${serverUrl}/${repo}/pull/${options.pullRequestNumber}/artifacts/${artifact.number}`,
+    created: response.status === 201,
+  };
 }

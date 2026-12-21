@@ -1,8 +1,8 @@
 import { createRequire as __WEBPACK_EXTERNAL_createRequire } from "module";
 const __WEBPACK_EXTERNAL_createRequire_require = __WEBPACK_EXTERNAL_createRequire(import.meta.url);
 import { EOL as __WEBPACK_EXTERNAL_MODULE_os_EOL__, default as __WEBPACK_EXTERNAL_MODULE_os_default__ } from "os";
-import "crypto";
-import { constants as __WEBPACK_EXTERNAL_MODULE_fs_constants__, promises as __WEBPACK_EXTERNAL_MODULE_fs_promises__ } from "fs";
+import { randomUUID as __WEBPACK_EXTERNAL_MODULE_crypto_randomUUID__ } from "crypto";
+import { appendFileSync as __WEBPACK_EXTERNAL_MODULE_fs_appendFileSync__, constants as __WEBPACK_EXTERNAL_MODULE_fs_constants__, existsSync as __WEBPACK_EXTERNAL_MODULE_fs_existsSync__, promises as __WEBPACK_EXTERNAL_MODULE_fs_promises__ } from "fs";
 import { basename as __WEBPACK_EXTERNAL_MODULE_path_basename__, delimiter as __WEBPACK_EXTERNAL_MODULE_path_delimiter__, dirname as __WEBPACK_EXTERNAL_MODULE_path_dirname__, extname as __WEBPACK_EXTERNAL_MODULE_path_extname__, join as __WEBPACK_EXTERNAL_MODULE_path_join__, resolve as __WEBPACK_EXTERNAL_MODULE_path_resolve__, sep as __WEBPACK_EXTERNAL_MODULE_path_sep__ } from "path";
 import "http";
 import "https";
@@ -11,7 +11,8 @@ import { EventEmitter as __WEBPACK_EXTERNAL_MODULE_events_EventEmitter__ } from 
 import { spawn as __WEBPACK_EXTERNAL_MODULE_child_process_spawn__ } from "child_process";
 import "assert";
 import { setTimeout as __WEBPACK_EXTERNAL_MODULE_timers_setTimeout__ } from "timers";
-import { readFileSync as __WEBPACK_EXTERNAL_MODULE_node_fs_75ed2103_readFileSync__ } from "node:fs";
+import { existsSync as __WEBPACK_EXTERNAL_MODULE_node_fs_75ed2103_existsSync__, readFileSync as __WEBPACK_EXTERNAL_MODULE_node_fs_75ed2103_readFileSync__ } from "node:fs";
+import { dirname as __WEBPACK_EXTERNAL_MODULE_node_path_02319fef_dirname__, join as __WEBPACK_EXTERNAL_MODULE_node_path_02319fef_join__ } from "node:path";
 /******/ var __webpack_modules__ = ({
 
 /***/ 770
@@ -46845,10 +46846,6 @@ function escapeProperty(s) {
 ;// external "fs"
 
 ;// ./node_modules/@actions/core/lib/file-command.js
-/* unused harmony import specifier */ var file_command_crypto;
-/* unused harmony import specifier */ var fs;
-/* unused harmony import specifier */ var os;
-/* unused harmony import specifier */ var file_command_toCommandValue;
 // For internal use, subject to change.
 // We use any as a valid input type
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -46861,16 +46858,16 @@ function issueFileCommand(command, message) {
     if (!filePath) {
         throw new Error(`Unable to find environment variable for file command ${command}`);
     }
-    if (!fs.existsSync(filePath)) {
+    if (!__WEBPACK_EXTERNAL_MODULE_fs_existsSync__(filePath)) {
         throw new Error(`Missing file at path: ${filePath}`);
     }
-    fs.appendFileSync(filePath, `${file_command_toCommandValue(message)}${os.EOL}`, {
+    __WEBPACK_EXTERNAL_MODULE_fs_appendFileSync__(filePath, `${toCommandValue(message)}${__WEBPACK_EXTERNAL_MODULE_os_EOL__}`, {
         encoding: 'utf8'
     });
 }
 function prepareKeyValueMessage(key, value) {
-    const delimiter = `ghadelimiter_${file_command_crypto.randomUUID()}`;
-    const convertedValue = file_command_toCommandValue(value);
+    const delimiter = `ghadelimiter_${__WEBPACK_EXTERNAL_MODULE_crypto_randomUUID__()}`;
+    const convertedValue = toCommandValue(value);
     // These should realistically never happen, but just in case someone finds a
     // way to exploit uuid generation let's not allow keys or values that contain
     // the delimiter.
@@ -46880,7 +46877,7 @@ function prepareKeyValueMessage(key, value) {
     if (convertedValue.includes(delimiter)) {
         throw new Error(`Unexpected input: value should not contain the delimiter "${delimiter}"`);
     }
-    return `${key}<<${delimiter}${os.EOL}${convertedValue}${os.EOL}${delimiter}`;
+    return `${key}<<${delimiter}${__WEBPACK_EXTERNAL_MODULE_os_EOL__}${convertedValue}${__WEBPACK_EXTERNAL_MODULE_os_EOL__}${delimiter}`;
 }
 //# sourceMappingURL=file-command.js.map
 ;// external "path"
@@ -48165,7 +48162,7 @@ function toPlatformPath(pth) {
 ;// external "assert"
 
 ;// ./node_modules/@actions/io/lib/io-util.js
-/* unused harmony import specifier */ var io_util_fs;
+/* unused harmony import specifier */ var fs;
 var io_util_awaiter = (undefined && undefined.__awaiter) || function (thisArg, _arguments, P, generator) {
     function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
     return new (P || (P = Promise))(function (resolve, reject) {
@@ -48193,7 +48190,7 @@ const IS_WINDOWS = process.platform === 'win32';
  */
 function readlink(fsPath) {
     return io_util_awaiter(this, void 0, void 0, function* () {
-        const result = yield io_util_fs.promises.readlink(fsPath);
+        const result = yield fs.promises.readlink(fsPath);
         // On Windows, restore Node 20 behavior: add trailing backslash to all results
         // since junctions on Windows are always directory links
         if (IS_WINDOWS && !result.endsWith('\\')) {
@@ -49365,7 +49362,6 @@ function getDetails() {
 /* unused harmony import specifier */ var core_prepareKeyValueMessage;
 /* unused harmony import specifier */ var core_toCommandValue;
 /* unused harmony import specifier */ var core_toCommandProperties;
-/* unused harmony import specifier */ var core_os;
 /* unused harmony import specifier */ var core_path;
 /* unused harmony import specifier */ var core_OidcClient;
 var core_awaiter = (undefined && undefined.__awaiter) || function (thisArg, _arguments, P, generator) {
@@ -49528,10 +49524,10 @@ function getBooleanInput(name, options) {
 function setOutput(name, value) {
     const filePath = process.env['GITHUB_OUTPUT'] || '';
     if (filePath) {
-        return core_issueFileCommand('OUTPUT', core_prepareKeyValueMessage(name, value));
+        return issueFileCommand('OUTPUT', prepareKeyValueMessage(name, value));
     }
-    process.stdout.write(core_os.EOL);
-    core_issueCommand('set-output', { name }, core_toCommandValue(value));
+    process.stdout.write(__WEBPACK_EXTERNAL_MODULE_os_EOL__);
+    issueCommand('set-output', { name }, toCommandValue(value));
 }
 /**
  * Enables or disables the echoing of commands into stdout for the rest of the step.
@@ -49583,7 +49579,7 @@ function error(message, properties = {}) {
  * @param properties optional properties to add to the annotation.
  */
 function warning(message, properties = {}) {
-    core_issueCommand('warning', core_toCommandProperties(properties), message instanceof Error ? message.toString() : message);
+    issueCommand('warning', toCommandProperties(properties), message instanceof Error ? message.toString() : message);
 }
 /**
  * Adds a notice issue
@@ -49687,6 +49683,8 @@ function getIDToken(aud) {
 //# sourceMappingURL=core.js.map
 ;// external "node:fs"
 
+;// external "node:path"
+
 ;// ./src/comment-api.ts
 const COMMENT_MARKER = "<!-- mcp-server-diff -->";
 const COMMENT_KEY_PATTERN = /^[A-Za-z0-9._-]{1,64}$/;
@@ -49756,6 +49754,9 @@ function buildCommentBody(report, links, commentKey) {
     if (marker !== COMMENT_MARKER) {
         lines.push(`**MCP server diff: \`${commentKey?.trim()}\`**`, "");
     }
+    if (links.prArtifactUrl) {
+        lines.push(`[View the full report on the pull request](${links.prArtifactUrl})`);
+    }
     lines.push(`[View the Actions run and summary](${links.runUrl})`);
     if (links.artifactUrl) {
         lines.push(`[Download the full report artifact](${links.artifactUrl})`);
@@ -49793,11 +49794,238 @@ async function upsertPullRequestComment(options) {
     });
     await assertResponse(response);
 }
+/** REST API version for the pull request artifacts preview endpoints. */
+const PR_ARTIFACTS_API_VERSION = "2026-03-10";
+const DEFAULT_PR_ARTIFACT_NAME = "mcp-diff";
+/**
+ * Returns a pull request artifact name the API accepts: it must start with a
+ * letter or number, end with a letter, number or combining mark, and contain
+ * only letters, numbers, combining marks, spaces, periods, hyphens and
+ * underscores (up to 231 characters). Names made up only of digits are read as
+ * artifact numbers, so they get a prefix.
+ */
+function prArtifactName(name, commentKey) {
+    const raw = name?.trim() || commentKey?.trim() || DEFAULT_PR_ARTIFACT_NAME;
+    const trimEnds = (value) => value.replace(/^[^\p{L}\p{N}]+/u, "").replace(/[^\p{L}\p{N}\p{M}]+$/u, "");
+    let cleaned = trimEnds(raw.replace(/[^\p{L}\p{N}\p{M} ._-]/gu, ""));
+    if (/^[0-9]+$/.test(cleaned))
+        cleaned = `${DEFAULT_PR_ARTIFACT_NAME}-${cleaned}`;
+    cleaned = trimEnds(cleaned.slice(0, 231));
+    if (!cleaned) {
+        throw new Error(`Pull request artifact name "${raw}" has no usable characters`);
+    }
+    return cleaned;
+}
+/**
+ * Creates or updates the caller's Markdown artifact with this name on a pull
+ * request. Pull request artifacts are a public preview, so callers should treat
+ * failures as non-fatal. Errors include the permissions GitHub says it accepts.
+ */
+async function publishPullRequestArtifact(options) {
+    if (!options.token)
+        throw new Error("A GitHub token is required");
+    if (!Number.isSafeInteger(options.pullRequestNumber) || options.pullRequestNumber < 1) {
+        throw new Error("Pull request number must be a positive integer");
+    }
+    if (!options.body.trim())
+        throw new Error("Pull request artifact body must not be blank");
+    const fetchImpl = options.fetchImpl ?? fetch;
+    const repo = repositoryPath(options.repository);
+    const url = endpoint(options.apiUrl, `repos/${repo}/pulls/${options.pullRequestNumber}/artifacts/${encodeURIComponent(options.name)}`);
+    const commitOid = options.commitOid && /^[0-9a-f]{40}([0-9a-f]{24})?$/i.test(options.commitOid)
+        ? options.commitOid
+        : undefined;
+    const response = await fetchImpl(url, {
+        method: "PUT",
+        headers: {
+            Accept: "application/vnd.github+json",
+            Authorization: `Bearer ${options.token}`,
+            "X-GitHub-Api-Version": PR_ARTIFACTS_API_VERSION,
+            "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+            type: "generic",
+            body: options.body,
+            ...(commitOid ? { commit_oid: commitOid } : {}),
+        }),
+    });
+    if (!response.ok) {
+        const detail = (await response.text()).slice(0, 300);
+        const accepted = response.headers.get("x-accepted-github-permissions");
+        throw new Error(`GitHub API request failed (${response.status})${detail ? `: ${detail}` : ""}` +
+            (accepted ? ` [accepted permissions: ${accepted}]` : ""));
+    }
+    const artifact = (await response.json());
+    if (typeof artifact.number !== "number") {
+        throw new Error("GitHub API returned an invalid pull request artifact");
+    }
+    const serverUrl = options.serverUrl.replace(/\/+$/, "");
+    return {
+        number: artifact.number,
+        url: `${serverUrl}/${repo}/pull/${options.pullRequestNumber}/artifacts/${artifact.number}`,
+        created: response.status === 201,
+    };
+}
+
+;// ./src/comment-summary.ts
+
+const MAX_ROWS = 50;
+const MAX_CHANGED_KEYS = 8;
+const MARKER_KEYS = new Set(["error", "config-missing"]);
+const PRIMITIVES = [
+    ["tools", "Tools"],
+    ["prompts", "Prompts"],
+    ["resources", "Resources"],
+    ["resourceTemplates", "Templates"],
+];
+/** Parses the JSON report, returning null if it does not have the expected shape. */
+function parseJsonReport(text) {
+    let value;
+    try {
+        value = JSON.parse(text);
+    }
+    catch {
+        return null;
+    }
+    if (!value || typeof value !== "object")
+        return null;
+    const results = value.results;
+    if (!Array.isArray(results))
+        return null;
+    const valid = results.every((r) => r &&
+        typeof r === "object" &&
+        typeof r.configName === "string" &&
+        typeof r.hasDifferences === "boolean");
+    return valid ? value : null;
+}
+function statusOf(result) {
+    const diffs = result.diffs ?? {};
+    if (result.configMissing || "config-missing" in diffs)
+        return "missing";
+    if (result.error || "error" in diffs)
+        return "error";
+    return result.hasDifferences ? "changed" : "passing";
+}
+function cell(text) {
+    return text
+        .replace(/[\r\n]+/g, " ")
+        .replace(/\|/g, "\\|")
+        .replace(/`/g, "'");
+}
+function countCell(base, branch) {
+    if (typeof base === "number" && typeof branch === "number") {
+        if (base === branch)
+            return String(branch);
+        const delta = branch - base;
+        return `${base} → ${branch} (${delta > 0 ? "+" : ""}${delta})`;
+    }
+    if (typeof branch === "number")
+        return String(branch);
+    if (typeof base === "number")
+        return String(base);
+    return "—";
+}
+function statusCell(result, status) {
+    switch (status) {
+        case "passing":
+            return "✅ No changes";
+        case "changed":
+            return "⚠️ Changed";
+        case "missing":
+            return result.configMissing?.side === "branch"
+                ? "🚫 Missing on branch"
+                : "🚫 Missing on base";
+        case "error":
+            return "❌ Error";
+    }
+}
+function changedCell(result) {
+    const keys = Object.keys(result.diffs ?? {}).filter((key) => !MARKER_KEYS.has(key));
+    if (keys.length === 0)
+        return "—";
+    const shown = keys.slice(0, MAX_CHANGED_KEYS).map((key) => `\`${cell(key)}\``);
+    const more = keys.length - shown.length;
+    return more > 0 ? `${shown.join(", ")} +${more} more` : shown.join(", ");
+}
+/**
+ * Builds a short sticky comment for when the full report is published as a pull
+ * request artifact: a headline, one row per configuration with primitive counts,
+ * and links to the full report. Its size is bounded, so it never needs truncating.
+ */
+function buildSummaryCommentBody(report, links, commentKey) {
+    const marker = commentMarker(commentKey);
+    const lines = [marker, ""];
+    if (marker !== COMMENT_MARKER) {
+        lines.push(`**MCP server diff: \`${commentKey?.trim()}\`**`, "");
+    }
+    const statuses = report.results.map(statusOf);
+    const total = report.results.length;
+    const count = (status) => statuses.filter((s) => s === status).length;
+    const changed = count("changed") + count("missing");
+    const errored = count("error");
+    if (changed === 0 && errored === 0) {
+        lines.push(`### ✅ No MCP API changes in ${total} configuration(s)`);
+    }
+    else if (changed > 0) {
+        lines.push(`### 📋 MCP API changes in ${changed} of ${total} configuration(s)`);
+    }
+    else {
+        lines.push(`### ❌ MCP diff could not compare ${errored} of ${total} configuration(s)`);
+    }
+    if (changed > 0 && errored > 0) {
+        lines.push("", `❌ ${errored} configuration(s) failed to probe.`);
+    }
+    lines.push("");
+    if (total > 0) {
+        lines.push(`| Configuration | Result | ${PRIMITIVES.map(([, label]) => label).join(" | ")} | Changed |`, `|---|---|${PRIMITIVES.map(() => "---:").join("|")}|---|`);
+        report.results.slice(0, MAX_ROWS).forEach((result, index) => {
+            const counts = PRIMITIVES.map(([key]) => countCell(result.baseCounts?.[key], result.branchCounts?.[key]));
+            lines.push(`| ${cell(result.configName)} | ${statusCell(result, statuses[index])} | ${counts.join(" | ")} | ${changedCell(result)} |`);
+        });
+        if (total > MAX_ROWS) {
+            lines.push("", `_…and ${total - MAX_ROWS} more configuration(s) in the full report._`);
+        }
+        lines.push("");
+    }
+    const drift = report.results.filter((r) => r.baseProtocolVersion &&
+        r.branchProtocolVersion &&
+        r.baseProtocolVersion !== r.branchProtocolVersion);
+    if (drift.length > 0) {
+        const first = drift[0];
+        lines.push(`ℹ️ MCP protocol version changed in ${drift.length} configuration(s) ` +
+            `(e.g. \`${cell(first.baseProtocolVersion ?? "")}\` → \`${cell(first.branchProtocolVersion ?? "")}\`); protocol plumbing is normalized away.`, "");
+    }
+    const fullReport = [
+        `[Full report on this PR](${links.prArtifactUrl})`,
+        `[Actions run and job summary](${links.runUrl})`,
+    ];
+    if (links.artifactUrl)
+        fullReport.push(`[Download report](${links.artifactUrl})`);
+    lines.push(fullReport.join(" · "));
+    return lines.join("\n");
+}
 
 ;// ./src/comment.ts
 
 
 
+
+
+/** The PR head commit from the triggering `pull_request` event, if it matches this PR. */
+function eventHeadSha(pullRequestNumber) {
+    const eventPath = process.env.GITHUB_EVENT_PATH;
+    if (!eventPath || !__WEBPACK_EXTERNAL_MODULE_node_fs_75ed2103_existsSync__(eventPath))
+        return undefined;
+    try {
+        const event = JSON.parse(__WEBPACK_EXTERNAL_MODULE_node_fs_75ed2103_readFileSync__(eventPath, "utf8"));
+        return event.pull_request?.number === pullRequestNumber
+            ? event.pull_request.head?.sha
+            : undefined;
+    }
+    catch {
+        return undefined;
+    }
+}
 async function run() {
     const token = getInput("github_token", { required: true });
     const repository = process.env.GITHUB_REPOSITORY || "";
@@ -49805,6 +50033,7 @@ async function run() {
     const reportPath = getInput("report_path", { required: true });
     const report = __WEBPACK_EXTERNAL_MODULE_node_fs_75ed2103_readFileSync__(reportPath, "utf8");
     const serverUrl = (process.env.GITHUB_SERVER_URL || "https://github.com").replace(/\/+$/, "");
+    const apiUrl = process.env.GITHUB_API_URL || "https://api.github.com";
     const runId = process.env.GITHUB_RUN_ID;
     if (!repository || !runId) {
         throw new Error("GITHUB_REPOSITORY and GITHUB_RUN_ID must be set by GitHub Actions");
@@ -49814,10 +50043,53 @@ async function run() {
         throw new Error("Report artifact URL must use the current GitHub server");
     }
     const commentKey = getInput("comment_key");
-    const body = buildCommentBody(report, {
+    const links = {
         runUrl: `${serverUrl}/${repository}/actions/runs/${runId}`,
         ...(artifactUrl ? { artifactUrl } : {}),
-    }, commentKey);
+    };
+    // Pull request artifacts are a public preview: any failure is a warning, and
+    // the comment falls back to carrying the report itself.
+    let prArtifactUrl;
+    if (getInput("pr_artifact").trim().toLowerCase() === "true") {
+        let published;
+        try {
+            const name = prArtifactName(getInput("pr_artifact_name"), commentKey);
+            const result = await publishPullRequestArtifact({
+                token,
+                repository,
+                pullRequestNumber,
+                name,
+                body: report,
+                commitOid: getInput("head_sha").trim() || eventHeadSha(pullRequestNumber),
+                apiUrl,
+                serverUrl,
+            });
+            published = { ...result, name };
+        }
+        catch (error) {
+            warning(`Could not publish the pull request artifact, so the comment will include the report instead: ${error}`);
+        }
+        if (published) {
+            prArtifactUrl = published.url;
+            info(`${published.created ? "Created" : "Updated"} pull request artifact "${published.name}": ${prArtifactUrl}`);
+            setOutput("pr_artifact_url", prArtifactUrl);
+        }
+    }
+    let body;
+    if (prArtifactUrl) {
+        const jsonPath = getInput("json_report_path") ||
+            __WEBPACK_EXTERNAL_MODULE_node_path_02319fef_join__(__WEBPACK_EXTERNAL_MODULE_node_path_02319fef_dirname__(reportPath), "mcp-diff-report.json");
+        const jsonReport = __WEBPACK_EXTERNAL_MODULE_node_fs_75ed2103_existsSync__(jsonPath)
+            ? parseJsonReport(__WEBPACK_EXTERNAL_MODULE_node_fs_75ed2103_readFileSync__(jsonPath, "utf8"))
+            : null;
+        if (jsonReport) {
+            body = buildSummaryCommentBody(jsonReport, { ...links, prArtifactUrl }, commentKey);
+        }
+        else {
+            warning(`No usable JSON report at ${jsonPath}; the comment will include the report.`);
+        }
+    }
+    body ??= buildCommentBody(report, { ...links, ...(prArtifactUrl ? { prArtifactUrl } : {}) }, commentKey);
     await upsertPullRequestComment({
         token,
         repository,
@@ -49825,7 +50097,7 @@ async function run() {
         commentAuthor: getInput("comment_author") || undefined,
         commentKey,
         body,
-        apiUrl: process.env.GITHUB_API_URL || "https://api.github.com",
+        apiUrl,
     });
     const label = commentKey.trim() ? ` (${commentKey.trim()})` : "";
     info(`Updated MCP diff comment${label} on ${repository}#${pullRequestNumber}`);

@@ -266,7 +266,15 @@ runs:
         echo "" >> $GITHUB_STEP_SUMMARY
         
         if [ -f mcp-diff-report/MCP_DIFF_REPORT.md ]; then
-          tail -n +5 mcp-diff-report/MCP_DIFF_REPORT.md >> $GITHUB_STEP_SUMMARY
+          # Step summaries over 1 MiB are dropped, so keep the report well under that.
+          # Truncation cuts at a line boundary; the full report is in the artifact.
+          MAX_SUMMARY_BYTES=900000
+          if [ "$(tail -n +5 mcp-diff-report/MCP_DIFF_REPORT.md | wc -c)" -le "$MAX_SUMMARY_BYTES" ]; then
+            tail -n +5 mcp-diff-report/MCP_DIFF_REPORT.md >> $GITHUB_STEP_SUMMARY
+          else
+            tail -n +5 mcp-diff-report/MCP_DIFF_REPORT.md | head -c "$MAX_SUMMARY_BYTES" | sed '$d' >> $GITHUB_STEP_SUMMARY
+            printf '\n\n_Report truncated to fit the job summary; download the report artifact for the full report._\n' >> "$GITHUB_STEP_SUMMARY"
+          fi
         else
           echo "Report file not found - check the workflow logs for errors" >> $GITHUB_STEP_SUMMARY
         fi

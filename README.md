@@ -525,7 +525,7 @@ For release workflows where you want to ensure no API changes, use `fail_on_diff
 
 The action produces:
 
-1. **Job Summary**: Inline Markdown report in the GitHub Actions UI showing test results and diffs
+1. **Job Summary**: The full Markdown report in the GitHub Actions UI showing test results and diffs. Reports larger than about 900 KB are cut at a line boundary to stay under GitHub's 1 MiB summary limit; the artifact always has the full report.
 2. **Artifact**: `mcp-diff-report` artifact (or the `report_artifact_name` you set) containing `MCP_DIFF_REPORT.md` for download or further processing
 
 ## Example Output
@@ -787,6 +787,52 @@ jobs:
 The same inputs work when each diff lives in its own workflow file. Comments created
 without a key keep working; changing a workflow's key starts a new comment instead of
 updating the old one.
+
+### Comment action inputs
+
+| Input | Description | Default |
+|-------|-------------|---------|
+| `github_token` | Token that can write pull request comments (`pull-requests: write`) | Required |
+| `pull_request_number` | Pull request to comment on | Required |
+| `report_path` | Path to the downloaded `MCP_DIFF_REPORT.md` | Required |
+| `artifact_url` | URL of the uploaded report artifact, linked from the comment | `""` |
+| `comment_key` | Separate sticky comment per key (letters, digits, `.`, `_`, `-`; up to 64 characters) | `""` |
+| `comment_author` | Login that owns the sticky comment when not using `GITHUB_TOKEN` | `github-actions[bot]` |
+| `pr_artifact` | Also publish the full report as a pull request artifact and keep the comment short. See below. | `false` |
+| `pr_artifact_name` | Name of the pull request artifact | `comment_key`, or `mcp-diff` |
+| `json_report_path` | JSON report used for the short comment | `mcp-diff-report.json` next to `report_path` |
+| `head_sha` | Commit to associate with the pull request artifact | PR head from the `pull_request` event |
+
+The comment action sets the `pr_artifact_url` output when it publishes an artifact.
+
+### Full report as a pull request artifact (preview)
+
+[Pull request artifacts](https://docs.github.com/en/pull-requests/reference/pull-request-artifacts)
+are a public preview that adds an **Artifacts** tab to pull requests. With
+`pr_artifact: true`, the comment action publishes the full, untruncated report there,
+tied to the PR head commit, and keeps the sticky comment to a short summary. The
+summary shows each configuration's result, tool, prompt, resource and template counts
+(base → branch), and which endpoints changed. It links to the PR artifact, the
+Actions run and the downloadable report, so the comment never needs truncating.
+
+```yaml
+      - uses: SamMorrowDrums/mcp-server-diff/comment@v3
+        with:
+          github_token: ${{ github.token }}
+          pull_request_number: ${{ github.event.pull_request.number }}
+          report_path: mcp-diff-report/MCP_DIFF_REPORT.md
+          artifact_url: ${{ needs.mcp-diff.outputs.artifact_url }}
+          comment_key: all-features
+          pr_artifact: true  # artifact named "all-features"
+```
+
+Each `comment_key` gets its own artifact by default, and later runs add a new version
+of the same artifact. `GITHUB_TOKEN` with the comment job's `pull-requests: write`
+permission is enough to publish. Publishing never fails the job: if the preview is
+unavailable or the token lacks permission, the action logs a warning, and the comment
+includes the full report as it does without `pr_artifact`. Fork PRs get a read-only
+token on `pull_request` events, so skip the comment job for them as in the examples
+above.
 
 ## Troubleshooting
 

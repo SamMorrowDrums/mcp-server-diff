@@ -3,8 +3,11 @@ import {
   buildCommentBody,
   COMMENT_MARKER,
   commentMarker,
+  prArtifactName,
+  publishPullRequestArtifact,
   upsertPullRequestComment,
 } from "../comment-api.js";
+import { buildSummaryCommentBody, parseJsonReport } from "../comment-summary.js";
 
 describe("buildCommentBody", () => {
   it("links to the run summary and report artifact", () => {
@@ -256,5 +259,166 @@ describe("upsertPullRequestComment", () => {
       upsertPullRequestComment({ ...baseOptions, commentKey: "features", fetchImpl })
     ).rejects.toThrow("must start with the action marker");
     expect(fetchImpl).not.toHaveBeenCalled();
+  });
+});
+
+describe("prArtifactName", () => {
+  it("defaults to the comment key, then mcp-diff", () => {
+    expect(prArtifactName("", "all-features")).toBe("all-features");
+    expect(prArtifactName("  ", "")).toBe("mcp-diff");
+    expect(prArtifactName("MCP diff report", "all-features")).toBe("MCP diff report");
+  });
+
+  it("makes key-derived names valid for the API", () => {
+    expect(prArtifactName("", "self-test.")).toBe("self-test");
+    expect(prArtifactName("", "_v2_")).toBe("v2");
+    expect(prArtifactName("", "123")).toBe("mcp-diff-123");
+    expect(prArtifactName("diff/report?#1")).toBe("diffreport1");
+    expect(() => prArtifactName("---")).toThrow("no usable characters");
+  });
+});
+
+describe("publishPullRequestArtifact", () => {
+  const options = {
+    token: "test-token",
+    repository: "acme/server",
+    pullRequestNumber: 12,
+    name: "all-features",
+    body: "# Full report",
+    commitOid: "a".repeat(40),
+    apiUrl: "https://api.github.com",
+    serverUrl: "https://github.com",
+  };
+
+  it("PUTs a generic artifact tied to the head commit and returns its URL", async () => {
+    const fetchImpl = jest
+      .fn<typeof fetch>()
+      .mockResolvedValueOnce(Response.json({ number: 7 }, { status: 201 }));
+
+    const published = await publishPullRequestArtifact({ ...options, fetchImpl });
+
+    expect(published).toEqual({
+      number: 7,
+      url: "https://github.com/acme/server/pull/12/artifacts/7",
+      created: true,
+    });
+    const [url, init] = fetchImpl.mock.calls[0];
+    expect(url).toBe("https://api.github.com/repos/acme/server/pulls/12/artifacts/all-features");
+    expect(init?.method).toBe("PUT");
+    expect((init?.headers as Record<string, string>)["X-GitHub-Api-Version"]).toBe("2026-03-10");
+    expect(JSON.parse(String(init?.body))).toEqual({
+      type: "generic",
+      body: "# Full report",
+      commit_oid: "a".repeat(40),
+    });
+  });
+
+  it("omits an invalid commit and encodes names with spaces", async () => {
+    const fetchImpl = jest.fn<typeof fetch>().mockResolvedValueOnce(Response.json({ number: 3 }));
+
+    const published = await publishPullRequestArtifact({
+      ...options,
+      name: "MCP diff",
+      commitOid: "not-a-sha",
+      fetchImpl,
+    });
+
+    expect(published.created).toBe(false);
+    const [url, init] = fetchImpl.mock.calls[0];
+    expect(url).toBe("https://api.github.com/repos/acme/server/pulls/12/artifacts/MCP%20diff");
+    expect(JSON.parse(String(init?.body))).not.toHaveProperty("commit_oid");
+  });
+
+  it("reports the accepted permissions when publishing is forbidden", async () => {
+    const fetchImpl = jest.fn<typeof fetch>().mockResolvedValueOnce(
+      new Response("Resource not accessible by integration", {
+        status: 403,
+        headers: { "X-Accepted-GitHub-Permissions": "pull_requests=write" },
+      })
+    );
+
+    await expect(publishPullRequestArtifact({ ...options, fetchImpl })).rejects.toThrow(
+      "GitHub API request failed (403): Resource not accessible by integration [accepted permissions: pull_requests=write]"
+    );
+  });
+});
+
+describe("buildSummaryCommentBody", () => {
+  const links = {
+    runUrl: "https://github.com/acme/server/actions/runs/123",
+    prArtifactUrl: "https://github.com/acme/server/pull/12/artifacts/7",
+    artifactUrl: "https://github.com/acme/server/actions/runs/123/artifacts/456",
+  };
+  const counts = (tools: number) => ({ tools, prompts: 1, resources: 0, resourceTemplates: 2 });
+
+  it("summarizes changes with primitive counts and links to the full report", () => {
+    const report = parseJsonReport(
+      JSON.stringify({
+        results: [
+          {
+            configName: "stdio | default",
+            hasDifferences: true,
+            diffs: { tools: "...", initialize: "..." },
+            baseCounts: counts(10),
+            branchCounts: counts(12),
+          },
+          { configName: "http", hasDifferences: false, diffs: {}, branchCounts: counts(12) },
+          {
+            configName: "broken",
+            hasDifferences: true,
+            diffs: { error: "boom" },
+            error: "boom",
+          },
+        ],
+      })
+    );
+    expect(report).not.toBeNull();
+
+    const body = buildSummaryCommentBody(report!, links, "all-features");
+
+    expect(body.split("\n")[0]).toBe("<!-- mcp-server-diff:all-features -->");
+    expect(body).toContain("### 📋 MCP API changes in 1 of 3 configuration(s)");
+    expect(body).toContain("❌ 1 configuration(s) failed to probe.");
+    expect(body).toContain(
+      "| stdio \\| default | ⚠️ Changed | 10 → 12 (+2) | 1 | 0 | 2 | `tools`, `initialize` |"
+    );
+    expect(body).toContain("| http | ✅ No changes | 12 | 1 | 0 | 2 | — |");
+    expect(body).toContain("| broken | ❌ Error | — | — | — | — | — |");
+    expect(body).toContain(`[Full report on this PR](${links.prArtifactUrl})`);
+    expect(body).toContain(`[Download report](${links.artifactUrl})`);
+  });
+
+  it("stays small for very large reports", () => {
+    const results = Array.from({ length: 500 }, (_, i) => ({
+      configName: `config-${i}`,
+      hasDifferences: true,
+      diffs: Object.fromEntries(
+        Array.from({ length: 40 }, (_, j) => [`tool-${j}`, "x".repeat(5000)])
+      ),
+    }));
+
+    const body = buildSummaryCommentBody({ results }, links);
+
+    expect(body.length).toBeLessThan(20_000);
+    expect(body).toContain("_…and 450 more configuration(s) in the full report._");
+    expect(body).toContain("+32 more");
+  });
+
+  it("rejects JSON that is not a diff report", () => {
+    expect(parseJsonReport("not json")).toBeNull();
+    expect(parseJsonReport(JSON.stringify({ results: [{ name: "x" }] }))).toBeNull();
+  });
+});
+
+describe("buildCommentBody with a pull request artifact", () => {
+  it("links to the artifact when the full comment is used as a fallback", () => {
+    const body = buildCommentBody("# MCP diff", {
+      runUrl: "https://github.com/acme/server/actions/runs/123",
+      prArtifactUrl: "https://github.com/acme/server/pull/12/artifacts/7",
+    });
+
+    expect(body).toContain(
+      "[View the full report on the pull request](https://github.com/acme/server/pull/12/artifacts/7)"
+    );
   });
 });
