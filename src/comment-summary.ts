@@ -28,6 +28,10 @@ export interface SummaryLinks {
 
 const MAX_ROWS = 50;
 const MAX_CHANGED_KEYS = 8;
+/** Longest text kept in one table cell or inline value. */
+const MAX_CELL_CHARS = 200;
+/** Overall budget, well under GitHub's 65,536-character comment limit. */
+export const MAX_SUMMARY_COMMENT_CHARS = 60_000;
 const MARKER_KEYS = new Set(["error", "config-missing"]);
 const PRIMITIVES: Array<[keyof PrimitiveCounts, string]> = [
   ["tools", "Tools"],
@@ -47,12 +51,13 @@ export function parseJsonReport(text: string): JsonReport | null {
   if (!value || typeof value !== "object") return null;
   const results = (value as { results?: unknown }).results;
   if (!Array.isArray(results)) return null;
+  const isPlainObject = (v: unknown) => !!v && typeof v === "object" && !Array.isArray(v);
   const valid = results.every(
     (r) =>
-      r &&
-      typeof r === "object" &&
+      isPlainObject(r) &&
       typeof (r as JsonResult).configName === "string" &&
-      typeof (r as JsonResult).hasDifferences === "boolean"
+      typeof (r as JsonResult).hasDifferences === "boolean" &&
+      ((r as JsonResult).diffs === undefined || isPlainObject((r as JsonResult).diffs))
   );
   return valid ? (value as JsonReport) : null;
 }
@@ -67,11 +72,9 @@ function statusOf(result: JsonResult): Status {
 }
 
 function cell(text: string): string {
-  return text
-    .replace(/[\r\n]+/g, " ")
-    .replace(/\\/g, "\\\\")
-    .replace(/\|/g, "\\|")
-    .replace(/`/g, "'");
+  const flat = text.replace(/[\r\n]+/g, " ");
+  const short = flat.length > MAX_CELL_CHARS ? `${flat.slice(0, MAX_CELL_CHARS - 1)}…` : flat;
+  return short.replace(/\\/g, "\\\\").replace(/\|/g, "\\|").replace(/`/g, "'");
 }
 
 function countCell(base?: number, branch?: number): string {
@@ -142,25 +145,21 @@ export function buildSummaryCommentBody(
   }
   lines.push("");
 
+  let rows: string[] = [];
   if (total > 0) {
     lines.push(
       `| Configuration | Result | ${PRIMITIVES.map(([, label]) => label).join(" | ")} | Changed |`,
       `|---|---|${PRIMITIVES.map(() => "---:").join("|")}|---|`
     );
-    report.results.slice(0, MAX_ROWS).forEach((result, index) => {
+    rows = report.results.slice(0, MAX_ROWS).map((result, index) => {
       const counts = PRIMITIVES.map(([key]) =>
         countCell(result.baseCounts?.[key], result.branchCounts?.[key])
       );
-      lines.push(
-        `| ${cell(result.configName)} | ${statusCell(result, statuses[index])} | ${counts.join(" | ")} | ${changedCell(result)} |`
-      );
+      return `| ${cell(result.configName)} | ${statusCell(result, statuses[index])} | ${counts.join(" | ")} | ${changedCell(result)} |`;
     });
-    if (total > MAX_ROWS) {
-      lines.push("", `_…and ${total - MAX_ROWS} more configuration(s) in the full report._`);
-    }
-    lines.push("");
   }
 
+  const tail: string[] = [];
   const drift = report.results.filter(
     (r) =>
       r.baseProtocolVersion &&
@@ -169,7 +168,7 @@ export function buildSummaryCommentBody(
   );
   if (drift.length > 0) {
     const first = drift[0];
-    lines.push(
+    tail.push(
       `ℹ️ MCP protocol version changed in ${drift.length} configuration(s) ` +
         `(e.g. \`${cell(first.baseProtocolVersion ?? "")}\` → \`${cell(first.branchProtocolVersion ?? "")}\`); protocol plumbing is normalized away.`,
       ""
@@ -181,6 +180,40 @@ export function buildSummaryCommentBody(
     `[Actions run and job summary](${links.runUrl})`,
   ];
   if (links.artifactUrl) fullReport.push(`[Download report](${links.artifactUrl})`);
-  lines.push(fullReport.join(" · "));
-  return lines.join("\n");
+  tail.push(fullReport.join(" · "));
+
+  // Add as many rows as fit the overall budget, keeping the links at the end.
+  const moreLine = (n: number) => `_…and ${n} more configuration(s) in the full report._`;
+  const reserve = moreLine(total).length + 4;
+  let size = [...lines, ...tail].join("\n").length + reserve;
+  let shown = 0;
+  for (const row of rows) {
+    if (size + row.length + 1 > MAX_SUMMARY_COMMENT_CHARS) break;
+    lines.push(row);
+    size += row.length + 1;
+    shown++;
+  }
+  if (total > 0) {
+    if (total > shown) lines.push("", moreLine(total - shown));
+    lines.push("");
+  }
+  return [...lines, ...tail].join("\n");
+}
+
+/**
+ * Loads the JSON report and renders the summary comment. Returns the reason
+ * instead of throwing, so callers can fall back to the full Markdown comment.
+ */
+export function trySummaryCommentBody(
+  loadJson: () => string,
+  links: SummaryLinks,
+  commentKey?: string
+): { body: string } | { reason: string } {
+  try {
+    const report = parseJsonReport(loadJson());
+    if (!report) return { reason: "the JSON report is not in the expected format" };
+    return { body: buildSummaryCommentBody(report, links, commentKey) };
+  } catch (error) {
+    return { reason: `could not use the JSON report: ${error}` };
+  }
 }

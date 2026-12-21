@@ -799,7 +799,7 @@ updating the old one.
 | `comment_key` | Separate sticky comment per key (letters, digits, `.`, `_`, `-`; up to 64 characters) | `""` |
 | `comment_author` | Login that owns the sticky comment when not using `GITHUB_TOKEN` | `github-actions[bot]` |
 | `pr_artifact` | Also publish the full report as a pull request artifact and keep the comment short. See below. | `false` |
-| `pr_artifact_name` | Name of the pull request artifact | `comment_key`, or `mcp-diff` |
+| `pr_artifact_name` | Name of the pull request artifact. Characters the API rejects are removed; if that changes the name, a short hash of the original is appended so distinct keys never share an artifact. | `comment_key`, or `mcp-diff` |
 | `json_report_path` | JSON report used for the short comment | `mcp-diff-report.json` next to `report_path` |
 | `head_sha` | Commit to associate with the pull request artifact | PR head from the `pull_request` event |
 

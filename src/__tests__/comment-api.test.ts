@@ -7,7 +7,12 @@ import {
   publishPullRequestArtifact,
   upsertPullRequestComment,
 } from "../comment-api.js";
-import { buildSummaryCommentBody, parseJsonReport } from "../comment-summary.js";
+import {
+  buildSummaryCommentBody,
+  MAX_SUMMARY_COMMENT_CHARS,
+  parseJsonReport,
+  trySummaryCommentBody,
+} from "../comment-summary.js";
 
 describe("buildCommentBody", () => {
   it("links to the run summary and report artifact", () => {
@@ -270,11 +275,24 @@ describe("prArtifactName", () => {
   });
 
   it("makes key-derived names valid for the API", () => {
-    expect(prArtifactName("", "self-test.")).toBe("self-test");
-    expect(prArtifactName("", "_v2_")).toBe("v2");
-    expect(prArtifactName("", "123")).toBe("mcp-diff-123");
-    expect(prArtifactName("diff/report?#1")).toBe("diffreport1");
+    const valid = /^[\p{L}\p{N}][\p{L}\p{N}\p{M} ._-]*[\p{L}\p{N}\p{M}]$/u;
+    for (const key of ["self-test.", "_v2_", "123", "diff/report?#1", "x".repeat(300)]) {
+      const name = prArtifactName("", key);
+      expect(name).toMatch(valid);
+      expect(name.length).toBeLessThanOrEqual(231);
+      expect(/^[0-9]+$/.test(name)).toBe(false);
+    }
+    expect(prArtifactName("", "self-test.")).toMatch(/^self-test-[0-9a-f]{8}$/);
+    expect(prArtifactName("", "123")).toMatch(/^mcp-diff-123-[0-9a-f]{8}$/);
     expect(() => prArtifactName("---")).toThrow("no usable characters");
+  });
+
+  it("never maps distinct keys to the same artifact name", () => {
+    const keys = ["self-test", "self-test.", "_self-test", "self/test", "selftest", "v2", "_v2_"];
+    const names = keys.map((key) => prArtifactName("", key));
+
+    expect(new Set(names).size).toBe(keys.length);
+    expect(prArtifactName("", "self-test.")).toBe(prArtifactName("", "self-test."));
   });
 });
 
@@ -413,9 +431,75 @@ describe("buildSummaryCommentBody", () => {
     expect(body).toContain(String.raw`| a\\\|b | ✅ No changes |`);
   });
 
+  it("stays under GitHub's comment limit with long changed keys and names", () => {
+    const results = Array.from({ length: 50 }, (_, i) => ({
+      configName: `config-${i}-${"n".repeat(500)}`,
+      hasDifferences: true,
+      diffs: Object.fromEntries(
+        Array.from({ length: 8 }, (_, j) => [`${j}-${"k".repeat(200)}`, "changed"])
+      ),
+    }));
+
+    const body = buildSummaryCommentBody({ results }, links, "all-features");
+
+    expect(body.length).toBeLessThanOrEqual(MAX_SUMMARY_COMMENT_CHARS);
+    expect(body).toMatch(/_…and \d+ more configuration\(s\) in the full report\._/);
+    expect(body.endsWith(`[Download report](${links.artifactUrl})`)).toBe(true);
+  });
+
   it("rejects JSON that is not a diff report", () => {
     expect(parseJsonReport("not json")).toBeNull();
     expect(parseJsonReport(JSON.stringify({ results: [{ name: "x" }] }))).toBeNull();
+    expect(
+      parseJsonReport(
+        JSON.stringify({ results: [{ configName: "x", hasDifferences: true, diffs: "bad" }] })
+      )
+    ).toBeNull();
+  });
+});
+
+describe("trySummaryCommentBody", () => {
+  const links = {
+    runUrl: "https://github.com/acme/server/actions/runs/123",
+    prArtifactUrl: "https://github.com/acme/server/pull/12/artifacts/7",
+  };
+
+  it("renders the summary from a valid JSON report", () => {
+    const result = trySummaryCommentBody(
+      () => JSON.stringify({ results: [{ configName: "a", hasDifferences: false, diffs: {} }] }),
+      links
+    );
+
+    expect("body" in result && result.body).toContain("| a | ✅ No changes |");
+  });
+
+  it("returns a reason instead of throwing when the JSON cannot be read or rendered", () => {
+    const unreadable = trySummaryCommentBody(() => {
+      throw new Error("ENOENT: no such file");
+    }, links);
+    const malformed = trySummaryCommentBody(
+      () => JSON.stringify({ results: [{ configName: "a", hasDifferences: true, diffs: "bad" }] }),
+      links
+    );
+    const unrenderable = trySummaryCommentBody(
+      () =>
+        JSON.stringify({
+          results: [
+            {
+              configName: "a",
+              hasDifferences: true,
+              diffs: {},
+              baseProtocolVersion: 1,
+              branchProtocolVersion: 2,
+            },
+          ],
+        }),
+      links
+    );
+
+    expect(unreadable).toEqual({ reason: expect.stringContaining("ENOENT") });
+    expect(malformed).toEqual({ reason: expect.stringContaining("expected format") });
+    expect(unrenderable).toEqual({ reason: expect.stringContaining("could not use") });
   });
 });
 
