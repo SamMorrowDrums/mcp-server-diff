@@ -249,6 +249,7 @@ runs:
         node "${{ github.action_path }}/dist/index.js"
 
     - name: Generate Job Summary
+      id: summary
       shell: bash
       env:
         INPUT_COMPARE_REF: ${{ inputs.compare_ref }}
@@ -266,15 +267,16 @@ runs:
         echo "" >> $GITHUB_STEP_SUMMARY
         
         if [ -f mcp-diff-report/MCP_DIFF_REPORT.md ]; then
-          # Step summaries over 1 MiB are dropped, so keep the report well under that.
-          # Truncation cuts at a line boundary; the full report is in the artifact.
-          MAX_SUMMARY_BYTES=900000
-          if [ "$(tail -n +5 mcp-diff-report/MCP_DIFF_REPORT.md | wc -c)" -le "$MAX_SUMMARY_BYTES" ]; then
-            tail -n +5 mcp-diff-report/MCP_DIFF_REPORT.md >> $GITHUB_STEP_SUMMARY
-          else
-            tail -n +5 mcp-diff-report/MCP_DIFF_REPORT.md | head -c "$MAX_SUMMARY_BYTES" | sed '$d' >> $GITHUB_STEP_SUMMARY
-            printf '\n\n_Report truncated to fit the job summary; download the report artifact for the full report._\n' >> "$GITHUB_STEP_SUMMARY"
-          fi
+          # GitHub drops any single step summary over 1 MiB, so the report is split
+          # at line boundaries into parts of at most 900,000 bytes. Part 1 goes here;
+          # the continuation steps below write the rest, each as its own step summary.
+          SUMMARY_PARTS_DIR="$RUNNER_TEMP/mcp-diff-summary-parts"
+          rm -rf "$SUMMARY_PARTS_DIR"
+          MAX_PART_BYTES=900000 MAX_PARTS=6 PARTS_DIR="$SUMMARY_PARTS_DIR" \
+            node "${{ github.action_path }}/scripts/split-summary.mjs" mcp-diff-report/MCP_DIFF_REPORT.md
+          cat "$SUMMARY_PARTS_DIR/part-1.md" >> "$GITHUB_STEP_SUMMARY"
+          echo "parts=$(cat "$SUMMARY_PARTS_DIR/count")" >> "$GITHUB_OUTPUT"
+          echo "parts_dir=$SUMMARY_PARTS_DIR" >> "$GITHUB_OUTPUT"
         else
           echo "Report file not found - check the workflow logs for errors" >> $GITHUB_STEP_SUMMARY
         fi
@@ -288,6 +290,41 @@ runs:
         else
           echo "**API changes detected** — review above to confirm they are expected." >> $GITHUB_STEP_SUMMARY
         fi
+
+    - name: Job Summary (part 2)
+      if: steps.summary.outputs.parts >= 2
+      shell: bash
+      env:
+        PART_FILE: ${{ steps.summary.outputs.parts_dir }}/part-2.md
+      run: cat "$PART_FILE" >> "$GITHUB_STEP_SUMMARY"
+
+    - name: Job Summary (part 3)
+      if: steps.summary.outputs.parts >= 3
+      shell: bash
+      env:
+        PART_FILE: ${{ steps.summary.outputs.parts_dir }}/part-3.md
+      run: cat "$PART_FILE" >> "$GITHUB_STEP_SUMMARY"
+
+    - name: Job Summary (part 4)
+      if: steps.summary.outputs.parts >= 4
+      shell: bash
+      env:
+        PART_FILE: ${{ steps.summary.outputs.parts_dir }}/part-4.md
+      run: cat "$PART_FILE" >> "$GITHUB_STEP_SUMMARY"
+
+    - name: Job Summary (part 5)
+      if: steps.summary.outputs.parts >= 5
+      shell: bash
+      env:
+        PART_FILE: ${{ steps.summary.outputs.parts_dir }}/part-5.md
+      run: cat "$PART_FILE" >> "$GITHUB_STEP_SUMMARY"
+
+    - name: Job Summary (part 6)
+      if: steps.summary.outputs.parts >= 6
+      shell: bash
+      env:
+        PART_FILE: ${{ steps.summary.outputs.parts_dir }}/part-6.md
+      run: cat "$PART_FILE" >> "$GITHUB_STEP_SUMMARY"
 
     - name: Upload diff report
       id: upload

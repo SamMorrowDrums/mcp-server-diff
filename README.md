@@ -525,7 +525,7 @@ For release workflows where you want to ensure no API changes, use `fail_on_diff
 
 The action produces:
 
-1. **Job Summary**: The full Markdown report in the GitHub Actions UI showing test results and diffs. Reports larger than about 900 KB are cut at a line boundary to stay under GitHub's 1 MiB summary limit; the artifact always has the full report.
+1. **Job Summary**: The full Markdown report in the GitHub Actions UI showing test results and diffs. GitHub drops any single step summary over 1 MiB, so reports larger than about 900 KB are split at line boundaries across up to six consecutive job summary sections. Together they contain the whole report, with no content dropped, for reports up to about 5.4 MB. A larger report ends with a note pointing to the artifact, which always has the full report.
 2. **Artifact**: `mcp-diff-report` artifact (or the `report_artifact_name` you set) containing `MCP_DIFF_REPORT.md` for download or further processing
 
 ## Example Output
