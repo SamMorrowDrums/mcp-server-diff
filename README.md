@@ -630,6 +630,8 @@ jobs:
   comment:
     needs: mcp-diff
     if: >-
+      !cancelled() &&
+      needs.mcp-diff.outputs.artifact_url != '' &&
       github.event_name == 'pull_request' &&
       github.event.pull_request.head.repo.full_name == github.repository &&
       github.event.pull_request.user.login != 'dependabot[bot]'
@@ -655,6 +657,9 @@ jobs:
 
 The comment action updates its own sticky comment on later runs. The comment job
 runs one at a time per PR so overlapping runs cannot both create the first comment.
+It also runs when the diff job fails but uploads a report, so the sticky comment
+shows the probe errors. Cancelled runs and runs without a report artifact skip
+the comment job and leave any existing comment unchanged.
 If you use a token other than `GITHUB_TOKEN`, set `comment_author` to the login that
 owns the comment. A missing token or insufficient permissions fails only the
 comment job; the summary and artifact from the diff job are still available.
