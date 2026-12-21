@@ -19,19 +19,26 @@ async function run(): Promise<void> {
     throw new Error("Report artifact URL must use the current GitHub server");
   }
 
-  const body = buildCommentBody(report, {
-    runUrl: `${serverUrl}/${repository}/actions/runs/${runId}`,
-    ...(artifactUrl ? { artifactUrl } : {}),
-  });
+  const commentKey = core.getInput("comment_key");
+  const body = buildCommentBody(
+    report,
+    {
+      runUrl: `${serverUrl}/${repository}/actions/runs/${runId}`,
+      ...(artifactUrl ? { artifactUrl } : {}),
+    },
+    commentKey
+  );
   await upsertPullRequestComment({
     token,
     repository,
     pullRequestNumber,
     commentAuthor: core.getInput("comment_author") || undefined,
+    commentKey,
     body,
     apiUrl: process.env.GITHUB_API_URL || "https://api.github.com",
   });
-  core.info(`Updated MCP diff comment on ${repository}#${pullRequestNumber}`);
+  const label = commentKey.trim() ? ` (${commentKey.trim()})` : "";
+  core.info(`Updated MCP diff comment${label} on ${repository}#${pullRequestNumber}`);
 }
 
 run().catch((error: unknown) => {

@@ -12,6 +12,10 @@ inputs:
     description: 'Login that owns the sticky comment (defaults to github-actions[bot])'
     required: false
     default: 'github-actions[bot]'
+  comment_key:
+    description: 'Optional key for a separate sticky comment per diff (letters, digits, ".", "_" or "-"). Empty keeps one comment per PR.'
+    required: false
+    default: ''
   report_path:
     description: 'Path to the downloaded MCP diff Markdown report'
     required: true

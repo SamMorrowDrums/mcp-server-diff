@@ -665,6 +665,39 @@ owns the comment. A missing token or insufficient permissions fails only the
 comment job; the summary and artifact from the diff job are still available.
 Use a release or commit that includes the companion action.
 
+### Multiple diffs on one PR
+
+By default the comment action keeps one sticky comment per PR. If several workflows
+diff the same PR (for example, different feature sets or servers), give each one a
+`comment_key`. Each key gets its own sticky comment with the key in its heading, and
+later runs with the same key update that comment. Keys may contain letters, digits,
+`.`, `_` and `-` (up to 64 characters). Include the key in the concurrency group so
+each key's comment jobs run one at a time without queuing behind other keys:
+
+```yaml
+# .github/workflows/mcp-diff-all-features.yml (repeat with other keys,
+# e.g. mcp-diff-no-features.yml with comment_key: no-features)
+  comment:
+    # needs, if, permissions and the download step as in the example above
+    concurrency:
+      group: mcp-diff-comment-${{ github.event.pull_request.number }}-all-features
+      cancel-in-progress: false
+    steps:
+      # ...
+      - uses: SamMorrowDrums/mcp-server-diff/comment@v3
+        with:
+          github_token: ${{ github.token }}
+          pull_request_number: ${{ github.event.pull_request.number }}
+          report_path: mcp-diff-report/MCP_DIFF_REPORT.md
+          artifact_url: ${{ needs.mcp-diff.outputs.artifact_url }}
+          comment_key: all-features
+```
+
+Comments created without a key keep working; changing a workflow's key starts a new
+comment instead of updating the old one. The diff action always uploads its report
+artifact as `mcp-diff-report`, so run each diff in its own workflow rather than as
+several diff jobs in one workflow.
+
 ## Troubleshooting
 
 ### Server fails to start
