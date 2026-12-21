@@ -138,6 +138,12 @@ inputs:
     required: false
     default: '2000'
 
+  # Reporting
+  report_artifact_name:
+    description: 'Name of the uploaded report artifact. Set a unique name when a workflow runs several diff jobs.'
+    required: false
+    default: 'mcp-diff-report'
+
 outputs:
   status:
     description: 'Test status (passed, differences, or error)'
@@ -145,6 +151,9 @@ outputs:
   report_path:
     description: 'Path to the diff report'
     value: 'mcp-diff-report/MCP_DIFF_REPORT.md'
+  report_artifact_name:
+    description: 'Name of the uploaded diff report artifact'
+    value: ${{ inputs.report_artifact_name || 'mcp-diff-report' }}
   report_artifact_url:
     description: 'URL to the uploaded diff report artifact'
     value: ${{ steps.upload.outputs.artifact-url }}
@@ -277,7 +286,7 @@ runs:
       if: always()
       uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
       with:
-        name: mcp-diff-report
+        name: ${{ inputs.report_artifact_name || 'mcp-diff-report' }}
         path: mcp-diff-report/
         if-no-files-found: ignore
 

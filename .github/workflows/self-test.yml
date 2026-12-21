@@ -13,6 +13,9 @@ permissions:
 jobs:
   self-test:
     runs-on: ubuntu-latest
+    outputs:
+      artifact_name: ${{ steps.conformance.outputs.report_artifact_name }}
+      artifact_url: ${{ steps.conformance.outputs.report_artifact_url }}
     env:
       GITHUB_PERSONAL_ACCESS_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
@@ -42,6 +45,7 @@ jobs:
             ]
           fail_on_error: true
           fail_on_diff: false
+          report_artifact_name: mcp-diff-report-self-test
 
       - name: Verify diff was detected
         run: |
@@ -62,3 +66,49 @@ jobs:
           echo "- **Passed (no unexpected errors):** ${{ steps.conformance.outputs.passed_count }}" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
           echo "Testing GitHub MCP Server v0.26.0 vs v0.29.0 to verify diff detection." >> $GITHUB_STEP_SUMMARY
+
+  # Posts the self-test report as a sticky PR comment using the comment action
+  # at HEAD, so every PR exercises comment_key and report_artifact_name end to end.
+  #
+  # Fork and Dependabot PRs are skipped by the `if:` below: on `pull_request`
+  # events GitHub gives them a read-only token, so commenting would fail. They
+  # still get the job summary and artifact from the self-test job.
+  #
+  # This job checks out PR code because it runs `./comment` from HEAD. That is
+  # acceptable here only because the job is limited to branches in this
+  # repository, which require write access to push.
+  comment:
+    needs: self-test
+    if: >-
+      !cancelled() &&
+      needs.self-test.outputs.artifact_url != '' &&
+      github.event_name == 'pull_request' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.user.login != 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: mcp-diff-comment-${{ github.event.pull_request.number }}-self-test
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.0
+        with:
+          persist-credentials: false
+
+      - name: Download self-test report
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: ${{ needs.self-test.outputs.artifact_name }}
+          path: ${{ runner.temp }}/mcp-diff-report
+
+      - name: Post sticky comment (HEAD)
+        uses: ./comment
+        with:
+          github_token: ${{ github.token }}
+          pull_request_number: ${{ github.event.pull_request.number }}
+          report_path: ${{ runner.temp }}/mcp-diff-report/MCP_DIFF_REPORT.md
+          artifact_url: ${{ needs.self-test.outputs.artifact_url }}
+          comment_key: self-test

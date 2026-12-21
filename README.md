@@ -207,6 +207,12 @@ Either `start_command` (for stdio) or `server_url` (for HTTP) must be provided, 
 | `fail_on_diff` | Fail the action if API changes are detected. Useful for release validation workflows. | `false` |
 | `fail_on_error` | Fail the action if a genuine probe error occurs (e.g. the server fails to start on **both** sides). A configuration that starts on only one side is reported as "missing on one side" and is **not** treated as a probe error — see [One-Sided Startup Failures](#one-sided-startup-failures). | `true` |
 
+### Reporting
+
+| Input | Description | Default |
+|-------|-------------|---------|
+| `report_artifact_name` | Name of the uploaded report artifact. Set a unique name per job when one workflow runs several diffs. Also available as the `report_artifact_name` output. | `mcp-diff-report` |
+
 ### Configuration Object Schema
 
 When using `configurations`, each object supports:
@@ -520,7 +526,7 @@ For release workflows where you want to ensure no API changes, use `fail_on_diff
 The action produces:
 
 1. **Job Summary**: Inline Markdown report in the GitHub Actions UI showing test results and diffs
-2. **Artifact**: `mcp-diff-report` artifact containing `MCP_DIFF_REPORT.md` for download or further processing
+2. **Artifact**: `mcp-diff-report` artifact (or the `report_artifact_name` you set) containing `MCP_DIFF_REPORT.md` for download or further processing
 
 ## Example Output
 
@@ -667,36 +673,120 @@ Use a release or commit that includes the companion action.
 
 ### Multiple diffs on one PR
 
-By default the comment action keeps one sticky comment per PR. If several workflows
-diff the same PR (for example, different feature sets or servers), give each one a
-`comment_key`. Each key gets its own sticky comment with the key in its heading, and
-later runs with the same key update that comment. Keys may contain letters, digits,
-`.`, `_` and `-` (up to 64 characters). Include the key in the concurrency group so
-each key's comment jobs run one at a time without queuing behind other keys:
+By default the diff action uploads one `mcp-diff-report` artifact and the comment action
+keeps one sticky comment per PR. To run several diffs on the same PR (for example,
+different feature sets or servers), give each diff its own `report_artifact_name` and
+its comment its own `comment_key`. Using the same value for both keeps them easy to
+match. Each key gets its own sticky comment with the key in its heading, and later
+runs with the same key update that comment. Keys may contain letters, digits, `.`,
+`_` and `-` (up to 64 characters). Include the key in the concurrency group so each
+key's comment jobs run one at a time without queuing behind other keys.
+
+This workflow runs two diffs in one workflow, each with its own artifact and comment:
 
 ```yaml
-# .github/workflows/mcp-diff-all-features.yml (repeat with other keys,
-# e.g. mcp-diff-no-features.yml with comment_key: no-features)
-  comment:
-    # needs, if, permissions and the download step as in the example above
+name: MCP Server Diff
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  diff-all-features:
+    runs-on: ubuntu-latest
+    outputs:
+      artifact_name: ${{ steps.diff.outputs.report_artifact_name }}
+      artifact_url: ${{ steps.diff.outputs.report_artifact_url }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.0
+        with:
+          fetch-depth: 0
+      - uses: SamMorrowDrums/mcp-server-diff@v3
+        id: diff
+        with:
+          setup_node: true
+          install_command: npm ci
+          build_command: npm run build
+          start_command: node dist/stdio.js --all-features
+          report_artifact_name: mcp-diff-report-all-features
+
+  diff-no-features:
+    runs-on: ubuntu-latest
+    outputs:
+      artifact_name: ${{ steps.diff.outputs.report_artifact_name }}
+      artifact_url: ${{ steps.diff.outputs.report_artifact_url }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.0
+        with:
+          fetch-depth: 0
+      - uses: SamMorrowDrums/mcp-server-diff@v3
+        id: diff
+        with:
+          setup_node: true
+          install_command: npm ci
+          build_command: npm run build
+          start_command: node dist/stdio.js
+          report_artifact_name: mcp-diff-report-no-features
+
+  comment-all-features:
+    needs: diff-all-features
+    if: >-
+      !cancelled() &&
+      needs.diff-all-features.outputs.artifact_url != '' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.user.login != 'dependabot[bot]'
+    runs-on: ubuntu-latest
     concurrency:
       group: mcp-diff-comment-${{ github.event.pull_request.number }}-all-features
       cancel-in-progress: false
+    permissions:
+      pull-requests: write
     steps:
-      # ...
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: ${{ needs.diff-all-features.outputs.artifact_name }}
+          path: mcp-diff-report
       - uses: SamMorrowDrums/mcp-server-diff/comment@v3
         with:
           github_token: ${{ github.token }}
           pull_request_number: ${{ github.event.pull_request.number }}
           report_path: mcp-diff-report/MCP_DIFF_REPORT.md
-          artifact_url: ${{ needs.mcp-diff.outputs.artifact_url }}
+          artifact_url: ${{ needs.diff-all-features.outputs.artifact_url }}
           comment_key: all-features
+
+  comment-no-features:
+    needs: diff-no-features
+    if: >-
+      !cancelled() &&
+      needs.diff-no-features.outputs.artifact_url != '' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.user.login != 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: mcp-diff-comment-${{ github.event.pull_request.number }}-no-features
+      cancel-in-progress: false
+    permissions:
+      pull-requests: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: ${{ needs.diff-no-features.outputs.artifact_name }}
+          path: mcp-diff-report
+      - uses: SamMorrowDrums/mcp-server-diff/comment@v3
+        with:
+          github_token: ${{ github.token }}
+          pull_request_number: ${{ github.event.pull_request.number }}
+          report_path: mcp-diff-report/MCP_DIFF_REPORT.md
+          artifact_url: ${{ needs.diff-no-features.outputs.artifact_url }}
+          comment_key: no-features
 ```
 
-Comments created without a key keep working; changing a workflow's key starts a new
-comment instead of updating the old one. The diff action always uploads its report
-artifact as `mcp-diff-report`, so run each diff in its own workflow rather than as
-several diff jobs in one workflow.
+The same inputs work when each diff lives in its own workflow file. Comments created
+without a key keep working; changing a workflow's key starts a new comment instead of
+updating the old one.
 
 ## Troubleshooting
 
