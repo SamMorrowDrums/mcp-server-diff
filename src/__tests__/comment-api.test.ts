@@ -276,7 +276,14 @@ describe("prArtifactName", () => {
 
   it("makes key-derived names valid for the API", () => {
     const valid = /^[\p{L}\p{N}][\p{L}\p{N}\p{M} ._-]*[\p{L}\p{N}\p{M}]$/u;
-    for (const key of ["self-test.", "_v2_", "123", "diff/report?#1", "x".repeat(300)]) {
+    for (const key of [
+      "self-test.",
+      "_v2_",
+      "123",
+      "diff/report?#1",
+      "x".repeat(300),
+      "1".repeat(231) + "x",
+    ]) {
       const name = prArtifactName("", key);
       expect(name).toMatch(valid);
       expect(name.length).toBeLessThanOrEqual(231);
