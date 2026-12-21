@@ -77155,7 +77155,7 @@ function resolveClientCapabilities(capabilities) {
 }
 
 ;// ./package.json
-const package_namespaceObject = {"rE":"3.0.0"};
+const package_namespaceObject = {"rE":"3.1.0"};
 ;// ./src/version.ts
 /**
  * Single source of truth for the package version, read from package.json
