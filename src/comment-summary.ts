@@ -69,6 +69,7 @@ function statusOf(result: JsonResult): Status {
 function cell(text: string): string {
   return text
     .replace(/[\r\n]+/g, " ")
+    .replace(/\\/g, "\\\\")
     .replace(/\|/g, "\\|")
     .replace(/`/g, "'");
 }

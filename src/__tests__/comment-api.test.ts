@@ -404,6 +404,15 @@ describe("buildSummaryCommentBody", () => {
     expect(body).toContain("+32 more");
   });
 
+  it("escapes backslashes so a configuration name cannot break the table", () => {
+    const body = buildSummaryCommentBody(
+      { results: [{ configName: String.raw`a\|b`, hasDifferences: false, diffs: {} }] },
+      links
+    );
+
+    expect(body).toContain(String.raw`| a\\\|b | ✅ No changes |`);
+  });
+
   it("rejects JSON that is not a diff report", () => {
     expect(parseJsonReport("not json")).toBeNull();
     expect(parseJsonReport(JSON.stringify({ results: [{ name: "x" }] }))).toBeNull();
