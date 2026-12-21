@@ -178,16 +178,11 @@ Test both stdio and HTTP transports in a single run using the `configurations` i
 | `setup_dotnet` | Set up .NET environment | `false` |
 | `dotnet_version` | .NET version | `8.0.x` |
 
-### Required Inputs
-
-| Input | Description |
-|-------|-------------|
-| `install_command` | Command to install dependencies (e.g., `npm ci`, `pip install -e .`, `go mod download`) |
-
 ### Server Configuration
 
 | Input | Description | Default |
 |-------|-------------|---------|
+| `install_command` | Command to install dependencies (e.g., `npm ci`, `pip install -e .`, `go mod download`). Optional if there is no install step. | `""` |
 | `build_command` | Command to build the server. Optional for interpreted languages. | `""` |
 | `start_command` | Command to start the server for stdio transport | `""` |
 | `transport` | Transport type: `stdio` or `streamable-http` | `stdio` |
@@ -196,6 +191,10 @@ Test both stdio and HTTP transports in a single run using the `configurations` i
 | `server_timeout` | Timeout in seconds to wait for server response | `10` |
 | `env_vars` | Environment variables as newline-separated `KEY=VALUE` pairs | `""` |
 | `client_capabilities` | JSON object advertised as the MCP client's capabilities. See [Client Capability Profile](#client-capability-profile). | Standard core profile |
+| `custom_messages` | JSON array of custom JSON-RPC messages to send, each with `id`, `name` and `message`. Applies to all configurations unless overridden per configuration. | `""` |
+| `headers` | HTTP headers for `streamable-http` requests, as a JSON object or newline-separated `Header: value` pairs. Applies to all HTTP configurations unless overridden per configuration. | `""` |
+| `http_start_command` | Command to start one shared HTTP server for all HTTP configurations. The server starts once before the HTTP tests and stops after them; per-configuration `start_command` is ignored when this is set. | `""` |
+| `http_startup_wait_ms` | Milliseconds to wait for the shared HTTP server to start | `2000` |
 
 Either `start_command` (for stdio) or `server_url` (for HTTP) must be provided, unless using `configurations`.
 
@@ -212,6 +211,20 @@ Either `start_command` (for stdio) or `server_url` (for HTTP) must be provided, 
 | Input | Description | Default |
 |-------|-------------|---------|
 | `report_artifact_name` | Name of the uploaded report artifact. Set a unique name per job when one workflow runs several diffs. Also available as the `report_artifact_name` output. | `mcp-diff-report` |
+
+### Outputs
+
+| Output | Description |
+|--------|-------------|
+| `status` | Overall result: `passed`, `differences` or `error` |
+| `has_differences` | Whether any differences were detected (`true`/`false`) |
+| `passed_count` | Number of configurations with no differences |
+| `diff_count` | Number of configurations with differences |
+| `total_configs` | Total number of configurations tested |
+| `report_path` | Path to the Markdown report (`mcp-diff-report/MCP_DIFF_REPORT.md`) |
+| `json_report_path` | Path to the JSON report |
+| `report_artifact_name` | Name of the uploaded report artifact |
+| `report_artifact_url` | URL of the uploaded report artifact |
 
 ### Configuration Object Schema
 
@@ -527,6 +540,7 @@ The action produces:
 
 1. **Job Summary**: The full Markdown report in the GitHub Actions UI showing test results and diffs. GitHub drops any single step summary over 1 MiB, so reports larger than about 900 KB are split at line boundaries across up to six consecutive job summary sections. Together they contain the whole report, with no content dropped, for reports up to about 5.4 MB. A larger report ends with a note pointing to the artifact, which always has the full report.
 2. **Artifact**: `mcp-diff-report` artifact (or the `report_artifact_name` you set) containing `MCP_DIFF_REPORT.md` for download or further processing
+3. **Pull request artifact and comment (opt-in)**: with the [companion comment action](#recommended-workflow), a sticky PR comment. With `pr_artifact: true` it also publishes the full report to the PR's **Artifacts** tab and keeps the comment to a [short summary](#sticky-pr-comment). See [Full report as a pull request artifact](#full-report-as-a-pull-request-artifact-preview).
 
 ## Example Output
 
@@ -581,6 +595,32 @@ Each line shows:
 - Full path to the change: `tools[tool_name].inputSchema.properties.param.type`
 
 This makes it easy to see exactly what changed without wading through entire JSON dumps
+
+### Sticky PR Comment
+
+With the opt-in [comment action](#recommended-workflow) and `pr_artifact: true`, each
+run updates one short summary comment per `comment_key` and publishes the full report
+as a [pull request artifact](#full-report-as-a-pull-request-artifact-preview):
+
+![Sticky MCP server diff comment posted by github-actions on a pull request: a "self-test" heading, "MCP API changes in 1 of 1 configuration(s)", a table row for github-mcp-server-versions marked Changed with 40 tools, 2 prompts, 0 resources and 5 templates and the changed endpoints initialize, tools, prompts and resource_templates, followed by links to the full report on the PR, the Actions run and the downloadable report](docs/images/sticky-comment-summary.png)
+
+The comment's Markdown looks like this:
+
+```markdown
+**MCP server diff: `self-test`**
+
+### 📋 MCP API changes in 1 of 1 configuration(s)
+
+| Configuration | Result | Tools | Prompts | Resources | Templates | Changed |
+|---|---|---:|---:|---:|---:|---|
+| github-mcp-server-versions | ⚠️ Changed | 40 | 2 | 0 | 5 | `initialize`, `tools`, `prompts`, `resource_templates` |
+
+[Full report on this PR](…/pull/124/artifacts/1) · [Actions run and job summary](…/actions/runs/…) · [Download report](…/artifacts/…)
+```
+
+Count cells show `base → branch (±delta)` when a count changed. Without
+`pr_artifact`, or if publishing the artifact fails, the comment contains the full
+report instead, truncated if it exceeds GitHub's comment size limit.
 
 ## Recommended Workflow
 
