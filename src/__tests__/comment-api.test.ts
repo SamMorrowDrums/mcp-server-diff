@@ -24,6 +24,15 @@ describe("buildCommentBody", () => {
     expect(body).toContain("_Report truncated; see the full report artifact._");
     expect(body).toContain("artifacts/456");
   });
+
+  it("points truncated reports to the Actions run if there is no artifact URL", () => {
+    const body = buildCommentBody("x".repeat(60_000), {
+      runUrl: "https://github.com/acme/server/actions/runs/123",
+    });
+
+    expect(body).toContain("_Report truncated; see the Actions run._");
+    expect(body).not.toContain("artifact");
+  });
 });
 
 describe("upsertPullRequestComment", () => {
@@ -34,6 +43,28 @@ describe("upsertPullRequestComment", () => {
     body: `${COMMENT_MARKER}\n\nDiff report`,
     apiUrl: "https://api.github.com",
   };
+
+  it("does not call GitHub when the token is missing", async () => {
+    const fetchImpl = jest.fn<typeof fetch>();
+
+    await expect(
+      upsertPullRequestComment({ ...baseOptions, token: "", fetchImpl })
+    ).rejects.toThrow("A GitHub token is required");
+    expect(fetchImpl).not.toHaveBeenCalled();
+  });
+
+  it("surfaces a permissions error instead of treating a forbidden write as success", async () => {
+    const fetchImpl = jest
+      .fn<typeof fetch>()
+      .mockResolvedValueOnce(Response.json([]))
+      .mockResolvedValueOnce(
+        new Response("Resource not accessible by integration", { status: 403 })
+      );
+
+    await expect(upsertPullRequestComment({ ...baseOptions, fetchImpl })).rejects.toThrow(
+      "GitHub API request failed (403): Resource not accessible by integration"
+    );
+  });
 
   it("creates a comment when no marked bot comment exists", async () => {
     const fetchImpl = jest

@@ -73,9 +73,10 @@ async function findExistingComment(
 
 export function buildCommentBody(report: string, links: CommentLinks): string {
   const maxReportLength = 55_000;
+  const truncatedNote = links.artifactUrl ? "see the full report artifact" : "see the Actions run";
   const content =
     report.length > maxReportLength
-      ? `${report.slice(0, maxReportLength)}\n\n_Report truncated; see the full report artifact._`
+      ? `${report.slice(0, maxReportLength)}\n\n_Report truncated; ${truncatedNote}._`
       : report;
   const lines = [COMMENT_MARKER, "", `[View the Actions run and summary](${links.runUrl})`];
   if (links.artifactUrl) {

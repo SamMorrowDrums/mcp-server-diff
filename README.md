@@ -634,6 +634,9 @@ jobs:
       github.event.pull_request.head.repo.full_name == github.repository &&
       github.event.pull_request.user.login != 'dependabot[bot]'
     runs-on: ubuntu-latest
+    concurrency:
+      group: mcp-diff-comment-${{ github.event.pull_request.number }}
+      cancel-in-progress: false
     permissions:
       pull-requests: write
     steps:
@@ -650,9 +653,12 @@ jobs:
           artifact_url: ${{ needs.mcp-diff.outputs.artifact_url }}
 ```
 
-The comment action updates its own sticky comment on later runs. If you use a token
-other than `GITHUB_TOKEN`, set `comment_author` to the login that owns the comment.
-The artifact and run links are also available in the comment and job summary.
+The comment action updates its own sticky comment on later runs. The comment job
+runs one at a time per PR so overlapping runs cannot both create the first comment.
+If you use a token other than `GITHUB_TOKEN`, set `comment_author` to the login that
+owns the comment. A missing token or insufficient permissions fails only the
+comment job; the summary and artifact from the diff job are still available.
+Use a release or commit that includes the companion action.
 
 ## Troubleshooting
 

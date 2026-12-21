@@ -4,7 +4,7 @@
 
 import { normalizeProbeResult, probeResultToFiles } from "../probe.js";
 import type { ProbeResult } from "../types.js";
-import githubMcpServerWire from "./fixtures/github-mcp-server-wire.json";
+import githubMcpServerWire from "./fixtures/github-mcp-server-wire.json" with { type: "json" };
 
 describe("normalizeProbeResult", () => {
   it("sorts object keys alphabetically", () => {
