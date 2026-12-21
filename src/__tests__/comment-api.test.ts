@@ -1,5 +1,10 @@
 import { jest } from "@jest/globals";
-import { buildCommentBody, COMMENT_MARKER, upsertPullRequestComment } from "../comment-api.js";
+import {
+  buildCommentBody,
+  COMMENT_MARKER,
+  commentMarker,
+  upsertPullRequestComment,
+} from "../comment-api.js";
 
 describe("buildCommentBody", () => {
   it("links to the run summary and report artifact", () => {
@@ -32,6 +37,29 @@ describe("buildCommentBody", () => {
 
     expect(body).toContain("_Report truncated; see the Actions run._");
     expect(body).not.toContain("artifact");
+  });
+});
+
+describe("commentMarker", () => {
+  it("keeps the original marker when no key is set", () => {
+    expect(commentMarker()).toBe(COMMENT_MARKER);
+    expect(commentMarker("  ")).toBe(COMMENT_MARKER);
+  });
+
+  it("namespaces the marker and heading by key", () => {
+    const body = buildCommentBody(
+      "# MCP diff",
+      { runUrl: "https://github.com/acme/server/actions/runs/123" },
+      "all-features"
+    );
+
+    expect(body.split("\n")[0]).toBe("<!-- mcp-server-diff:all-features -->");
+    expect(body).toContain("**MCP server diff: `all-features`**");
+  });
+
+  it("rejects keys that could break the hidden marker", () => {
+    expect(() => commentMarker("a -->")).toThrow("Comment key must be");
+    expect(() => commentMarker("x".repeat(65))).toThrow("Comment key must be");
   });
 });
 
@@ -158,5 +186,75 @@ describe("upsertPullRequestComment", () => {
       "https://api.github.com/repos/acme/server/issues/comments/99",
       expect.objectContaining({ method: "PATCH" })
     );
+  });
+
+  it("keeps separate sticky comments for each key", async () => {
+    const comments = [
+      { id: 1, body: `${COMMENT_MARKER}\nunkeyed`, user: { login: "github-actions[bot]" } },
+      {
+        id: 2,
+        body: "<!-- mcp-server-diff:no-features -->\nother key",
+        user: { login: "github-actions[bot]" },
+      },
+      {
+        id: 3,
+        body: "<!-- mcp-server-diff:features -->\nprefix of another key",
+        user: { login: "github-actions[bot]" },
+      },
+      {
+        id: 4,
+        body: "<!-- mcp-server-diff:all-features -->\nold report",
+        user: { login: "github-actions[bot]" },
+      },
+    ];
+    const fetchImpl = jest
+      .fn<typeof fetch>()
+      .mockResolvedValueOnce(Response.json(comments))
+      .mockResolvedValueOnce(Response.json({ id: 4 }));
+
+    await upsertPullRequestComment({
+      ...baseOptions,
+      commentKey: "all-features",
+      body: "<!-- mcp-server-diff:all-features -->\n\nnew report",
+      fetchImpl,
+    });
+
+    expect(fetchImpl).toHaveBeenNthCalledWith(
+      2,
+      "https://api.github.com/repos/acme/server/issues/comments/4",
+      expect.objectContaining({ method: "PATCH" })
+    );
+  });
+
+  it("does not reuse keyed comments for the unkeyed comment", async () => {
+    const fetchImpl = jest
+      .fn<typeof fetch>()
+      .mockResolvedValueOnce(
+        Response.json([
+          {
+            id: 5,
+            body: "<!-- mcp-server-diff:features -->\nkeyed",
+            user: { login: "github-actions[bot]" },
+          },
+        ])
+      )
+      .mockResolvedValueOnce(Response.json({ id: 6 }));
+
+    await upsertPullRequestComment({ ...baseOptions, fetchImpl });
+
+    expect(fetchImpl).toHaveBeenNthCalledWith(
+      2,
+      "https://api.github.com/repos/acme/server/issues/12/comments",
+      expect.objectContaining({ method: "POST" })
+    );
+  });
+
+  it("rejects a body whose marker does not match the key", async () => {
+    const fetchImpl = jest.fn<typeof fetch>();
+
+    await expect(
+      upsertPullRequestComment({ ...baseOptions, commentKey: "features", fetchImpl })
+    ).rejects.toThrow("must start with the action marker");
+    expect(fetchImpl).not.toHaveBeenCalled();
   });
 });

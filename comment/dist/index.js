@@ -49689,6 +49689,23 @@ function getIDToken(aud) {
 
 ;// ./src/comment-api.ts
 const COMMENT_MARKER = "<!-- mcp-server-diff -->";
+const COMMENT_KEY_PATTERN = /^[A-Za-z0-9._-]{1,64}$/;
+/**
+ * Returns the hidden marker that identifies a sticky comment. Each key gets its
+ * own marker, so several diffs on one PR keep separate comments.
+ */
+function commentMarker(commentKey) {
+    const key = commentKey?.trim();
+    if (!key)
+        return COMMENT_MARKER;
+    if (!COMMENT_KEY_PATTERN.test(key)) {
+        throw new Error("Comment key must be 1-64 characters of letters, digits, '.', '_' or '-'");
+    }
+    return `<!-- mcp-server-diff:${key} -->`;
+}
+function firstLine(body) {
+    return body.split("\n", 1)[0].trimEnd();
+}
 function repositoryPath(repository) {
     const parts = repository.split("/");
     if (parts.length !== 2 || parts.some((part) => !part || part === "." || part === "..")) {
@@ -49706,7 +49723,7 @@ async function assertResponse(response) {
     const detail = (await response.text()).slice(0, 500);
     throw new Error(`GitHub API request failed (${response.status})${detail ? `: ${detail}` : ""}`);
 }
-async function findExistingComment(requestUrl, headers, fetchImpl, commentAuthor) {
+async function findExistingComment(requestUrl, headers, fetchImpl, commentAuthor, marker) {
     let page = 1;
     while (true) {
         const url = new URL(requestUrl);
@@ -49720,7 +49737,7 @@ async function findExistingComment(requestUrl, headers, fetchImpl, commentAuthor
         }
         const existing = comments.find((comment) => comment.user?.login === commentAuthor &&
             typeof comment.body === "string" &&
-            comment.body.startsWith(COMMENT_MARKER));
+            firstLine(comment.body) === marker);
         if (existing)
             return existing.id;
         if (comments.length < 100)
@@ -49728,13 +49745,18 @@ async function findExistingComment(requestUrl, headers, fetchImpl, commentAuthor
         page += 1;
     }
 }
-function buildCommentBody(report, links) {
+function buildCommentBody(report, links, commentKey) {
+    const marker = commentMarker(commentKey);
     const maxReportLength = 55_000;
     const truncatedNote = links.artifactUrl ? "see the full report artifact" : "see the Actions run";
     const content = report.length > maxReportLength
         ? `${report.slice(0, maxReportLength)}\n\n_Report truncated; ${truncatedNote}._`
         : report;
-    const lines = [COMMENT_MARKER, "", `[View the Actions run and summary](${links.runUrl})`];
+    const lines = [marker, ""];
+    if (marker !== COMMENT_MARKER) {
+        lines.push(`**MCP server diff: \`${commentKey?.trim()}\`**`, "");
+    }
+    lines.push(`[View the Actions run and summary](${links.runUrl})`);
     if (links.artifactUrl) {
         lines.push(`[Download the full report artifact](${links.artifactUrl})`);
     }
@@ -49747,7 +49769,8 @@ async function upsertPullRequestComment(options) {
     if (!Number.isSafeInteger(options.pullRequestNumber) || options.pullRequestNumber < 1) {
         throw new Error("Pull request number must be a positive integer");
     }
-    if (!options.body.startsWith(COMMENT_MARKER)) {
+    const marker = commentMarker(options.commentKey);
+    if (firstLine(options.body) !== marker) {
         throw new Error("Pull request comment body must start with the action marker");
     }
     const fetchImpl = options.fetchImpl ?? fetch;
@@ -49759,7 +49782,7 @@ async function upsertPullRequestComment(options) {
         "Content-Type": "application/json",
     };
     const commentsUrl = endpoint(options.apiUrl, `repos/${repositoryPath(options.repository)}/issues/${options.pullRequestNumber}/comments`);
-    const existingCommentId = await findExistingComment(commentsUrl, headers, fetchImpl, commentAuthor);
+    const existingCommentId = await findExistingComment(commentsUrl, headers, fetchImpl, commentAuthor, marker);
     const url = existingCommentId
         ? endpoint(options.apiUrl, `repos/${repositoryPath(options.repository)}/issues/comments/${existingCommentId}`)
         : commentsUrl;
@@ -49790,19 +49813,22 @@ async function run() {
     if (artifactUrl && new URL(artifactUrl).origin !== new URL(serverUrl).origin) {
         throw new Error("Report artifact URL must use the current GitHub server");
     }
+    const commentKey = getInput("comment_key");
     const body = buildCommentBody(report, {
         runUrl: `${serverUrl}/${repository}/actions/runs/${runId}`,
         ...(artifactUrl ? { artifactUrl } : {}),
-    });
+    }, commentKey);
     await upsertPullRequestComment({
         token,
         repository,
         pullRequestNumber,
         commentAuthor: getInput("comment_author") || undefined,
+        commentKey,
         body,
         apiUrl: process.env.GITHUB_API_URL || "https://api.github.com",
     });
-    info(`Updated MCP diff comment on ${repository}#${pullRequestNumber}`);
+    const label = commentKey.trim() ? ` (${commentKey.trim()})` : "";
+    info(`Updated MCP diff comment${label} on ${repository}#${pullRequestNumber}`);
 }
 run().catch((error) => {
     setFailed(`Failed to update MCP diff pull request comment: ${error}`);

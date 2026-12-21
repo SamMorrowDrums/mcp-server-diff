@@ -1,5 +1,24 @@
 export const COMMENT_MARKER = "<!-- mcp-server-diff -->";
 
+const COMMENT_KEY_PATTERN = /^[A-Za-z0-9._-]{1,64}$/;
+
+/**
+ * Returns the hidden marker that identifies a sticky comment. Each key gets its
+ * own marker, so several diffs on one PR keep separate comments.
+ */
+export function commentMarker(commentKey?: string): string {
+  const key = commentKey?.trim();
+  if (!key) return COMMENT_MARKER;
+  if (!COMMENT_KEY_PATTERN.test(key)) {
+    throw new Error("Comment key must be 1-64 characters of letters, digits, '.', '_' or '-'");
+  }
+  return `<!-- mcp-server-diff:${key} -->`;
+}
+
+function firstLine(body: string): string {
+  return body.split("\n", 1)[0].trimEnd();
+}
+
 interface GitHubIssueComment {
   id: number;
   body?: string | null;
@@ -11,6 +30,7 @@ export interface PullRequestCommentOptions {
   repository: string;
   pullRequestNumber: number;
   commentAuthor?: string;
+  commentKey?: string;
   body: string;
   apiUrl: string;
   fetchImpl?: typeof fetch;
@@ -44,7 +64,8 @@ async function findExistingComment(
   requestUrl: string,
   headers: Record<string, string>,
   fetchImpl: typeof fetch,
-  commentAuthor: string
+  commentAuthor: string,
+  marker: string
 ): Promise<number | null> {
   let page = 1;
   while (true) {
@@ -63,7 +84,7 @@ async function findExistingComment(
       (comment) =>
         comment.user?.login === commentAuthor &&
         typeof comment.body === "string" &&
-        comment.body.startsWith(COMMENT_MARKER)
+        firstLine(comment.body) === marker
     );
     if (existing) return existing.id;
     if (comments.length < 100) return null;
@@ -71,14 +92,19 @@ async function findExistingComment(
   }
 }
 
-export function buildCommentBody(report: string, links: CommentLinks): string {
+export function buildCommentBody(report: string, links: CommentLinks, commentKey?: string): string {
+  const marker = commentMarker(commentKey);
   const maxReportLength = 55_000;
   const truncatedNote = links.artifactUrl ? "see the full report artifact" : "see the Actions run";
   const content =
     report.length > maxReportLength
       ? `${report.slice(0, maxReportLength)}\n\n_Report truncated; ${truncatedNote}._`
       : report;
-  const lines = [COMMENT_MARKER, "", `[View the Actions run and summary](${links.runUrl})`];
+  const lines = [marker, ""];
+  if (marker !== COMMENT_MARKER) {
+    lines.push(`**MCP server diff: \`${commentKey?.trim()}\`**`, "");
+  }
+  lines.push(`[View the Actions run and summary](${links.runUrl})`);
   if (links.artifactUrl) {
     lines.push(`[Download the full report artifact](${links.artifactUrl})`);
   }
@@ -91,7 +117,8 @@ export async function upsertPullRequestComment(options: PullRequestCommentOption
   if (!Number.isSafeInteger(options.pullRequestNumber) || options.pullRequestNumber < 1) {
     throw new Error("Pull request number must be a positive integer");
   }
-  if (!options.body.startsWith(COMMENT_MARKER)) {
+  const marker = commentMarker(options.commentKey);
+  if (firstLine(options.body) !== marker) {
     throw new Error("Pull request comment body must start with the action marker");
   }
 
@@ -111,7 +138,8 @@ export async function upsertPullRequestComment(options: PullRequestCommentOption
     commentsUrl,
     headers,
     fetchImpl,
-    commentAuthor
+    commentAuthor,
+    marker
   );
   const url = existingCommentId
     ? endpoint(
