@@ -827,12 +827,13 @@ Actions run and the downloadable report, so the comment never needs truncating.
 ```
 
 Each `comment_key` gets its own artifact by default, and later runs add a new version
-of the same artifact. `GITHUB_TOKEN` with the comment job's `pull-requests: write`
-permission is enough to publish. Publishing never fails the job: if the preview is
-unavailable or the token lacks permission, the action logs a warning, and the comment
-includes the full report as it does without `pr_artifact`. Fork PRs get a read-only
-token on `pull_request` events, so skip the comment job for them as in the examples
-above.
+of the same artifact. Publishing with `GITHUB_TOKEN` has been verified with
+`contents: read` and `pull-requests: write`, the permissions this repository's
+self-test comment job uses. Publishing never fails the job: if the preview is
+unavailable or the token lacks a permission, the action logs a warning that includes
+the permissions GitHub accepts, and the comment includes the full report as it does
+without `pr_artifact`. Fork PRs get a read-only token on `pull_request` events, so skip
+the comment job for them as in the examples above.
 
 ## Troubleshooting
 

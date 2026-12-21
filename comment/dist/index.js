@@ -49909,6 +49909,7 @@ function statusOf(result) {
 function cell(text) {
     return text
         .replace(/[\r\n]+/g, " ")
+        .replace(/\\/g, "\\\\")
         .replace(/\|/g, "\\|")
         .replace(/`/g, "'");
 }
