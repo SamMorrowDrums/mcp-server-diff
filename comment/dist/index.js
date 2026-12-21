@@ -13,6 +13,7 @@ import "assert";
 import { setTimeout as __WEBPACK_EXTERNAL_MODULE_timers_setTimeout__ } from "timers";
 import { existsSync as __WEBPACK_EXTERNAL_MODULE_node_fs_75ed2103_existsSync__, readFileSync as __WEBPACK_EXTERNAL_MODULE_node_fs_75ed2103_readFileSync__ } from "node:fs";
 import { dirname as __WEBPACK_EXTERNAL_MODULE_node_path_02319fef_dirname__, join as __WEBPACK_EXTERNAL_MODULE_node_path_02319fef_join__ } from "node:path";
+import { createHash as __WEBPACK_EXTERNAL_MODULE_node_crypto_803ecaf5_createHash__ } from "node:crypto";
 /******/ var __webpack_modules__ = ({
 
 /***/ 770
@@ -49685,7 +49686,10 @@ function getIDToken(aud) {
 
 ;// external "node:path"
 
+;// external "node:crypto"
+
 ;// ./src/comment-api.ts
+
 const COMMENT_MARKER = "<!-- mcp-server-diff -->";
 const COMMENT_KEY_PATTERN = /^[A-Za-z0-9._-]{1,64}$/;
 /**
@@ -49797,6 +49801,7 @@ async function upsertPullRequestComment(options) {
 /** REST API version for the pull request artifacts preview endpoints. */
 const PR_ARTIFACTS_API_VERSION = "2026-03-10";
 const DEFAULT_PR_ARTIFACT_NAME = "mcp-diff";
+const MAX_PR_ARTIFACT_NAME_LENGTH = 231;
 /**
  * Returns a pull request artifact name the API accepts: it must start with a
  * letter or number, end with a letter, number or combining mark, and contain
@@ -49810,11 +49815,16 @@ function prArtifactName(name, commentKey) {
     let cleaned = trimEnds(raw.replace(/[^\p{L}\p{N}\p{M} ._-]/gu, ""));
     if (/^[0-9]+$/.test(cleaned))
         cleaned = `${DEFAULT_PR_ARTIFACT_NAME}-${cleaned}`;
-    cleaned = trimEnds(cleaned.slice(0, 231));
-    if (!cleaned) {
+    if (!trimEnds(cleaned)) {
         throw new Error(`Pull request artifact name "${raw}" has no usable characters`);
     }
-    return cleaned;
+    if (cleaned === raw && raw.length <= MAX_PR_ARTIFACT_NAME_LENGTH)
+        return raw;
+    // Cleaning can map distinct names to the same one (e.g. "self-test" and
+    // "self-test."), so changed names get a suffix derived from the original.
+    const suffix = __WEBPACK_EXTERNAL_MODULE_node_crypto_803ecaf5_createHash__("sha256").update(raw).digest("hex").slice(0, 8);
+    const stem = trimEnds(cleaned.slice(0, MAX_PR_ARTIFACT_NAME_LENGTH - suffix.length - 1));
+    return `${stem}-${suffix}`;
 }
 /**
  * Creates or updates the caller's Markdown artifact with this name on a pull
@@ -49871,6 +49881,10 @@ async function publishPullRequestArtifact(options) {
 
 const MAX_ROWS = 50;
 const MAX_CHANGED_KEYS = 8;
+/** Longest text kept in one table cell or inline value. */
+const MAX_CELL_CHARS = 200;
+/** Overall budget, well under GitHub's 65,536-character comment limit. */
+const MAX_SUMMARY_COMMENT_CHARS = 60_000;
 const MARKER_KEYS = new Set(["error", "config-missing"]);
 const PRIMITIVES = [
     ["tools", "Tools"],
@@ -49892,10 +49906,11 @@ function parseJsonReport(text) {
     const results = value.results;
     if (!Array.isArray(results))
         return null;
-    const valid = results.every((r) => r &&
-        typeof r === "object" &&
+    const isPlainObject = (v) => !!v && typeof v === "object" && !Array.isArray(v);
+    const valid = results.every((r) => isPlainObject(r) &&
         typeof r.configName === "string" &&
-        typeof r.hasDifferences === "boolean");
+        typeof r.hasDifferences === "boolean" &&
+        (r.diffs === undefined || isPlainObject(r.diffs)));
     return valid ? value : null;
 }
 function statusOf(result) {
@@ -49907,11 +49922,9 @@ function statusOf(result) {
     return result.hasDifferences ? "changed" : "passing";
 }
 function cell(text) {
-    return text
-        .replace(/[\r\n]+/g, " ")
-        .replace(/\\/g, "\\\\")
-        .replace(/\|/g, "\\|")
-        .replace(/`/g, "'");
+    const flat = text.replace(/[\r\n]+/g, " ");
+    const short = flat.length > MAX_CELL_CHARS ? `${flat.slice(0, MAX_CELL_CHARS - 1)}…` : flat;
+    return short.replace(/\\/g, "\\\\").replace(/\|/g, "\\|").replace(/`/g, "'");
 }
 function countCell(base, branch) {
     if (typeof base === "number" && typeof branch === "number") {
@@ -49977,23 +49990,21 @@ function buildSummaryCommentBody(report, links, commentKey) {
         lines.push("", `❌ ${errored} configuration(s) failed to probe.`);
     }
     lines.push("");
+    let rows = [];
     if (total > 0) {
         lines.push(`| Configuration | Result | ${PRIMITIVES.map(([, label]) => label).join(" | ")} | Changed |`, `|---|---|${PRIMITIVES.map(() => "---:").join("|")}|---|`);
-        report.results.slice(0, MAX_ROWS).forEach((result, index) => {
+        rows = report.results.slice(0, MAX_ROWS).map((result, index) => {
             const counts = PRIMITIVES.map(([key]) => countCell(result.baseCounts?.[key], result.branchCounts?.[key]));
-            lines.push(`| ${cell(result.configName)} | ${statusCell(result, statuses[index])} | ${counts.join(" | ")} | ${changedCell(result)} |`);
+            return `| ${cell(result.configName)} | ${statusCell(result, statuses[index])} | ${counts.join(" | ")} | ${changedCell(result)} |`;
         });
-        if (total > MAX_ROWS) {
-            lines.push("", `_…and ${total - MAX_ROWS} more configuration(s) in the full report._`);
-        }
-        lines.push("");
     }
+    const tail = [];
     const drift = report.results.filter((r) => r.baseProtocolVersion &&
         r.branchProtocolVersion &&
         r.baseProtocolVersion !== r.branchProtocolVersion);
     if (drift.length > 0) {
         const first = drift[0];
-        lines.push(`ℹ️ MCP protocol version changed in ${drift.length} configuration(s) ` +
+        tail.push(`ℹ️ MCP protocol version changed in ${drift.length} configuration(s) ` +
             `(e.g. \`${cell(first.baseProtocolVersion ?? "")}\` → \`${cell(first.branchProtocolVersion ?? "")}\`); protocol plumbing is normalized away.`, "");
     }
     const fullReport = [
@@ -50002,8 +50013,40 @@ function buildSummaryCommentBody(report, links, commentKey) {
     ];
     if (links.artifactUrl)
         fullReport.push(`[Download report](${links.artifactUrl})`);
-    lines.push(fullReport.join(" · "));
-    return lines.join("\n");
+    tail.push(fullReport.join(" · "));
+    // Add as many rows as fit the overall budget, keeping the links at the end.
+    const moreLine = (n) => `_…and ${n} more configuration(s) in the full report._`;
+    const reserve = moreLine(total).length + 4;
+    let size = [...lines, ...tail].join("\n").length + reserve;
+    let shown = 0;
+    for (const row of rows) {
+        if (size + row.length + 1 > MAX_SUMMARY_COMMENT_CHARS)
+            break;
+        lines.push(row);
+        size += row.length + 1;
+        shown++;
+    }
+    if (total > 0) {
+        if (total > shown)
+            lines.push("", moreLine(total - shown));
+        lines.push("");
+    }
+    return [...lines, ...tail].join("\n");
+}
+/**
+ * Loads the JSON report and renders the summary comment. Returns the reason
+ * instead of throwing, so callers can fall back to the full Markdown comment.
+ */
+function trySummaryCommentBody(loadJson, links, commentKey) {
+    try {
+        const report = parseJsonReport(loadJson());
+        if (!report)
+            return { reason: "the JSON report is not in the expected format" };
+        return { body: buildSummaryCommentBody(report, links, commentKey) };
+    }
+    catch (error) {
+        return { reason: `could not use the JSON report: ${error}` };
+    }
 }
 
 ;// ./src/comment.ts
@@ -50080,14 +50123,12 @@ async function run() {
     if (prArtifactUrl) {
         const jsonPath = getInput("json_report_path") ||
             __WEBPACK_EXTERNAL_MODULE_node_path_02319fef_join__(__WEBPACK_EXTERNAL_MODULE_node_path_02319fef_dirname__(reportPath), "mcp-diff-report.json");
-        const jsonReport = __WEBPACK_EXTERNAL_MODULE_node_fs_75ed2103_existsSync__(jsonPath)
-            ? parseJsonReport(__WEBPACK_EXTERNAL_MODULE_node_fs_75ed2103_readFileSync__(jsonPath, "utf8"))
-            : null;
-        if (jsonReport) {
-            body = buildSummaryCommentBody(jsonReport, { ...links, prArtifactUrl }, commentKey);
+        const summary = trySummaryCommentBody(() => __WEBPACK_EXTERNAL_MODULE_node_fs_75ed2103_readFileSync__(jsonPath, "utf8"), { ...links, prArtifactUrl }, commentKey);
+        if ("body" in summary) {
+            body = summary.body;
         }
         else {
-            warning(`No usable JSON report at ${jsonPath}; the comment will include the report.`);
+            warning(`No usable JSON report at ${jsonPath} (${summary.reason}); the comment will include the report.`);
         }
     }
     body ??= buildCommentBody(report, { ...links, ...(prArtifactUrl ? { prArtifactUrl } : {}) }, commentKey);

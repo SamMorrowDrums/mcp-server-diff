@@ -7,7 +7,7 @@ import {
   publishPullRequestArtifact,
   upsertPullRequestComment,
 } from "./comment-api.js";
-import { buildSummaryCommentBody, parseJsonReport } from "./comment-summary.js";
+import { trySummaryCommentBody } from "./comment-summary.js";
 
 /** The PR head commit from the triggering `pull_request` event, if it matches this PR. */
 function eventHeadSha(pullRequestNumber: number): string | undefined {
@@ -86,13 +86,17 @@ async function run(): Promise<void> {
     const jsonPath =
       core.getInput("json_report_path") ||
       path.join(path.dirname(reportPath), "mcp-diff-report.json");
-    const jsonReport = fs.existsSync(jsonPath)
-      ? parseJsonReport(fs.readFileSync(jsonPath, "utf8"))
-      : null;
-    if (jsonReport) {
-      body = buildSummaryCommentBody(jsonReport, { ...links, prArtifactUrl }, commentKey);
+    const summary = trySummaryCommentBody(
+      () => fs.readFileSync(jsonPath, "utf8"),
+      { ...links, prArtifactUrl },
+      commentKey
+    );
+    if ("body" in summary) {
+      body = summary.body;
     } else {
-      core.warning(`No usable JSON report at ${jsonPath}; the comment will include the report.`);
+      core.warning(
+        `No usable JSON report at ${jsonPath} (${summary.reason}); the comment will include the report.`
+      );
     }
   }
   body ??= buildCommentBody(

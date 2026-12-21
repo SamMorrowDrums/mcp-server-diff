@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 export const COMMENT_MARKER = "<!-- mcp-server-diff -->";
 
 const COMMENT_KEY_PATTERN = /^[A-Za-z0-9._-]{1,64}$/;
@@ -162,6 +163,7 @@ export async function upsertPullRequestComment(options: PullRequestCommentOption
 /** REST API version for the pull request artifacts preview endpoints. */
 export const PR_ARTIFACTS_API_VERSION = "2026-03-10";
 const DEFAULT_PR_ARTIFACT_NAME = "mcp-diff";
+const MAX_PR_ARTIFACT_NAME_LENGTH = 231;
 
 /**
  * Returns a pull request artifact name the API accepts: it must start with a
@@ -176,11 +178,15 @@ export function prArtifactName(name?: string, commentKey?: string): string {
     value.replace(/^[^\p{L}\p{N}]+/u, "").replace(/[^\p{L}\p{N}\p{M}]+$/u, "");
   let cleaned = trimEnds(raw.replace(/[^\p{L}\p{N}\p{M} ._-]/gu, ""));
   if (/^[0-9]+$/.test(cleaned)) cleaned = `${DEFAULT_PR_ARTIFACT_NAME}-${cleaned}`;
-  cleaned = trimEnds(cleaned.slice(0, 231));
-  if (!cleaned) {
+  if (!trimEnds(cleaned)) {
     throw new Error(`Pull request artifact name "${raw}" has no usable characters`);
   }
-  return cleaned;
+  if (cleaned === raw && raw.length <= MAX_PR_ARTIFACT_NAME_LENGTH) return raw;
+  // Cleaning can map distinct names to the same one (e.g. "self-test" and
+  // "self-test."), so changed names get a suffix derived from the original.
+  const suffix = createHash("sha256").update(raw).digest("hex").slice(0, 8);
+  const stem = trimEnds(cleaned.slice(0, MAX_PR_ARTIFACT_NAME_LENGTH - suffix.length - 1));
+  return `${stem}-${suffix}`;
 }
 
 export interface PullRequestArtifactOptions {

@@ -24,6 +24,8 @@ export interface SummaryLinks {
     prArtifactUrl: string;
     artifactUrl?: string;
 }
+/** Overall budget, well under GitHub's 65,536-character comment limit. */
+export declare const MAX_SUMMARY_COMMENT_CHARS = 60000;
 /** Parses the JSON report, returning null if it does not have the expected shape. */
 export declare function parseJsonReport(text: string): JsonReport | null;
 /**
@@ -32,4 +34,13 @@ export declare function parseJsonReport(text: string): JsonReport | null;
  * and links to the full report. Its size is bounded, so it never needs truncating.
  */
 export declare function buildSummaryCommentBody(report: JsonReport, links: SummaryLinks, commentKey?: string): string;
+/**
+ * Loads the JSON report and renders the summary comment. Returns the reason
+ * instead of throwing, so callers can fall back to the full Markdown comment.
+ */
+export declare function trySummaryCommentBody(loadJson: () => string, links: SummaryLinks, commentKey?: string): {
+    body: string;
+} | {
+    reason: string;
+};
 export {};
